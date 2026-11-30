@@ -28,10 +28,10 @@ sections:
           the retail Home experience, you're in Developer Mode. If you want to play games, you can open Dev Home and switch back to Retail Mode by using the **Leave developer mode** button.
           
       - question: |
-          Why can't I connect to my Xbox One using Visual Studio?
+          Why can't I connect to my XBOX using Visual Studio?
         answer: |
           Start by verifying that you are running in Developer Mode, and not in Retail Mode. 
-          You cannot connect to your Xbox One when it is in Retail Mode. 
+          You cannot connect to your XBOX when it is in Retail Mode. 
           To figure out which mode you're currently in, press the **Home** button on your controller. If you see Gold/Live content instead of Dev Home,
           you're in Retail Mode and you need to run the Dev Mode Activation app to switch to Developer Mode.
           
@@ -43,12 +43,12 @@ sections:
       - question: |
           How do I switch between Retail Mode and Developer Mode?
         answer: |
-          Follow the [Xbox One Developer Mode Activation](devkit-activation.md) instructions to understand more about these states.
+          Follow the [XBOX Developer Mode Activation](devkit-activation.md) instructions to understand more about these states.
           
       - question: |
           How do I know if I am in Retail Mode or Developer Mode?
         answer: |
-          Follow the [Xbox One Developer Mode Activation](devkit-activation.md) instructions to understand more about these states. 
+          Follow the [XBOX Developer Mode Activation](devkit-activation.md) instructions to understand more about these states. 
           
           To figure out which mode you're currently in, press the **Home** button on your controller. 
           - If this takes you to Dev Home, you're in Developer Mode.
@@ -58,7 +58,7 @@ sections:
           Will my games and apps still work if I activate Developer Mode?
         answer: |
           Yes, you can switch from Developer Mode to Retail Mode, where you can play your games. 
-          For more information, see the [Xbox One Developer Mode Activation](devkit-activation.md) page. 
+          For more information, see the [XBOX Developer Mode Activation](devkit-activation.md) page. 
           
       - question: |
           Can I develop and publish x86 apps for Xbox?
@@ -74,13 +74,13 @@ sections:
       - question: |
           How do I leave the Developer Program?
         answer: |
-          See the [Xbox One Developer Mode Deactivation](devkit-deactivation.md) topic for details about how to leave the Developer Program.
+          See the [XBOX Developer Mode Deactivation](devkit-deactivation.md) topic for details about how to leave the Developer Program.
           
       - question: |
-          I sold my Xbox One and left it in Developer Mode. How do I deactivate Developer Mode?
+          I sold my XBOX and left it in Developer Mode. How do I deactivate Developer Mode?
         answer: |
-          If you no longer have access to your Xbox One, you can deactivate it in Windows Partner Center. 
-          For details, see the **Deactivate your console using Partner Center** section in the [Xbox One Developer Mode Deactivation](devkit-deactivation.md#deactivate-your-console-using-partner-center) topic. 
+          If you no longer have access to your XBOX, you can deactivate it in Windows Partner Center. 
+          For details, see the **Deactivate your console using Partner Center** section in the [XBOX Developer Mode Deactivation](devkit-deactivation.md#deactivate-your-console-using-partner-center) topic. 
           
       - question: |
           I left the Developer Program using Partner Center but I'm in still Developer Mode. What do I do?
@@ -91,12 +91,12 @@ sections:
       - question: |
           Can I publish my app?
         answer: |
-          You can [publish apps](/windows/apps/publish/index) through Partner Center if you have a [developer account](https://developer.microsoft.com/store/register). UWP apps created and tested on a retail Xbox One console will go through the same ingestion, review, and publication process that Windows conducts today, with additional reviews to meet today's Xbox One standards.
+          You can [publish apps](/windows/apps/publish/index) through Partner Center if you have a [developer account](https://developer.microsoft.com/store/register). UWP apps created and tested on a retail XBOX console will go through the same ingestion, review, and publication process that Windows conducts today, with additional reviews to meet today's XBOX standards.
           
       - question: |
           Can I publish my game?
         answer: |
-          You can use UWP and your Xbox One in Developer Mode to build and test your games on Xbox One. To publish UWP games, you must register with [ID@XBOX](https://www.xbox.com/Developers/id) or be part of the [Xbox Live Creators Program](https://developer.microsoft.com/games/publish/). For more info, see [Developer Program Overview](https://learn.microsoft.com/gaming/gdk/_content/gc/live/get-started/live-getstarted-nav).
+          You can use UWP and your XBOX in Developer Mode to build and test your games on XBOX. To publish UWP games, you must register with [ID@XBOX](https://www.xbox.com/Developers/id) or be part of the [Xbox Live Creators Program](https://developer.microsoft.com/games/publish/). For more info, see [Developer Program Overview](https://learn.microsoft.com/gaming/gdk/_content/gc/live/get-started/live-getstarted-nav).
           
       - question: |
           Will the standard Game engines work?
@@ -104,14 +104,14 @@ sections:
           Check out the [Known issues](known-issues.md) page for this release.
           
       - question: |
-          What capabilities and system resources are available to UWP games on Xbox One? 
+          What capabilities and system resources are available to UWP games on XBOX? 
         answer: |
-          For information, see [System resources for UWP apps and games on Xbox One](system-resource-allocation.md).
+          For information, see [System resources for UWP apps and games on XBOX](system-resource-allocation.md).
           
       - question: |
-          If I create a DirectX 12 UWP game, will it run on my Xbox One in Developer Mode?
+          If I create a DirectX 12 UWP game, will it run on my XBOX in Developer Mode?
         answer: |
-          For information, see [System resources for UWP apps and games on Xbox One](system-resource-allocation.md).
+          For information, see [System resources for UWP apps and games on XBOX](system-resource-allocation.md).
           
       - question: |
           Will the entire UWP API surface be available on Xbox?
@@ -127,12 +127,12 @@ sections:
           > [!NOTE]
           > You must have a user signed in to deploy an app. If you receive a 0x87e10008 error message, make sure you have a user signed in and try again.
           
-          If Visual Studio cannot connect to your Xbox One:
+          If Visual Studio cannot connect to your XBOX:
           
           1. Make sure that you are in Developer Mode (discussed earlier on this page).
-          2. Make sure that you have set up your development PC correctly. Did you follow *all* of the directions in [Getting started with UWP app development on Xbox One](getting-started.md)? 
+          2. Make sure that you have set up your development PC correctly. Did you follow *all* of the directions in [Getting started with UWP app development on XBOX](getting-started.md)? 
           
-          3. If you haven't yet, read through the [Development environment setup](development-environment-setup.md) topic and the [Introduction to Xbox One tools](introduction-to-xbox-tools.md) topic.
+          3. If you haven't yet, read through the [Development environment setup](development-environment-setup.md) topic and the [Introduction to XBOX tools](introduction-to-xbox-tools.md) topic.
           
           4. Make sure that you can “ping” your console IP address from your development PC.
             > [!NOTE]
@@ -144,8 +144,8 @@ sections:
       - question: |
           If I'm building an app using HTML/JavaScript, how do I enable Gamepad navigation?
         answer: |
-          TVHelpers is a set of JavaScript and XAML/C# samples and libraries to help you build great Xbox One and TV experiences in JavaScript and C#. 
-          TVJS is a library that helps you build premium UWP apps for Xbox One. TVJS includes support for automatic controller navigation, rich media playback, search, and more. 
+          TVHelpers is a set of JavaScript and XAML/C# samples and libraries to help you build great XBOX and TV experiences in JavaScript and C#. 
+          TVJS is a library that helps you build premium UWP apps for XBOX. TVJS includes support for automatic controller navigation, rich media playback, search, and more. 
           You can use TVJS with your hosted web app just as easily as with a packaged web UWP app with full access to the Windows Runtime APIs.
           
           For more information, see the [TVHelpers](https://github.com/Microsoft/TVHelpers) project and the project [wiki](https://github.com/Microsoft/TVHelpers/wiki).
@@ -154,5 +154,5 @@ additionalContent: |
 
   ## See also
   
-  - [Known issues with UWP on Xbox One](known-issues.md)
-  - [UWP on Xbox One](index.md)
+  - [Known issues with UWP on XBOX](known-issues.md)
+  - [UWP on XBOX](index.md)
