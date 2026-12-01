@@ -2,7 +2,7 @@
 title: Windows App SDK 2.0 release notes
 description: Release notes for Windows App SDK 2.0 across the Stable, Preview, and Experimental channels, with feature highlights, bug fixes, and API changes.
 ms.topic: release-notes
-ms.date: 11/16/2026
+ms.date: 12/01/2026
 keywords: windows win32, windows app development, Windows App SDK, release notes
 ms.localizationpriority: medium
 zone_pivot_groups: wasdk-release-channels
@@ -1336,6 +1336,121 @@ Released: **February 13, 2026** <br><br>
 :::zone-end
 
 :::zone pivot="experimental"
+
+## Version 2.7 Experimental (2.7.1-Experimental)
+
+Released: **December 1, 2026**
+
+This experimental release follows [Windows App SDK 2.7.0 stable](#version-270) and generally brings over the changes from that release; see the [2.7.0 stable notes](#version-270) for those details. The sections below describe the experimental-only additions. <br><br>
+
+<details><summary>Window Placement Persistence</summary>
+
+>
+> Added support for WinUI **Window** placement persistence through the new experimental **Window.PlacementId** property. For more info, see GitHub issue [#2680](https://github.com/microsoft/microsoft-ui-xaml/issues/2680). ([RuntimeCompatibilityChange](/windows/windows-app-sdk/api/winrt/microsoft.windows.applicationmodel.windowsappruntime.runtimecompatibilityoptions.disabledchanges): WinUI_WindowPlacementPersistence)
+>
+
+</details>
+
+<details><summary>TableView Updates</summary>
+
+>
+> Added customizable **TableView** column headers and double-click column auto-fit. **TableView.ColumnHeaderStyle**, **TableViewColumn.HeaderStyle**, and the new **TableViewColumnHeader** control let apps style column headers. For more info, see GitHub pull requests [#12307](https://github.com/microsoft/microsoft-ui-xaml/pull/12307) and [#12485](https://github.com/microsoft/microsoft-ui-xaml/pull/12485). ([RuntimeCompatibilityChange](/windows/windows-app-sdk/api/winrt/microsoft.windows.applicationmodel.windowsappruntime.runtimecompatibilityoptions.disabledchanges): TableView_TabularBinaryActivation)
+>
+
+</details>
+
+<details><summary>App Content Search Updates</summary>
+
+>
+> - **AppContentIndexer.RequiresContentRepopulation** reports when an index must be restored from the app's complete content collection, such as after the index is recovered from corruption. The flag persists across index opens until the app calls **ClearRequiresContentRepopulation**. **GetOrCreateIndexResult.WasRecoveredFromCorruption** replaces the **GetOrCreateIndexStatus.RecoveredFromCorruption** value.
+> - **AppContentIndexer.BatchAddOrUpdate** now reports partial results. **BatchAddOrUpdateResult** returns **SuccessfulItems**, **FailedItems**, and **NotAttemptedItems**, and each **BatchAddOrUpdateItemResult** identifies its input with **ContentId** and **InputIndex**.
+> - Static boosts are now set only through **AppContentIndexer** methods such as **SetContentStaticBoost** and **SetRegionStaticBoost**. The **StaticBoost** members of **IndexableAppContent** and **AppIndexContentRegion** have been removed.
+>
+
+</details>
+
+<details><summary>Video Scaling API Updates</summary>
+
+>
+> - Updated device selection to use the shared **AIComputeDevice** enum and aligned NV12 color values with Media Foundation. Applications using the previous experimental API must update and rebuild.
+> - Enabled persistent compiled-model caching by default on eligible NPU paths and improved initialization resilience when the cache location is unavailable. Removed the dependency on generative-AI capability checks.
+> - Improved Gaming-scenario performance on supported AMD integrated GPUs and retuned camera stabilization for smoother trajectories and higher-resolution motion matching.
+>
+
+</details>
+
+<details><summary>CMake Support Updates</summary>
+
+>
+> - The `Microsoft.WindowsAppSDK` metapackage can now be consumed from CMake with a single `find_package(Microsoft.WindowsAppSDK CONFIG REQUIRED)` and `target_link_libraries(<target> Microsoft.WindowsAppSDK)`; component packages are restored transitively.
+> - Deployment mode is configured per target (`WindowsPackageType`, `WindowsAppSDKSelfContained`).
+> - Support infrastructure is provided by [NuGetCMakePackage](https://github.com/microsoft/NuGetCMakePackage).
+> - New [Metapackage samples](https://github.com/microsoft/WindowsAppSDK-Samples/tree/release/2.0-experimental/Samples/CMake/Metapackage) cover all four deployment modes: packaged and unpackaged, each framework-dependent or self-contained.
+>
+
+</details>
+
+<details><summary>Bug fixes</summary>
+
+>
+> - Adds these sizing properties to **Microsoft.UI.Xaml.Window**: **Width**, **Height**, **MinWidth**, **MinHeight**, **MaxWidth**, and **MaxHeight**. ([RuntimeCompatibilityChange](/windows/windows-app-sdk/api/winrt/microsoft.windows.applicationmodel.windowsappruntime.runtimecompatibilityoptions.disabledchanges): WinUI_WindowWidthHeight)
+> - Fixed **TableView** interaction, sizing, accessibility, editing and source-lifetime issues. For more info, see GitHub issue [#12474](https://github.com/microsoft/microsoft-ui-xaml/issues/12474). ([RuntimeCompatibilityChange](/windows/windows-app-sdk/api/winrt/microsoft.windows.applicationmodel.windowsappruntime.runtimecompatibilityoptions.disabledchanges): TableView_TabularBinaryActivation)
+> - **MenuFlyout** no longer raises the UI Automation **MenuOpened** event when an **Opening** handler cancels the open by calling **Hide**. ([RuntimeCompatibilityChange](/windows/windows-app-sdk/api/winrt/microsoft.windows.applicationmodel.windowsappruntime.runtimecompatibilityoptions.disabledchanges): MenuFlyout_NoMenuOpenedOnCanceledOpening)
+> - Fixed missing system backdrops and crashes when adding unsupported cross-thread backdrop targets across composition engines. ([RuntimeCompatibilityChange](/windows/windows-app-sdk/api/winrt/microsoft.windows.applicationmodel.windowsappruntime.runtimecompatibilityoptions.disabledchanges): SystemBackdrops_SwitcherCompatibility)
+>
+
+</details>
+
+<details><summary>New or updated APIs</summary>
+
+>
+> This release includes the following new and updated APIs compared to the **[2.6 Experimental](#version-26-experimental-266-experimental)** release:
+>
+> ```console
+> Microsoft.UI.Xaml
+>
+>     Window
+>         PlacementId
+> ```
+>
+> ```console
+> Microsoft.UI.Xaml.Controls.Tabular
+>
+>     TableView
+>         ColumnHeaderStyle
+>         ColumnHeaderStyleProperty
+>
+>     TableViewColumn
+>         HeaderStyle
+>         HeaderStyleProperty
+>
+>     TableViewColumnHeader
+> ```
+>
+> ```console
+> Microsoft.Windows.AI.Text
+>
+>     LanguageModelResponseStatus
+>         InsufficientVideoRam
+> ```
+>
+> ```console
+> Microsoft.Windows.Search.AppContentIndex
+>
+>     AppContentIndexer
+>         ClearRequiresContentRepopulation
+>         RequiresContentRepopulation
+>
+>     BatchAddOrUpdateItemResult
+>         ContentId
+>         InputIndex
+>
+>     BatchAddOrUpdateResult
+>     GetOrCreateIndexResult
+>         WasRecoveredFromCorruption
+> ```
+>
+</details>
 
 ## Version 2.6 Experimental (2.6.6-Experimental)
 
