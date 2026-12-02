@@ -2,7 +2,7 @@
 description: An AnimatedIcon is a control which plays animated images in response to user interaction and visual state changes.
 title: AnimatedIcon
 template: detail.hbs
-ms.date: 07/29/2024
+ms.date: 12/02/2026
 ms.topic: article
 ms.custom: 20H2
 ms.localizationpriority: medium
@@ -45,7 +45,7 @@ Defining an animation for an AnimatedIcon begins the same as the process to defi
 
 You can also define markers in the animation definition to indicate playback time positions. You can then set the AnimatedIcon state to these markers. For example, if you have a playback position in the Lottie file marked "PointerOver", you can set the AnimatedIcon state to "PointerOver" and move the animation to that playback position.
 
-Defining a color property in your Lottie animation named "Foreground" lets you to set the color using the AnimatedIcon.Foreground property.
+Defining a color property in your Lottie animation named "Foreground" lets you set the color using the AnimatedIcon.Foreground property.
 
 ## Recommendations
 
@@ -69,7 +69,7 @@ The following example demonstrates a back button that displays an animated back 
 
 - The `AnimatedBackVisualSource` is a class created with the [LottieGen](https://github.com/windows-toolkit/Lottie-Windows/tree/master/LottieGen) command line tool.
 - The FallbackIconSource is used when animations can't be played, such as on older versions of Windows that don't support Lottie animations.
-- If the user turns animations off in their system settings, AnimatedIcon displays the final frame of the state transition the controls was in.
+- If the user turns animations off in their system settings, AnimatedIcon displays the final frame of the state transition the control was in.
 
 ```xaml
 <Button PointerEntered="Button_PointerEntered" PointerExited="Button_PointerExited">

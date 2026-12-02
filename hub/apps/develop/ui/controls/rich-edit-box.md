@@ -4,7 +4,7 @@ title: RichEditBox
 ms.assetid: 4AFC0DFA-3B89-434D-9F86-4309CCFF7839
 label: Rich edit box
 template: detail.hbs
-ms.date: 04/17/2025
+ms.date: 12/02/2026
 ms.topic: article
 doc-status: Published
 ms.localizationpriority: medium
@@ -16,7 +16,7 @@ You can use a **RichEditBox** control to enter and edit rich text documents that
 
 ## Is this the right control?
 
-Use a RichEditBox to display and edit text files. You don't use a RichEditBox to get user input into you app the way you use other standard text input boxes. Rather, you use it to work with text files that are separate from your app. You typically save text entered into a RichEditBox to a .rtf file.
+Use a RichEditBox to display and edit text files. You don't use a RichEditBox to get user input into your app the way you use other standard text input boxes. Rather, you use it to work with text files that are separate from your app. You typically save text entered into a RichEditBox to a .rtf file.
 
 - If the primary purpose of the multi-line text box is for creating read-only documents (such as blog entries or the contents of an email message), and those documents require rich text, use a [rich text block](rich-text-block.md) instead.
 - When capturing text that will only be consumed and not redisplayed to users, use a plain text input control.

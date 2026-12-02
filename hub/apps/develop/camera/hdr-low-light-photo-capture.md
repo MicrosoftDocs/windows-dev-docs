@@ -2,7 +2,7 @@
 ms.assetid: 0186EA01-8446-45BA-A109-C5EB4B80F368
 description: Learn how to use the AdvancedPhotoCapture class to capture high dynamic range (HDR) and low-light photos in a WinUI app.
 title: High dynamic range (HDR) and low-light photo capture
-ms.date: 08/23/2026
+ms.date: 12/02/2026
 ms.topic: article
 keywords: windows 10, windows 11, winui3, camera
 ms.localizationpriority: medium
@@ -116,7 +116,7 @@ public class MyAdvancedCaptureContextObject
 Create a new instance of your context object, populate its members, and then pass it into the overload of [**CaptureAsync**](/uwp/api/windows.media.capture.advancedphotocapture.captureasync) that accepts an object as a parameter.
 
 ```csharp
-// Add the the capture time to the file name
+// Add the capture time to the file name
 var fileName = String.Format("SimplePhoto_{0}_HDR.jpg", DateTime.Now.ToString("HHmmss"));
 
 // Create a context object, to identify the capture in the OptionalReferencePhotoCaptured event

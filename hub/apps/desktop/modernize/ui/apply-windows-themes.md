@@ -2,7 +2,7 @@
 description: Learn how to detect system theme changes for dark or light mode.
 title: Support Dark and Light themes in Win32 apps
 ms.topic: how-to
-ms.date: 06/16/2026
+ms.date: 12/02/2026
 ms.localizationpriority: medium
 ---
 
@@ -169,7 +169,7 @@ Windows doesn't know if an application can support Dark mode, so it assumes that
 
 However, for any app that uses the standard Windows title bar, you can enable the dark version of the title bar when the system is in Dark mode. To enable the dark title bar, call a [Desktop Windows Manager](/windows/win32/dwm/dwm-overview) (DWM) function called [DwmSetWindowAttribute](/windows/win32/api/dwmapi/nf-dwmapi-dwmsetwindowattribute) on your top-level window, using the window attribute [DWMWA_USE_IMMERSIVE_DARK_MODE](/windows/win32/api/dwmapi/ne-dwmapi-dwmwindowattribute). (DWM renders attributes for a window.)
 
-The following examples assume you have a window with with a standard title bar, like the one created by this code.
+The following examples assume you have a window with a standard title bar, like the one created by this code.
 
 ```cpp
 BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
