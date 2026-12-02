@@ -4,7 +4,7 @@ title: Intro to controls and events
 ms.assetid: 64740BF2-CAA1-419E-85D1-42EE7E15F1A5
 label: Intro to controls and patterns
 template: detail.hbs
-ms.date: 10/02/2026
+ms.date: 12/02/2026
 ms.topic: article
 keywords: winui, xaml controls, windows app sdk
 ms.localizationpriority: medium
@@ -22,7 +22,7 @@ A *pattern* is a recipe for modifying a control or combining several controls to
 
 In many cases, you can use a control as-is. But XAML controls separate function from structure and appearance, so you can make various levels of modification to make them fit your needs. You can use [XAML styles](../../platform/xaml/xaml-styles.md) and [control templates](../../platform/xaml/xaml-control-templates.md) to modify a control.
 
-In this section, we provide guidance for each of the XAML controls you can use to build your app UI. To start, this article shows you how to add controls to your app. There are 3 key steps to using controls to your app:
+In this section, we provide guidance for each of the XAML controls you can use to build your app UI. To start, this article shows you how to add controls to your app. There are 3 key steps to using controls in your app:
 
 - Add a control to your app UI.
 - Set properties on the control, such as width, height, or foreground color.
@@ -63,7 +63,7 @@ Here's how to set the name of a control in the XAML editor by adding the x:Name 
 
 You use properties to specify the appearance, content, and other attributes of controls. When you add a control using a design tool, some properties that control size, position, and content might be set for you by Visual Studio.
 
-You can set control properties in in XAML, or in code. For example, to change the foreground color for a Button, you set the control's Foreground property. This illustration shows how to set the Foreground property by using the color picker in the Properties window. 
+You can set control properties in XAML, or in code. For example, to change the foreground color for a Button, you set the control's Foreground property. This illustration shows how to set the Foreground property by using the color picker in the Properties window.
 
 ![Color picker in the Visual Studio designer](images/add-controls-foreground-designer.png)
 

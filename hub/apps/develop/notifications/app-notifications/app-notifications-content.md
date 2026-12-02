@@ -4,7 +4,7 @@ title: App notification content
 ms.assetid: 1FCE66AF-34B4-436A-9FC9-D0CF4BDA5A01
 label: App notification content
 template: detail.hbs
-ms.date: 11/05/2026
+ms.date: 12/02/2026
 ms.topic: article
 keywords: windows 10, windows 11, windows app sdk, toast notifications, interactive toasts, adaptive toasts, toast content, toast payload, app notifications
 ms.localizationpriority: medium
@@ -29,8 +29,8 @@ This article only covers creating the app notification content. For information 
 Some important, high-level components of an app notification XML payload include:
 
 - **toast**: The **launch** attribute of this element defines what arguments will be passed back to your app when the user clicks your toast, allowing you to deep link into the correct content that the toast was displaying. To learn more, see [App notifications overview](index.md).
-- **visual**: This element represents visual portion of the toast, including the generic binding that contains text and images.
-- **actions**: This element represents interactive portion of the toast, including inputs and actions.
+- **visual**: This element represents the visual portion of the toast, including the generic binding that contains text and images.
+- **actions**: This element represents the interactive portion of the toast, including inputs and actions.
 - **audio**: This element specifies the audio played when the toast is shown to the user.
 
 ### [Windows App SDK](#tab/appsdk)
@@ -67,7 +67,7 @@ var builder = new AppNotificationBuilder()
 
 Here is a visual representation of the app notification's content:
 
-![An screenshot of an app notification with labels for the attribution area at the top showing the app icon and and app name Notifications Visualizer. The middle part of the notification is labeled as the visual area, which includes three lines of text. The bottom section of the notification is labeled as the action area and contains two buttons labeled Accept and Decline. ](images/toast-content-structure.png)
+![A screenshot of an app notification with labels for the attribution area at the top showing the app icon and app name Notifications Visualizer. The middle part of the notification is labeled as the visual area, which includes three lines of text. The bottom section of the notification is labeled as the action area and contains two buttons labeled Accept and Decline. ](images/toast-content-structure.png)
 
 
 ## Attribution area
