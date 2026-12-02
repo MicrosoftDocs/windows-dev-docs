@@ -1,7 +1,7 @@
 ---
 title: FancyZones Window Manager for Windows - PowerToys
 description: FancyZones is a powerful window manager utility in PowerToys that helps you arrange and snap windows into custom layouts for improved productivity. Learn how to create zones and manage windows efficiently.
-ms.date: 11/17/2026
+ms.date: 12/01/2026
 ms.topic: concept-article
 ms.localizationpriority: medium
 no-loc: [PowerToys, Windows, FancyZones, Fancy, Zone, Zones, Win]
@@ -37,7 +37,7 @@ When the layout changes while the zones are visible, either with the mouse wheel
 
 ## Snap to a single zone with keyboard
 
-Select **Override Windows Snap** in the FancyZones settings. Use <kbd>Win</kbd>+[arrow keys] to snap a window to a zone. Use **Move windows based on** to choose whether to move windows based the zone index or a window's relative position.
+Select **Override Windows Snap** in the FancyZones settings. Use <kbd>Win</kbd>+[arrow keys] to snap a window to a zone. Use **Move windows based on** to choose whether to move windows based on the zone index or a window's relative position.
 
 ![Settings for Snapping to Multiple Zones via Keyboard](images/fancyzones/window-snap-multiple-zones-w-keyboard-settings.png)
 
