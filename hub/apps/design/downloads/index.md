@@ -1,7 +1,7 @@
 ---
 description: Get the latest downloads and tools for Windows apps user interface layout and control designs.
 title: Design resources for Windows apps
-ms.date: 11/25/2024
+ms.date: 09/06/2026
 ms.topic: article
 ---
 
@@ -57,4 +57,4 @@ This kit supports the full process of creating, testing, and submitting app and 
 
 ## Samples
 
-Check out the [Samples and resources page](https://developer.microsoft.com/windows/samples) for complete list of all our Windows app samples.
+Check out the [Samples and resources page](https://learn.microsoft.com/windows/apps/dev-tools/samples) for complete list of all our Windows app samples.

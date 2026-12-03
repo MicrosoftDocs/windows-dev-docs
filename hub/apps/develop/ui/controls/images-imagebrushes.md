@@ -6,7 +6,7 @@ ms.author: jken
 ms.assetid: CEA8780C-71A3-4168-A6E8-6361CDFB2FAF
 label: Images and image brushes
 template: detail.hbs
-ms.date: 08/17/2026
+ms.date: 09/06/2026
 ms.topic: article
 ms.localizationpriority: medium
 ---
@@ -132,7 +132,7 @@ The [RenderTargetBitmap](/windows/windows-app-sdk/api/winrt/microsoft.UI.Xaml.Me
 
 You should create your image sources at several recommended sizes, to ensure that your app looks great when Windows scales it. When specifying a **Source** for an **Image**, you can use a naming convention that will automatically reference the correct resource for the current scaling. For specifics of the naming convention and more info, see [Quickstart: Using file or image resources](/previous-versions/windows/apps/hh965325(v=win.10)).
 
-For more info about how to design for scaling, see [UX guidelines for layout and scaling](https://developer.microsoft.com/windows/apps/design).
+For more info about how to design for scaling, see [UX guidelines for layout and scaling](https://learn.microsoft.com/windows/apps/design/).
 
 ### Image and ImageBrush in code
 
