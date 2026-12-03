@@ -4,7 +4,7 @@ description: Learn how Microsoft Execution Containers uses .NET, TypeScript, and
 author: GrantMeStrength
 ms.author: jebishop
 ms.topic: overview
-ms.date: 10/15/2026
+ms.date: 12/02/2026
 ---
 
 # Microsoft Execution Containers
@@ -58,6 +58,8 @@ Start with [Run a workload with the MXC SDK](quickstart.md). It provides C#, Typ
 It can be difficult to predict all of the resources your workload might need to access. [Learning Mode](learning-mode.md) can help you create a least-privilege policy on Windows by recording the resources that a workload attempts to access.
 
 You can also use a coding agent to help adapt the examples. The coding agent can help explain observations, but make sure you review and approve any changes to resource access policies.
+
+For enterprise deployments, plan agent identity, containment policy, and management together, and validate policy in stages before broad rollout. The Windows Developer Blog describes these considerations in [Enterprise Deployment of Governed Agents on Windows](https://blogs.windows.com/windowsdeveloper/2026/11/17/enterprise-deployment-of-governed-agents-on-windows/). Intune configuration of MXC policies is in private preview, and support varies by agent and scenario.
 
 ## How MXC works
 

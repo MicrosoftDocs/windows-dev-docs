@@ -3,7 +3,7 @@ title: TableView control for WinUI apps
 description: Learn how to display, sort, filter, group, and edit tabular data with the experimental TableView control in the Windows App SDK.
 author: GrantMeStrength
 ms.author: jken
-ms.date: 11/16/2026
+ms.date: 12/02/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ---
@@ -204,6 +204,8 @@ Use [`MinWidth`](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.t
 ### Set column headers
 
 Use string values for `Header` when you can. TableView uses string headers to name cells for assistive technologies and to announce sort changes. To customize how a header looks, set [`HeaderTemplate`](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.tabular.tableviewcolumn.headertemplate?view=windows-app-sdk-2.0-experimental&preserve-view=true) and keep a string `Header`. The header template receives the `Header` value as its content.
+
+Starting in Windows App SDK 2.7.1-experimental, you can also style the header control. Set `TableView.ColumnHeaderStyle` for all column headers or `TableViewColumn.HeaderStyle` for an individual column. The per-column style takes precedence. These styles target `TableViewColumnHeader`; see the [2.7 experimental release notes](../../../windows-app-sdk/release-notes/windows-app-sdk-2-0.md?pivots=experimental#version-27-experimental-271-experimental).
 
 To hide a column, set its [`Visibility`](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.tabular.tableviewcolumn.visibility?view=windows-app-sdk-2.0-experimental&preserve-view=true) property to `Collapsed`.
 
@@ -606,6 +608,8 @@ TableSource
 ## Resize and freeze columns
 
 Users can resize a column by dragging the edge of its header. A resize sets the column's `Width` to a pixel value within its `MinWidth` and `MaxWidth`. To cancel a resize while dragging, press Esc.
+
+Starting in Windows App SDK 2.7.1-experimental, users can double-click a resizable header edge with a mouse to fit the column to its header and currently realized cells. The resulting width is a pixel value, even if the column previously used `Auto` or star sizing. The fit respects the minimum and maximum widths and the available resize space, so the column might not grow enough to fit all content. Touch and pen don't support double-click auto-fit.
 
 To prevent users from resizing any column, set [`CanUserResizeColumns`](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.tabular.tableview.canuserresizecolumns?view=windows-app-sdk-2.0-experimental&preserve-view=true) to `False`. To prevent resizing a specific column, set its [`CanResize`](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.tabular.tableviewcolumn.canresize?view=windows-app-sdk-2.0-experimental&preserve-view=true) property to `False`.
 
