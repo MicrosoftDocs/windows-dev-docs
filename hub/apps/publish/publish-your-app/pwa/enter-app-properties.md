@@ -1,7 +1,7 @@
 ---
 description: The App properties page of the app submission process lets you define your PWA app's category and indicate hardware preferences or other declarations.
 title: Enter app properties for PWA
-ms.date: 10/30/2022
+ms.date: 12/02/2026
 ms.topic: article
 ms.localizationpriority: medium
 ---
@@ -58,12 +58,7 @@ Enter Phone number, Address, Apartment / Suite, City, State / Province, Country 
 
 ## Display mode
 
-This section lets you indicate whether your product is designed to run in an immersive (not a 2D) view for [Windows Mixed Reality](https://developer.microsoft.com/mixed-reality) on PC and/or HoloLens devices. If you indicate that it is, you'll also need to:
-
-- Select either **Minimum hardware** or **Recommended hardware** for **Windows Mixed Reality immersive headset** in the [System requirements](./system-requirements.md) section that appears lower on the **Properties** page.
-- Specify the **Boundary setup** (if PC is selected) so that users know whether it's meant to be used in a seated or standing position only, or whether it allows (or requires) the user to move around while using it.
-
-:::image type="content" source="../msix/images/msix-display-mode.png" lightbox="../msix/images/msix-display-mode.png" alt-text="A screenshot showing the display modes options for MSIX/PWA app.":::
+In this section, select the display modes that your product supports.
 
 If your product does not support any of these display mode options, leave all of the boxes unchecked.
 

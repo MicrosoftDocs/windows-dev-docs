@@ -1,7 +1,7 @@
 ---
 description: The Windows.Graphics.Capture namespace provides APIs to acquire frames from a display or application window, to create video streams or snapshots to build collaborative and interactive experiences.
 title: Screen capture
-ms.date: 08/23/2026
+ms.date: 12/02/2026
 ms.topic: how-to
 dev_langs:
 - csharp
@@ -14,9 +14,6 @@ ms.localizationpriority: medium
 The [Windows.Graphics.Capture](/uwp/api/windows.graphics.capture) namespace provides APIs to acquire frames from a display or application window, to create video streams or snapshots to build collaborative and interactive experiences.
 
 With screen capture, developers invoke secure system UI for end users to pick the display or application window to be captured, and a yellow notification border is drawn by the system around the actively captured item. In the case of multiple simultaneous capture sessions, a yellow border is drawn around each item being captured.
-
-> [!NOTE]
-> The screen capture APIs are only supported on Windows desktop devices and Windows Mixed Reality immersive headsets.
 
 This article describes capturing a single image of the display or application window.
 

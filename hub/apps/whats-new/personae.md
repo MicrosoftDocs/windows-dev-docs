@@ -2,7 +2,7 @@
 title: Choose tools and frameworks for your Windows app
 description: Compare common Windows developer profiles and application types to choose suitable frameworks, technologies, and development tools.
 keywords: what's new, Windows 11, Windows, developers, WinUI, sdk, tools
-ms.date: 11/13/2026
+ms.date: 12/02/2026
 author: GrantMeStrength
 ms.author: jken
 ms.reviewer: jken
@@ -63,7 +63,7 @@ These profiles represent common Windows development scenarios. Your project migh
     :::column span="2":::
         Aisha builds games and simulations for Windows, with an emphasis on performance and rendering quality.
 
-        **Builds:** AAA and independent games, simulations, virtual reality experiences, and educational apps
+        **Builds:** AAA and independent games, simulations, and educational apps
 
         **Technologies:** [DirectX 12](/windows/win32/direct3d12/directx-12-programming-guide), [Unity](https://unity.com), [Unreal Engine](https://www.unrealengine.com), and [Microsoft Game Development Kit (GDK)](/gaming/gdk/)
 

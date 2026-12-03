@@ -2,7 +2,7 @@
 title: Web development on Windows
 description: A guide to Microsoft web development tools available on Windows, including Microsoft Edge, DevTools, WebView, PWAs, Visual Studio Code extensions, virtual machines, terminal, package manager, and more.
 ms.topic: article
-ms.date: 11/08/2024
+ms.date: 12/02/2026
 ---
 
 # Web development on Windows
@@ -230,7 +230,7 @@ Microsoft offers a variety of resources for web developers, including new tools 
     :::column:::
        [![React Native for Desktop icon](../images/reactnative-windows.png)](https://microsoft.github.io/react-native-windows/)<br>
         **[React Native for Desktop](https://microsoft.github.io/react-native-windows/)**<br>
-        Bring React Native support to the Windows SDK and macOS 10.13 SDK. Use JavaScript to build native Windows apps for all devices supported by Windows including PCs, tablets, 2-in-1s, Xbox, Mixed reality devices, etc., as well as the macOS desktop and laptop ecosystems.
+        Bring React Native support to the Windows SDK and macOS 10.13 SDK. Use JavaScript to build native apps for Windows devices, including PCs, tablets, 2-in-1s, and Xbox, as well as macOS desktops and laptops.
         <br>
         [Install React Native for Windows](https://microsoft.github.io/react-native-windows/docs/getting-started)<br>
         [Install React Native for MacOS](https://microsoft.github.io/react-native-windows/docs/getting-started)

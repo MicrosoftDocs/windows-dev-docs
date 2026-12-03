@@ -2,7 +2,7 @@
 title: Migrate an iOS app to WinUI 3
 description: Use AI assistance to port an iOS app to WinUI 3, mapping UIKit concepts, Swift patterns, and iOS lifecycle events to their WinUI equivalents.
 ms.topic: how-to
-ms.date: 07/05/2026
+ms.date: 12/02/2026
 ms.author: jken
 author: GrantMeStrength
 ---
@@ -72,7 +72,7 @@ Some iOS concepts don't have a direct WinUI equivalent:
 
 - **In-app purchases**: Use the [Microsoft Store commerce APIs](/windows/uwp/monetize/) via `Windows.Services.Store`
 - **Push notifications (APNs)**: Use [Windows Push Notification Services (WNS)](../../notifications/push-notifications/wns-overview.md)
-- **HealthKit / ARKit / CoreML**: Windows has related technology areas — [Windows ML](/windows/ai/new-windows-ml/overview), [Windows Mixed Reality](/windows/mixed-reality/), and [Windows Sensors](/windows/uwp/devices-sensors/sensors) — but these are not direct equivalents and require platform-specific implementation
+- **HealthKit / ARKit / CoreML**: Windows has related technology areas, including [Windows ML](/windows/ai/new-windows-ml/overview) and [Windows Sensors](/windows/uwp/devices-sensors/sensors), but these aren't direct equivalents and require platform-specific implementation
 - **App Clips**: No direct equivalent — consider [web-to-app linking](/windows/uwp/launch-resume/web-to-app-linking)
 
 ## Related content
