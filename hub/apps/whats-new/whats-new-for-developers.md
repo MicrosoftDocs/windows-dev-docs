@@ -4,7 +4,7 @@ description: Explore new Windows platform capabilities, SDK and API updates, des
 keywords: what's new, Windows 11, Windows, developers, WinUI, sdk, tools
 author: GrantMeStrength
 ms.author: jken
-ms.date: 11/18/2026
+ms.date: 12/02/2026
 ms.topic: whats-new
 ms.localizationpriority: medium
 ---
@@ -19,16 +19,16 @@ This section curates the latest platform capabilities, SDK and API additions, AI
 
 Find the latest downloads, release notes, and updates for the Windows SDK, Windows App SDK, and WinUI 3.
 
-Versions below are current as of November 18, 2026. Use the release notes to review the changes and requirements for each channel or SDK build.
+Versions below are current as of December 2, 2026. Use the release notes to review the changes and requirements for each channel or SDK build.
 
 :::row:::
     :::column:::
         ![Windows App SDK icon](images/wasdk-hero.png)<br>
         **Windows App SDK**<br>
         Latest stable: 2.7.0<br>
-        Latest experimental: 2.6.6-experimental<br>
+        Latest experimental: 2.7.1-experimental<br>
         [Stable release notes](../windows-app-sdk/release-notes/windows-app-sdk-2-0.md?pivots=stable#version-270)<br>
-        [Experimental release notes](../windows-app-sdk/release-notes/windows-app-sdk-2-0.md?pivots=experimental#version-26-experimental-266-experimental)<br>
+        [Experimental release notes](../windows-app-sdk/release-notes/windows-app-sdk-2-0.md?pivots=experimental#version-27-experimental-271-experimental)<br>
         [View downloads](../windows-app-sdk/downloads.md)
     :::column-end:::
     :::column:::
@@ -43,10 +43,33 @@ Versions below are current as of November 18, 2026. Use the release notes to rev
 
 ---
 
+## Highlights – December 2026
+
+### SDK releases and developer blog posts
+
+- **DirectX Agility SDK 1.621 and Shader Model 6.10**: The December 2 release brings LinAlg Matrix to general availability for hardware-accelerated matrix operations, along with shader debugging and other Direct3D 12 improvements. Hardware and driver support varies by feature. [PIX 2612.02](https://devblogs.microsoft.com/pix/pix-2612-02/) adds day-one debugging support, although inspecting LinAlg matrix variables isn't yet available. See the [Agility SDK 1.621 announcement](https://devblogs.microsoft.com/directx/agility-sdk-1-621-retail-and-shader-model-6-10/).
+- **WARP 1.0.23**: This is the first Windows Advanced Rasterization Platform release licensed for redistribution with Windows applications. Release builds have deployment and licensing requirements; preview builds remain for development and testing. See [WARP is now redistributable with your Windows applications](https://devblogs.microsoft.com/directx/warp-is-now-redistributable-with-your-windows-applications/).
+- **DirectStorage 1.4 and Game Asset Conditioning Library 1.2**: Both releases move out of preview. DirectStorage adds Zstd decompression on the GPU or CPU, and GACL helps compress textures for game distribution. GPU support varies, and some GACL features remain experimental. See the [DirectStorage and GACL announcement](https://devblogs.microsoft.com/directx/directstorage-1-4-and-the-game-asset-conditioning-library-1-2-are-now-available/).
+- **Windows App SDK 2.7 Experimental (2.7.1-experimental)**: The December 1 release adds experimental WinUI window placement persistence and TableView header styling and column auto-fit. It also updates App Content Search recovery and batch results, VideoScaler device selection, and CMake metapackage support. Experimental APIs can change and aren't intended for production apps. See the [Windows App SDK 2.7 experimental release notes](../windows-app-sdk/release-notes/windows-app-sdk-2-0.md?pivots=experimental#version-27-experimental-271-experimental).
+- **Preserve application data during MSIX removal**: A new Inside MSIX post explains how to preserve `ApplicationData` when removing a package for a user with Windows or Windows App SDK deployment APIs or PowerShell. Other package-associated data isn't preserved by this option. See [PreserveApplicationData](https://devblogs.microsoft.com/insidemsix/preserveapplicationdata-msix-package-removal/).
+- **Intelligent Terminal 0.3.3301.0 (experimental)**: The update adds OSC 7501 support for live status from compatible tools, including over SSH, and improves custom agent profiles, session restoration, and shell integration. See [Intelligent Terminal v0.3.33](https://devblogs.microsoft.com/commandline/intelligent-terminal-v0-3-33-quality-improvements-across-agents-sidebar-and-sessions/).
+
+### Documentation highlights
+
+- **TableView column headers and sizing**: The TableView guide describes experimental header styling and mouse double-click auto-fit introduced in Windows App SDK 2.7.1-experimental, including resize constraints. See [TableView control for WinUI apps](../develop/ui/controls/table-view.md).
+- **Windows App SDK deployment guidance**: Updated guidance distinguishes Bootstrapper auto-initialization, explicit initialization, and self-contained deployment. See [Tutorial: Use the bootstrapper API in an unpackaged app](../windows-app-sdk/tutorial-unpackaged-deployment.md).
+- **Windows Program support**: Updated guidance explains support routes for Store publishers, including account-specific options and app certification issues. See [Help and guidance for Windows developers](../develop/support.md#partner-center-and-store-support).
+
+---
+
 ## Highlights – November 2026
 
 ### SDK releases and developer blog posts
 
+- **Visual Studio 2026 version 18.12**: The November update improves large-solution workflows and Copilot Chat, and adds Change Groups for pull request review. Extension authors can also publish SDK-targeted payloads for multiple Visual Studio versions under one Marketplace entry. See the [November update](https://devblogs.microsoft.com/visualstudio/visual-studio-november-update-faster-workflows-better-reviews/) and [extension compatibility model](https://devblogs.microsoft.com/visualstudio/a-new-compatibility-model-for-visual-studio-extensions/).
+- **Local models in .NET apps on Windows**: A .NET blog tutorial uses Llama on Windows and Microsoft.Extensions.AI to call a local model from a .NET 11 app. See [Run local models in your .NET apps with Llama on Windows](https://devblogs.microsoft.com/dotnet/local-models-dotnet-llama-windows/).
+- **Inside MSIX: package manifests**: Learn how packaging projects transform the `Package.appxmanifest` template into the `AppxManifest.xml` consumed by the packaging toolchain. See [Package.appxmanifest vs AppxManifest.xml](https://devblogs.microsoft.com/insidemsix/package-appxmanifest-vs-appxmanifest-xml/).
+- **Enterprise deployment of governed agents**: The November 17 Windows Developer Blog post describes identity, MXC containment, and management considerations for agent deployments, including policy evidence and staged rollout. Intune MXC configuration is in private preview, and support varies by scenario. See [Enterprise Deployment of Governed Agents on Windows](https://blogs.windows.com/windowsdeveloper/2026/11/17/enterprise-deployment-of-governed-agents-on-windows/).
 - **Windows App SDK 2.7.0**: The November 17 stable release enables the Language Model APIs on devices with a compatible GPU, adds model name and version properties and low-rank adaptation (LoRA) adapter compatibility status, and adds response statuses for insufficient video memory and Game Mode. It updates ONNX Runtime to 1.28.3 and includes WinUI, input, and ARM64EC startup fixes. GPU support requires compatible hardware; model identity and detailed adapter compatibility results also depend on the installed AI components. See the [Windows App SDK 2.7.0 release notes](../windows-app-sdk/release-notes/windows-app-sdk-2-0.md?pivots=stable#version-270).
 - **.NET 11 (generally available)**: The November 10 release adds C# 15, runtime and library improvements, and SDK tooling updates, including a Native AOT CLI host and an MSBuild server enabled by default to reduce repeated startup work. .NET 11 is a Standard Term Support (STS) release; .NET 10 remains a supported Long Term Support (LTS) option. Review the support policy and breaking changes before upgrading. See [Announcing .NET 11](https://devblogs.microsoft.com/dotnet/announcing-dotnet-11/).
 - **Windows App Development CLI 0.8**: The November 9 release of this public-preview CLI adds WinUI DevTools in experimental preview, local ETW-based performance profiling, and build, run, and MSIX packaging support for C++ `.vcxproj` projects. DevTools lets you inspect a running WinUI 3 app, try property changes, and leave element-specific comments for a coding agent. Live property edits don't persist in source. See [Windows App Development CLI v0.8: WinUI DevTools Experimental Preview](https://devblogs.microsoft.com/ifdef-windows/windows-app-development-cli-v0-8/).
