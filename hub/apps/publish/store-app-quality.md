@@ -1,7 +1,7 @@
 ---
 title: App Quality
 description: It’s important to customers and developers alike that apps in the Store are enjoyable, entertaining and worthwhile. To help developers hit that mark, we're providing this overview of some of the key aspects of app quality.
-ms.date: 10/30/2022
+ms.date: 09/06/2026
 ms.topic: article
 keywords: store policies agreement
 ms.localizationpriority: high
@@ -67,7 +67,7 @@ If you want downloads to pay off, do something truly amazing, enjoyable, or usef
     - Does your game offer interesting gameplay and different outcomes?
     - Is your guide or tutorial app worth more than a single use? Does it provide anything customers can’t find with a quick browser search?
     - Does your informational or RSS app offer more than just a collection of links? Does it provide organization, dynamic updates, or other features than distinguish make it more than a “favorites” list?
-- Make it easy to use and appealing. The single biggest quality hallmark for users is UI. Quality UI is clean, simple, intuitive and consistent with the platform. Your UI can provide users transparent access to features, leveraging controls and conventions that users expect in their device platform. See [Design and UI](https://developer.microsoft.com/windows/apps/design) for some great ideas.
+- Make it easy to use and appealing. The single biggest quality hallmark for users is UI. Quality UI is clean, simple, intuitive and consistent with the platform. Your UI can provide users transparent access to features, leveraging controls and conventions that users expect in their device platform. See [Design and UI](https://learn.microsoft.com/windows/apps/design/) for some great ideas.
 - Add just one useful feature no one else offers, and you’ve given users a reason to keep this app and look for your other apps. To stand out, offer either a new type of app or new functionality in an existing type. Functionality is especially critical in crowded segments of the Store.
 - Provide value and be generous. For example, if you build a cooking app, include enough recipes to entice customers to add your app to their devices. Similarly, an app that provides a static collection of sports results is more appealing when its regularly updated with current statistics.
 
@@ -78,7 +78,7 @@ Customers value your attention to their feedback and needs. Satisfied customers 
 
 - Ask how your app is doing. Ask customers for ratings and reviews, and leave it to them to decide what rating to give.
 - Earn your ratings. Quality developers solicit feedback, respond to bugs and feature requests, and actively update their apps.
-- For more details, read [Engage with your customers](https://developer.microsoft.com/store/engage).
+- For more details, read [Engage with your customers](https://learn.microsoft.com/windows/apps/publish/engage-with-your-customers).
 
 
 ### See also

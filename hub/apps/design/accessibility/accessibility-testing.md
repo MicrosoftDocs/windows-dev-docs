@@ -4,7 +4,7 @@ ms.assetid: 272D9C9E-B179-4F5A-8493-926D007A0225
 title: Accessibility testing
 label: Accessibility testing
 template: detail.hbs
-ms.date: 07/22/2026
+ms.date: 09/06/2026
 ms.topic: article
 keywords: windows 11, winui, winappsdk, windows app sdk
 ms.localizationpriority: medium
@@ -104,7 +104,7 @@ Use your app while a high-contrast theme is active to verify that all the UI ele
 
 ### Verify your app with display settings  
 
-Validate UI scaling across system DPI changes, including accessibility-driven scaling scenarios. If layout or rendering regressions appear, apply the [Guidelines for layout scaling](https://developer.microsoft.com/windows/apps/design) and add resources for affected scale factors.
+Validate UI scaling across system DPI changes, including accessibility-driven scaling scenarios. If layout or rendering regressions appear, apply the [Guidelines for layout scaling](https://learn.microsoft.com/windows/apps/design/) and add resources for affected scale factors.
 
 ### Verify main app scenarios by using Narrator
 

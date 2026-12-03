@@ -4,7 +4,7 @@ ms.assetid: A6393A57-53F2-4F06-89AF-0D806FD76DB0
 title: Designing inclusive software in Windows
 label: Designing inclusive software
 template: detail.hbs
-ms.date: 09/14/2026
+ms.date: 12/03/2026
 ms.topic: how-to
 keywords: windows 11, winui, winappsdk, windows app sdk
 ms.localizationpriority: medium
@@ -103,7 +103,7 @@ In summary, apply these seven steps to keep inclusive design actionable througho
 2. Prefer framework-provided controls where possible to maximize built-in accessibility support and reduce custom maintenance cost.  
 3. Design a logical hierarchy that defines standard controls, custom controls, and keyboard focus behavior in the UI.  
 4. Build support for core system behaviors (such as keyboard navigation, high contrast, and high DPI) into the product architecture.  
-5. Implement and validate against authoritative guidance, including the [Microsoft accessibility developer hub](https://developer.microsoft.com/windows/accessible-apps) and framework specifications.  
+5. Implement and validate against authoritative guidance, including the [Microsoft accessibility developer hub](https://learn.microsoft.com/windows/apps/develop/accessibility) and framework specifications.  
 6. Test with users who have functional needs to confirm that implemented patterns are effective in real scenarios.  
 7. Ship with clear accessibility documentation so future contributors can sustain and evolve the design intent.  
 
@@ -111,6 +111,6 @@ In summary, apply these seven steps to keep inclusive design actionable througho
 
 * [Inclusive design](https://inclusive.microsoft.design/)
 * [Engineering Software for Accessibility](https://www.microsoft.com/download/details.aspx?id=19262)
-* [Microsoft accessibility developer hub](https://developer.microsoft.com/windows/accessible-apps)
+* [Microsoft accessibility developer hub](https://learn.microsoft.com/windows/apps/develop/accessibility)
 * [Develop accessible Windows apps](../../develop/accessibility.md)
 * [Accessibility overview](accessibility-overview.md)
