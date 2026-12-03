@@ -4,7 +4,7 @@ author: GrantMeStrength
 ms.author: jken
 description: Find Windows app development support, troubleshooting guidance, community resources, and links to current tools and SDK documentation.
 ms.topic: overview
-ms.date: 10/23/2026
+ms.date: 12/02/2026
 ms.localizationpriority: medium
 ---
 
@@ -29,6 +29,7 @@ Use this table to find the right resource for your scenario:
 | Report a bug in WinUI | [WinUI issues on GitHub](https://github.com/microsoft/microsoft-ui-xaml/issues) |
 | Ask a technical question | [Microsoft Q&A](/answers/questions/) or [Stack Overflow](https://stackoverflow.com/questions/tagged/windows-app-sdk) |
 | Publish an app to the Microsoft Store | [Create a developer account](https://storedeveloper.microsoft.com/) |
+| Report app certification failures | [Report app certification issues](mailto:reportapp@microsoft.com) |
 
 ## Getting started
 
@@ -108,13 +109,64 @@ Follow the latest news, updates, and tips from the Windows developer team.
 
 ## Partner Center and Store support
 
-If you're publishing apps to the Microsoft Store or need help with Partner Center accounts, submissions, or certification:
+The Windows Program lets enrolled partners sign and publish apps and games to the Microsoft Store. Follow this guidance to get Microsoft support for issues in the Partner Center dashboard, including app management, account settings, enrollment, insights, and earnings or payouts.
 
 ### Store publishers
 
-- **[Partner Center dashboard](https://partner.microsoft.com/dashboard)** - Manage your apps and submissions
-- **Create a support case with Dev Center support** - Get help with Partner Center account management, enrollment, app management, payouts and more - [Entra ID users click here](https://engagecenter.microsoft.com/#view/Microsoft_AzureCXP_EngageHub/EngageHubMenu.MenuView/targetExperience/sfb/sapId/bc9d4067-7218-61b9-1d2c-68ae591acf9d) and [MSA users click here](https://engagecenter.microsoft.com/f8cdef31-a31e-4b4a-93e4-5f571e91255a/#view/Microsoft_AzureCXP_EngageHub/EngageHubMenu.MenuView/targetExperience/sfb/sapId/bc9d4067-7218-61b9-1d2c-68ae591acf9d).
-- **[Report app certification issues](mailto:reportapp@microsoft.com)** - Contact the certification team about specific app failures
+For app certification failures, contact the certification team. For other issues, choose the support route that matches your account and issue:
+
+| Account and issue | Support option |
+|---|---|
+| App certification failures | [Report app certification issues](mailto:reportapp@microsoft.com) - Contact the certification team about specific app failures. |
+| Microsoft Entra ID account with a Windows account settings, enrollment, or earnings question | [Option 1: Open a case in Partner Center](#option-1-open-a-case-in-partner-center-microsoft-entra-id-users) (recommended) |
+| Microsoft account (MSA) with an app management, account settings, enrollment, insights, or earnings question | [Option 2: Open a case in Microsoft Engage Center](#option-2-open-a-case-in-microsoft-engage-center) |
+| Microsoft Entra ID account with an app management or insights question | [Option 2: Open a case in Microsoft Engage Center](#option-2-open-a-case-in-microsoft-engage-center) |
+
+#### Option 1: Open a case in Partner Center (Microsoft Entra ID users)
+
+Partner Center routes Windows account settings, enrollment, and earnings support topics directly to the Windows Program support team.
+
+> [!NOTE]
+> For app management and insights, use [Microsoft Engage Center](#option-2-open-a-case-in-microsoft-engage-center) instead.
+
+1. Go to [Partner Center](https://partner.microsoft.com/dashboard) and sign in with your Partner Center account that's enrolled in the Windows Program.
+1. Select **AI Assistant and Support** in the upper-right corner. Under **How can I help?**, select the **Account Settings** topic, and enter **Windows enrollment** or **Windows profile**.
+1. Select **Contact Support**. In **Workspace**, keep **Account Settings** for account settings questions, or change it to **Enrollment** or **Earnings** for those questions.
+1. In **Problem Type**, enter **Windows** to display the available Windows topics for the selected workspace. Select the most appropriate topic:
+
+   | Question | Topic |
+   |---|---|
+   | Windows developer enrollment | **Enrollment** > **Developer Enrollment** > **Enroll as a Developer for Windows (Apps and Games)** |
+   | Windows users and roles | **Account Settings** > **User and role management**, then search for Windows topics |
+   | Windows profile | **Account Settings** > **Windows profile** |
+   | Developer earnings or payouts | **Earnings** > **Earnings (Developer)**, then search for Windows topics |
+   | Vetting | **Account Settings** > **Account verification** or **Identity verification**. These topics route directly to the vetting support team. |
+
+1. Select **Review Solutions** to check the available self-service guidance, which is updated with common scenarios. If the solutions don't resolve your issue, select **Create support request**.
+1. In **Problem Details**, describe the issue in as much detail as possible. Use **Upload files** to add screenshots or other files that help support understand the issue, then complete **Contact Info**.
+1. Review the request and select **Submit request**.
+
+> [!NOTE]
+> Work is in progress to expand Partner Center AI assistant to include Windows Microsoft Learn documentation. The estimated timeframe is by the end of January 2027.
+
+#### Option 2: Open a case in Microsoft Engage Center
+
+Microsoft Engage Center is the fastest path to the Windows Program support team for Windows app management. Use this option if you sign in with a Microsoft account (MSA). Microsoft Entra ID users must also use this option for app management and insights.
+
+> [!IMPORTANT]
+> You must sign in with an account that's enrolled in the Windows Program to submit a support request. If you use a different account, you can't select the correct routing choices when creating the case. There is no public option to submit a support request without signing in.
+
+1. Open the Windows Program support creation form for your account type: [Microsoft account (MSA)](https://aka.ms/DevCenterSupportMSA) or [Microsoft Entra ID](https://aka.ms/DevCenterSupport).
+1. Sign in with your Partner Center account that's enrolled in the Windows Program.
+1. Select the following values:
+
+   | Field | Value |
+   |---|---|
+   | **Product** | **Windows Apps & Games** |
+   | **Problem Type** | Select the appropriate topic: **App management**, **Account Settings**, **Enrollment**, **Insights**, or **Earnings**. |
+   | **Problem Subtype** | Select the appropriate subtopic. |
+
+1. Complete the form and submit the case. The contacts you specify receive a confirmation email with a support request number.
 
 ### Enterprise support
 
