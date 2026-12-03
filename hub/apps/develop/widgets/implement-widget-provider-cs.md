@@ -2,7 +2,7 @@
 title: Implement a widget provider in a C# Windows App
 description: Learn how to create a Windows widget provider in C#, with step-by-step implementation of widget content, data updates, and user actions.
 ms.topic: how-to
-ms.date: 10/23/2026
+ms.date: 12/03/2026
 ms.localizationpriority: medium
 author: GrantMeStrength
 ms.author: jken
@@ -813,7 +813,7 @@ After you have developed and tested your widget you can publish your app on the 
 
 ### The widgets Store Collection
 
-After your app has been published on the Microsoft Store, you can request for your app to be included in the widgets Store Collection that helps users discover apps that feature Windows Widgets. To submit your request, see [Submit your Widget information for addition to the Store Collection](https://forms.office.com/pages/responsepage.aspx?id=v4j5cvGGr0GRqy180BHbRzIsoQuXjKhIoGxHt2iT41RUNjJJM09JSlFBOFJTTDJQT1dOODBEWlNYQy4u&wdLOR=c3CBC769A-D2E1-4558-8FAF-09B14B60351D).
+After your app has been published on the Microsoft Store, you can request for your app to be included in the widgets Store Collection that helps users discover apps that feature Windows Widgets. To submit your request, see [Submit your Widget information for addition to the Store Collection](https://forms.cloud.microsoft/r/aZ9U1zkgpS).
 
 :::image type="content" source="images/widgets-store-collection.png" alt-text="Screenshot of the Microsoft Store showing the widgets collection that allows users to discover apps that feature Windows Widgets.":::
 
