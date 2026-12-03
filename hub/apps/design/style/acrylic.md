@@ -2,7 +2,7 @@
 description: Learn to use acrylic, a type of brush that creates a translucent texture to add depth and help establish a visual hierarchy.
 title: Acrylic material
 template: detail.hbs
-ms.date: 10/02/2026
+ms.date: 12/02/2026
 ms.topic: article
 doc-status: Published
 ms.localizationpriority: medium
@@ -81,7 +81,7 @@ In High Contrast mode, users continue to see the familiar background color of th
 In addition, only background acrylic will replace its translucency and texture with a solid color:
 
 - When an app window on desktop deactivates.
-- When the app is running on Xbox, HoloLens, or in tablet mode.
+- When the app is running on Xbox or in tablet mode.
 
 ### Legibility considerations
 
