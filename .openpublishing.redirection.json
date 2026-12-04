@@ -5747,7 +5747,7 @@
     },
     {
       "source_path": "hub/apps/desktop/choose-your-platform.md",
-      "redirect_url": "/windows/apps/get-started/",
+      "redirect_url": "/windows/apps/get-started/plan-your-app#choose-a-framework",
       "redirect_document_id": false
     },
     {
