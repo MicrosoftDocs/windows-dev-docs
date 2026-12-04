@@ -17,7 +17,7 @@ By following this guidance, you can create a smooth and integrated user experien
 >
 > Resume is a Limited Access Feature (LAF). To gain access to this API, you'll need to get approval from Microsoft to interoperate with the "Link to Windows" package on Android mobile devices. 
 >
-> To request access, email [wincrossdeviceapi@microsoft.com](mailto:wincrossdeviceapi@microsoft.com) with the information listed below:
+> To request access, email [WindowsCrossDeviceResumeLAF@microsoft.com](mailto:WindowsCrossDeviceResumeLAF@microsoft.com) with the information listed below:
 >
 > - A description of your user experience 
 > - A screenshot of your application where a user natively accesses web or documents 

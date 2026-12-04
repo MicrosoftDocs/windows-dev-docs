@@ -16,7 +16,7 @@ This step-by-step guide for first and third parties provides a detailed overview
 
 Resume is a Limited Access Feature (LAF). To gain access to this feature, you need to get approval from Microsoft to enable your application on Windows.
 
-To request access, email <wincrossdeviceapi@microsoft.com> with the following information: 
+To request access, email <WindowsCrossDeviceResumeLAF@microsoft.com> with the following information: 
 
 - Status of your application WNS registration and provide your application “Package SID”. 
 - Description of your user experience.
@@ -226,7 +226,7 @@ By following the steps outlined in this guide, first and third parties can succe
 
 For any queries or assistance regarding the implementation, contact our team at the following:
 
-**Email: wincrossdeviceapi@microsoft.com**
+**Email: WindowsCrossDeviceResumeLAF@microsoft.com**
 
 We're here to help ensure a smooth integration process.
 
