@@ -1,7 +1,7 @@
 ---
 title: Plan your Windows app
 description: Make two early decisions for a new Windows app, which framework to use and how you'll distribute it, before you start building.
-ms.date: 11/10/2026
+ms.date: 12/04/2026
 ms.topic: concept-article
 author: GrantMeStrength
 ms.author: jken
@@ -16,8 +16,9 @@ Two decisions shape everything that follows when you build a Windows app: which 
 
 | If you want to... | Consider |
 |---|---|
-| Build a new app with the latest Windows design and features | [WinUI](../winui/winui3/index.md) |
-| Build a new app with WPF or Windows Forms skills you already have | [WPF](/dotnet/desktop/wpf/overview/) or [Windows Forms](/dotnet/desktop/winforms/overview/). You can add Windows features later with the Windows App SDK. |
+| Build a new app with the latest Windows design and features | [WinUI 3](../winui/winui3/index.md) with the Windows App SDK. **Recommended for new apps.** [Get started](start-here.md). |
+| Build a new app with WPF skills you already have | [WPF](/dotnet/desktop/wpf/overview/). You can add Windows features later with the Windows App SDK. [Get started](/dotnet/desktop/wpf/get-started/create-app-visual-studio). |
+| Build a new app with Windows Forms skills you already have | [Windows Forms](/dotnet/desktop/winforms/overview/). You can add Windows features later with the Windows App SDK. [Get started](/dotnet/desktop/winforms/get-started/create-app-visual-studio). |
 | Extend an existing WPF or Windows Forms app | Keep your framework, and add Windows features with the Windows App SDK. |
 | Share most of your code with other platforms | A cross-platform framework, such as .NET MAUI or React Native for Windows. |
 
