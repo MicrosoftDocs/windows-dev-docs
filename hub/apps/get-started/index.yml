@@ -6,7 +6,7 @@ metadata:
   author: GrantMeStrength
   ms.author: jken
   ms.topic: overview
-  ms.date: 11/04/2026
+  ms.date: 12/04/2026
 brand: windows
 tocType: single
 productOverview:
@@ -32,6 +32,14 @@ coreWorkflows:
   title: Build your WinUI skills
   summary: Learn core WinUI concepts, explore the controls, or build an app with a guided tutorial.
   items:
+    - icon:
+        src: ../images/fluent-blue/code.svg
+        alt: Code brackets.
+      title: Coming from web or another platform?
+      description: Find Windows development guidance for your web, macOS, Linux, mobile, or .NET background.
+      links:
+        - text: Coming to Windows development
+          url: ../whats-new/coming-to-windows.md
     - icon:
         src: ../images/fluent-blue/code.svg
         alt: Code brackets.

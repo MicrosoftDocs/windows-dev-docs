@@ -4,7 +4,7 @@ description: An end-to-end guide for indie developers — from a built app to us
 author: GrantMeStrength
 ms.author: jken
 ms.topic: concept-article
-ms.date: 08/29/2026
+ms.date: 12/04/2026
 ms.localizationpriority: high
 ---
 
@@ -59,7 +59,7 @@ WPF and WinForms projects do not produce MSIX by default. You have a few options
 **Option A: Windows Application Packaging Project (MSIX)**  
 Add a Windows Application Packaging Project to your solution in Visual Studio. This wraps your app in an MSIX package, giving you package identity, Store eligibility, and App Installer–based updates. This is the recommended approach for Store submission.
 
-→ [Package your desktop app using single-project MSIX](../windows-app-sdk/single-project-msix.md)
+→ [Package your desktop app using a Windows Application Packaging Project](/windows/msix/desktop/desktop-to-uwp-packaging-dot-net)
 
 **Option B: `dotnet publish` (self-contained EXE)**  
 For direct download distribution, `dotnet publish` with `--self-contained` produces a standalone EXE that includes the .NET runtime — users don't need to install .NET separately.

@@ -2,7 +2,7 @@
 title: Security and identity
 description: This article provides an index of development features that are related to security and identity scenarios in Windows apps.
 ms.topic: overview
-ms.date: 11/23/2026
+ms.date: 12/04/2026
 #customer intent: As a Windows developer, I want to learn to use security and identity features available to Windows apps so that I can build more secure apps.
 ---
 
@@ -16,11 +16,11 @@ Windows provides a wide variety of APIs related to security and identity scenari
 
 ### Windows App SDK APIs
 
-The [Windows App SDK](../../windows-app-sdk/index.md) provides APIs related to OAuth 2.0 authorization flows. There are also a few helper APIs in the [Microsoft.Windows.Security.AccessControl](/windows/windows-app-sdk/api/winrt/microsoft.windows.security.accesscontrol) namespace. These APIs are related to named object sharing between packaged apps and Win32 applications.
+The [Windows App SDK](../../windows-app-sdk/index.md) provides experimental APIs related to OAuth 2.0 authorization flows. There are also a few helper APIs in the [Microsoft.Windows.Security.AccessControl](/windows/windows-app-sdk/api/winrt/microsoft.windows.security.accesscontrol) namespace. These APIs are related to named object sharing between packaged apps and Win32 applications.
 
 | Article | Description |
 |---------|-------------|
-| [Implement OAuth 2.0 functionality in Windows apps](oauth2.md) | The new OAuth2Manager in Windows App SDK enables desktop applications such as WinUI to seamlessly perform OAuth 2.0 authentication in Windows apps. This article describes how to implement OAuth 2.0 with the Windows App SDK. |
+| [Implement OAuth 2.0 functionality in Windows apps (experimental)](oauth2.md) | The experimental OAuth2Manager in Windows App SDK enables desktop applications such as WinUI to seamlessly perform OAuth 2.0 authentication in Windows apps. This article describes how to implement OAuth 2.0 with the Windows App SDK. |
 
 ### Sign in with Microsoft (MSAL.NET + Web Account Manager)
 
@@ -35,7 +35,7 @@ For apps that need users to sign in with a **Microsoft account or Microsoft Entr
 | [Retrieve a window handle (HWND)](../ui/retrieve-hwnd.md) | Web Account Manager requires your app's window handle (HWND) to display authentication UI. This article shows how to retrieve it in WPF, WinForms, and WinUI 3. |
 
 > [!NOTE]
-> Web Account Manager supports Microsoft accounts and Microsoft Entra ID accounts only. If you need to authenticate with a third-party identity provider (Google, GitHub, etc.) or Azure AD B2C, use [OAuth2Manager](oauth2.md) or another general-purpose OAuth 2.0 library instead.
+> Web Account Manager supports Microsoft accounts and Microsoft Entra ID accounts only. If you need to authenticate with a third-party identity provider (Google, GitHub, etc.) or Azure AD B2C, use [OAuth2Manager (experimental)](oauth2.md) or another general-purpose OAuth 2.0 library instead.
 
 ### WinRT APIs
 
