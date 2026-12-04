@@ -2,7 +2,7 @@
 title: Latest Windows App SDK downloads
 description: This page provides links to the latest downloads of the Windows App SDK for all three release channels (stable, preview, and experimental).
 ms.topic: article
-ms.date: 12/01/2026
+ms.date: 12/04/2026
 keywords: windows, winrt, win32, windows app development, Windows App SDK
 ms.localizationpriority: medium
 ---
@@ -13,7 +13,7 @@ This page provides links to the *latest* downloads of the [Windows App SDK](inde
 
 ## Stable release
 
-### Windows App SDK 2.0
+### Windows App SDK 2.x
 
 | Version | Runtime downloads |
 |--|--|

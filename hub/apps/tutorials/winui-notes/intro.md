@@ -3,7 +3,7 @@ title: Build a WinUI 3 notes app
 description: Learn XAML and C# fundamentals by building a two-page WinUI 3 notes app with local file storage, data binding, and navigation.
 author: GrantMeStrength
 ms.author: jken
-ms.date: 11/13/2026
+ms.date: 12/04/2026
 ms.topic: tutorial
 ms.localizationpriority: medium
 ---
@@ -46,7 +46,7 @@ _NotePage_
 Follow the Visual Studio path in [Build your first WinUI app](../../get-started/start-here.md?tabs=visual-studio) to install your tools and create a packaged C# project with these settings:
 
 - **Project name:** `WinUINotes`. Use this exact name so the project's namespace matches the tutorial code.
-- **Windows App SDK:** In **Solution Explorer**, right-click the **WinUINotes** project and select **Manage NuGet Packages**. Install or update `Microsoft.WindowsAppSDK` to version **2.6.5**. For details, see the [release notes](../../windows-app-sdk/release-notes/windows-app-sdk-2-0.md?pivots=stable#version-265).
+- **Windows App SDK:** In **Solution Explorer**, right-click the **WinUINotes** project and select **Manage NuGet Packages**. Install or update `Microsoft.WindowsAppSDK` to the latest stable **2.x** release. For the current version, see [Windows App SDK downloads](../../windows-app-sdk/downloads.md#stable-release).
 
 Build and launch the blank `WinUINotes` project before continuing. You should see an empty window that looks like this:
 
