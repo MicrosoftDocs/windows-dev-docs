@@ -2,26 +2,26 @@
 ms.assetid: 78D833B9-E528-4BCA-9C48-A757F17E6C22
 title: Windows App Certification Kit
 description: To give your app the best chance of being published on the Microsoft Store, or becoming Windows Certified, validate and test it locally before you submit it for certification. This topic shows you how to install and run the Windows App Certification Kit.
-ms.date: 07/14/2025
+ms.date: 12/07/2026
 ms.topic: article
-keywords: windows 10, uwp, app certification
+keywords: windows 11, uwp, app certification
 ms.localizationpriority: medium
 ---
 # Windows App Certification Kit
 
-To get your app [Windows Certified](/windows/win32/win_cert/windows-certification-portal) or prepare it for [publication to the Microsoft Store](/windows/apps/publish/publish-your-app/create-app-submission?pivots=store-installer-msix), you should validate and test it locally first. This topic shows you how to install and run the [Windows App Certification Kit](https://developer.microsoft.com/windows/develop/app-certification-kit) to ensure your app is safe and efficient.
+To get your app [Windows Certified](/windows/win32/win_cert/windows-certification-portal) or prepare it for [publication to the Microsoft Store](/windows/apps/publish/publish-your-app/create-app-submission?pivots=store-installer-msix), you should validate and test it locally first. This topic shows you how to install and run the [Windows App Certification Kit](/windows/apps/windows-sdk/downloads) to ensure your app is safe and efficient.
 
 ## Prerequisites
 
-Prerequisites for testing a Universal Windows app:
+For a new test environment, use the following setup to test a Universal Windows app:
 
-- You must install and run Windows 10.
-- You must install the [Windows App Certification Kit](https://developer.microsoft.com/windows/downloads/windows-10-sdk/), which is included in the Windows Software Development Kit (SDK) for Windows 10.
+- Use a test computer running a [supported release of Windows 11](/windows/release-health/supported-versions-windows-client).
+- Install the Windows App Certification Kit, which is included in the [Windows SDK](/windows/apps/windows-sdk/downloads). For the SDK's operating system and hardware requirements, see [Windows SDK system requirements](/windows/apps/windows-sdk/#system-requirements).
 - You must [enable your device for development](/windows/apps/get-started/enable-your-device-for-development).
 - You must deploy the Windows app that you want to test to your computer.
 
 > [!NOTE]
-> **In-place upgrades:** Installing a more recent [Windows App Certification Kit](https://developer.microsoft.com/windows/develop/app-certification-kit) will replace any previously installed version of the kit.
+> **In-place upgrades:** Installing a more recent Windows App Certification Kit will replace any previously installed version of the kit.
 
 ## What's new
 
@@ -57,7 +57,7 @@ For Desktop Bridge Apps using Windows SDK Version 10.0.15063 please ignore any f
 
 3. After you have input or selected the app that you want to test, click **Next**.
 
-4. From the next screen, you will see the test workflow that aligns to the app type you are testing. If a test is grayed out in the list, the test is not applicable to your environment. For example, if you are testing a Windows 10 app on Windows 7, only static tests will apply to the workflow. Note that the Microsoft Store may apply all tests from this workflow. Select the tests you want to run and click **Next**.
+4. From the next screen, you will see the test workflow that aligns to the app type you are testing. If a test is grayed out in the list, the test is not applicable to your environment. Note that the Microsoft Store may apply all tests from this workflow. Select the tests you want to run and click **Next**.
 
     The Windows App Certification Kit begins validating the app.
 
