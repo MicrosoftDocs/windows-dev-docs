@@ -25,6 +25,11 @@ In trigger-key mode, press and hold the base letter, then press the activation k
 
 For example, to type `à`, press and hold <kbd>A</kbd>, then press <kbd>Space</kbd>. By default, **Input delay (ms)** is `300`, and the minimum value is `100`.
 
+Accents for uppercase letters are also supported. Simply hold <kbd>Shift</kbd> and the letter, as if you were typing an uppercase letter normally, and then press <kbd>Space</kbd> to activate Quick Accent.
+
+> [!NOTE]
+> Some keyboards may not support every combination of <kbd>Left Shift</kbd> + <kbd>Letter</kbd> + <kbd>Space</kbd>. If Quick Accent doesn't activate for an uppercase letter using <kbd>Space</kbd>, try using <kbd>Right Shift</kbd> instead of <kbd>Left Shift</kbd>. Alternatively, use the arrow keys instead of <kbd>Space</kbd>, or use **Press-and-hold activation**, which is described next.
+
 ### Press-and-hold activation
 
 In **Press and hold the letter** mode, Quick Accent types the base letter immediately. If you keep holding the letter, the picker opens automatically after the **Hold duration (ms)** time passes. Use the arrow keys or <kbd>Space</kbd> to choose a character, then release the letter to replace the original letter with the selected character. If you don't select a character, the original letter remains.
