@@ -2,7 +2,7 @@
 title: Windows App SDK 2.0 release notes
 description: Release notes for Windows App SDK 2.0 across the Stable, Preview, and Experimental channels, with feature highlights, bug fixes, and API changes.
 ms.topic: release-notes
-ms.date: 12/01/2026
+ms.date: 12/07/2026
 keywords: windows win32, windows app development, Windows App SDK, release notes
 ms.localizationpriority: medium
 zone_pivot_groups: wasdk-release-channels
@@ -13,6 +13,18 @@ zone_pivot_groups: wasdk-release-channels
 [!INCLUDE [wasdk-releasenotes](../../../includes/wasdk-release-notes.md)]
 
 :::zone pivot="stable"
+
+## Version 2.7.2
+
+Released: **December 8, 2026** <br><br>
+
+<details><summary>Updated Windows ML</summary>
+
+>
+> The Windows ML dependency has been updated to version 2.5.103. **ExecutionProviderCatalog.FindAllProviders** now returns the WebGPU execution provider by default, so apps can acquire it with **ExecutionProvider.EnsureReadyAsync**.
+>
+
+</details>
 
 ## Version 2.7.0
 
