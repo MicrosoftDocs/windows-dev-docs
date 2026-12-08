@@ -2,7 +2,7 @@
 description: A teaching tip is a semi-persistent and content-rich flyout that provides contextual information.
 title: Teaching tips
 template: detail.hbs
-ms.date: 02/26/2025
+ms.date: 12/08/2026
 ms.topic: concept-article
 keywords: winui, xaml controls
 ms.custom: 19H1
@@ -222,7 +222,7 @@ A custom action button can be added by setting [ActionButtonContent](/windows/wi
 </Button>
 ```
 
-![A sample app with a teaching tip targeting the save button. The tip title reads "Saving automatically" and the subtitle reads "We save your changes as you go - so you never have to." In the content area of the teaching tip is a CheckBox labeled "Don't show tips at startup" and underneath is text that reads "You can change your tip preferences in Settings if you change your mind" where "Settings" is a link to the app's settings page. At the bottom of the teaching are two buttons, a gray one on the left that reads "Disable" and a blue one on the right that reads "Got it!"](../images/teaching-tip-buttons.png)
+![A sample app with a teaching tip targeting the save button. The tip title reads "Saving automatically" and the subtitle reads "We save your changes as you go - so you never have to." In the content area of the teaching tip is a CheckBox labeled "Don't show tips at startup" and underneath is text that reads "You can change your tip preferences in Settings if you change your mind" where "Settings" is a link to the app's settings page. At the bottom of the teaching tip are two buttons: one on the left that reads "Disable" and one on the right that reads "Got it!"](../images/teaching-tip-buttons.png)
 
 ### Hero content
 
