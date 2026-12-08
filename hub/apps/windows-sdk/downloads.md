@@ -2,7 +2,7 @@
 title: Windows SDK downloads
 description: Downloads for the Windows SDK
 ms.topic: article
-ms.date: 09/30/2026
+ms.date: 12/07/2026
 keywords: windows win32, windows app development, Windows App SDK, windows sdk
 ms.localizationpriority: medium
 ---
@@ -17,6 +17,7 @@ For older versions, see the [Windows SDK download archive](downloads-archive.md)
 
 | Release  | Downloads |
 | ----- | -------------------------------------- |
+| **Windows SDK for Windows 11 (10.0.28000.3231)** <br/> October 2026 <br/> [Release notes](./release-notes.md#build-100280003231) | [Installer](https://go.microsoft.com/fwlink/?linkid=2389013) <br/> [ISO](https://go.microsoft.com/fwlink/?linkid=2388395) |
 | **Windows SDK for Windows 11 (10.0.28000.2957)** <br/> September 2026 <br/> [Release notes](./release-notes.md#build-100280002957) | [Installer](https://go.microsoft.com/fwlink/?linkid=2382519) <br/> [ISO](https://go.microsoft.com/fwlink/?linkid=2382418) |
 | **Windows SDK for Windows 11 (10.0.28000.2705)** <br/> August 2026 <br/> [Release notes](./release-notes.md#build-100280002705) | [Installer](https://go.microsoft.com/fwlink/?linkid=2376217) <br/> [ISO](https://go.microsoft.com/fwlink/?linkid=2375747) |
 | **Windows SDK for Windows 11 (10.0.28000.2526)** <br/> July 2026 <br/> [Release notes](./release-notes.md#build-100280002526) | [Installer](https://go.microsoft.com/fwlink/?linkid=2372508) <br/> [ISO](https://go.microsoft.com/fwlink/?linkid=2372309) |
