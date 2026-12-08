@@ -957,6 +957,7 @@ msstore init https://contoso.com --output .
 | -f, --flightId | Specifies the Flight Id where the package will be published. |
 | -prp, --packageRolloutPercentage | Specifies the rollout percentage of the package. The value must be between 0 and 100. |
 | -pid, --priceId | Specifies the base price tier to set when used with `--publish`. See [Paid apps and pricing](#paid-apps-and-pricing). |
+| -rp, --replacePackages | When used with `--publish`, removes all existing packages from the submission before adding the new ones. See [Publish Command](#publish-command). |
 | -a, --arch                  | The architecture(s) to build for. If not provided, the default architecture for the current OS, and project type, will be used. Allowed values: "x86", "x64", "arm64". Only used it used in conjunction with '--package true'. |
 | -o, --output               | The output directory where the packaged app will be stored. If not provided, the default directory for each different type of app will be used.                                                                                |
 | -ver, --version            | The version used when building the app. If not provided, the version from the project file will be used.                                                                                                                       |
@@ -1087,6 +1088,7 @@ msstore publish "C:\path\to\pwa_app"
 | -f, --flightId | Specifies the Flight Id where the package will be published. |
 | -prp, --packageRolloutPercentage | Specifies the rollout percentage of the package. The value must be between 0 and 100. |
 | -pid, --priceId | Specifies the base price tier to set on the submission, for example `Tier1012`, `Free`, or `NotAvailable`. Only needed when the Store returns a base price that the submission API doesn't accept back. See [Paid apps and pricing](#paid-apps-and-pricing). |
+| -rp, --replacePackages | Removes all existing packages from the submission before adding the new ones, so the submission only contains the packages being published. Requires at least one new package to upload. Don't use it if you publish packages separately (for example, separate .msix and .appx files) that must stay in the submission. Without this option, for each new package, the first existing package with the same file extension is replaced, so older packages may remain in the submission. |
 
 ### Paid apps and pricing
 
