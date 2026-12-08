@@ -1,7 +1,7 @@
 ---
 title: Using WinApp CLI with WinUI
 description: Create, run, debug, automate, and package WinUI 3 apps from the command line with WinApp CLI, from a new template to a signed MSIX.
-ms.date: 11/09/2026
+ms.date: 12/08/2026
 ms.topic: how-to
 ---
 
@@ -105,6 +105,61 @@ winapp run --debug-output
 ```
 
 Add `--symbols` to download symbols for full native function names. Because `--debug-output` attaches WinApp CLI as the debugger, you can't attach Visual Studio or another debugger to the same process. To debug with your IDE instead, see [Debugging with WinApp CLI](../debugging.md). For details about the stowed-exception analysis, see [WinUI stowed-exception triage](../debugging.md#winui-stowed-exception-triage).
+
+## Inspect XAML with WinUI DevTools
+
+WinApp CLI 0.8 adds WinUI DevTools in **experimental preview**. Use it to inspect a running app's visual tree, properties, bindings, and layout. The DevTools window requires Windows App SDK 1.7 or later.
+
+For supported C# and C++ WinUI projects, `winapp run .` starts the DevTools toolbar by default. Select **Select element** on the toolbar, then select a control in your app to inspect it. **Just my XAML** filters out framework and control-template elements. Source file and line information appears when DevTools can confirm a match in your project.
+
+To inspect from another terminal, launch the app with `winapp run . --detach`, then run:
+
+```powershell
+winapp devtools inspect
+winapp devtools search Save
+```
+
+Copy a selector from the results before using commands such as `get-property`, `get-source`, or `set-property`. Add `-a <pid>` when more than one app has DevTools. Add `--json` for structured output.
+
+> [!IMPORTANT]
+> Live property overrides don't edit your source files and reset when the app restarts. Setting a bound property can replace its binding for that run and can also change the app's data model; restoring the binding doesn't undo model changes. If the app persists the changed data, its effects can survive a restart. Edit your XAML and rebuild to keep a UI change in source.
+
+To leave a request for a coding agent, select **Comments** on the toolbar, select an element, and save a comment. From the project directory, run `winapp devtools comments list` to read saved comments, even after the app closes. The agent should confirm the source location, edit the source, and verify the result before resolving the comment.
+
+DevTools doesn't start automatically in CI, in Windows Sandbox, when profiling, or when you run a build-output folder rather than a project. To disable it for a local project run, use `winapp run . --devtools off`. For other launch conditions and inspection commands, see the [DevTools guide](https://github.com/microsoft/WinAppCli/blob/main/docs/guides/devtools.md).
+
+DevTools inspects the WinUI XAML tree. It complements, rather than replaces, the UI Automation commands in [Automate and verify the UI](#automate-and-verify-the-ui).
+
+## Measure WinUI performance
+
+WinApp CLI 0.8 can record local WinUI 3 activity through Event Tracing for Windows (ETW). Start a recording in an empty output directory:
+
+> [!IMPORTANT]
+> Raw traces and metadata can contain names, source paths, URIs, resource keys, and messages. Keep captures out of source control; for the example below, add `traces/` to your project's `.gitignore` or choose an output directory outside the repository. Review the raw files before sharing them; a filtered report doesn't sanitize the capture.
+
+```powershell
+winapp run . --profile .\traces\navigation --detach
+```
+
+Exercise the navigation or scrolling scenario you want to measure. Replace `CAPTURE_ID` with the capture ID returned by `run`, then stop and analyze the recording:
+
+```powershell
+winapp perf stop CAPTURE_ID
+winapp perf analyze .\traces\navigation
+winapp perf analyze .\traces\navigation --view parsing
+winapp perf analyze .\traces\navigation --view hotspots --min-frame-ms 16.67
+```
+
+The default recording stops after 30 seconds or when it reaches its size limit. Stop it before closing the app to preserve the final events. Profiling is local-only; don't combine `--profile` with `--on sandbox`.
+
+By default, recording starts after launch and can miss early initialization and XAML parsing. To capture startup, close existing instances of the app, use a new empty directory, and add `--profile-mode elevated`. Approve the recorder's administrator prompt; the app itself still runs unelevated.
+
+Check the reported startup coverage before interpreting the recording as a startup measurement. If it says `attached-to-existing; startup not recorded`, activation reused an existing process. Close that instance and record again.
+
+> [!NOTE]
+> Reports describe observed UI-thread activity, not GPU execution or displayed frame rate. Missing or lost events can produce partial results; a lack of recorded events doesn't prove that the app is fast.
+
+For capture limits, startup coverage, and interpreting partial results, see the [WinUI performance guide](https://github.com/microsoft/WinAppCli/blob/main/docs/guides/winui-performance.md). For the broader measurement workflow, see [Improve your WinUI 3 app's performance](../../../develop/performance/index.md#improve-your-winui-3-apps-performance).
 
 ## Find controls and APIs
 
