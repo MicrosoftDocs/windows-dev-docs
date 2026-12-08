@@ -2,7 +2,7 @@
 title: Forms
 description: Learn the guidelines for designing and creating XAML layouts for forms in a WinUI app.
 template: detail.hbs
-ms.date: 09/24/2020
+ms.date: 12/08/2026
 ms.topic: article
 keywords: windows 10, winui, fluent
 ---
@@ -10,8 +10,6 @@ keywords: windows 10, winui, fluent
 A form is a group of controls that collect and submit data from users. Forms are typically used for settings pages, surveys, creating accounts, and much more. 
 
 This article discusses design guidelines for creating XAML layouts for forms.
-
-![Example of form](images/pivot-header.png)
 
 ## When should you use a form?
 A form is a dedicated page for collecting data inputs that are clearly related to each other. You should use a form when you need to explicitly collect data from a user. You might create a form for a user to:

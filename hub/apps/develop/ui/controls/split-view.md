@@ -4,7 +4,7 @@ ms.assetid: E9E4537F-1160-4183-9A83-26602FCFDC9A
 description: A split view control has an expandable/collapsible pane and a content area.
 label: Split view
 template: detail.hbs
-ms.date: 05/19/2017
+ms.date: 12/08/2026
 ms.topic: article
 keywords: windows 10, winui
 pm-contact: yulikl
@@ -18,11 +18,6 @@ ms.localizationpriority: medium
 A split view control has an expandable/collapsible pane and a content area.
 
 > **Important APIs**: [SplitView class](/windows/windows-app-sdk/api/winrt/microsoft.UI.Xaml.Controls.SplitView)
-
-Here is an example of the Microsoft Edge app using SplitView to show its Hub.
-
-![Microsoft Edge split view example](images/split-view-edge.png)
-
 
  A split view's content area is always visible. The pane can expand and collapse or remain in an open state, and can present itself from either the left side or right side of an app window. The pane has four modes:
 
