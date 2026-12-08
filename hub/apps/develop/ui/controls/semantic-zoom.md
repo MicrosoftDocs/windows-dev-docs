@@ -4,7 +4,7 @@ title: Semantic zoom
 ms.assetid: B5C21FE7-BA83-4940-9CC1-96F6A2DC28C7
 label: Semantic zoom
 template: detail.hbs
-ms.date: 02/26/2025
+ms.date: 12/08/2026
 ms.topic: article
 doc-status: Published
 ms.localizationpriority: medium
@@ -46,12 +46,6 @@ Don't confuse semantic zooming with optical zooming. While they share both the s
 The SemanticZoom section within the Controls Gallery demonstrates a navigation experience that allows users to quickly zoom in and out of grouped sections of control types.
 
 ![example of semantic zoom used in the WinUI 3 Gallery](images/semanticzoom-gallery.gif)
-
-### Photos app
-
-Here's a semantic zoom used in the Photos app. Photos are grouped by month. Selecting a month header in the default grid view zooms out to the month list view for quicker navigation.
-
-![A semantic zoom used in the Photos app](images/control-examples/semantic-zoom-photos.png)
 
 ## Create a semantic zoom
 
