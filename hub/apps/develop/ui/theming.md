@@ -85,7 +85,7 @@ For more information about how to use theme brushes in your app, see [Theme Reso
 
 Common controls use an accent color to convey state information. By default, the accent color is the `SystemAccentColor` that users select in their Settings. However, you can also customize your app's accent color to reflect your brand.
 
-![windows controls](../../design/style/images/color/windows-controls.svg)
+![windows controls](../../design/style/images/color/windows-controls.png)
 
 :::row:::
     :::column:::
@@ -120,7 +120,7 @@ If you select a custom accent color for your app, please make sure that text and
 
 An accent color algorithm in the Windows shell generates light and dark shades of the accent color.
 
-![accent color palette](../../design/style/images/color/accent-color-palette.svg)
+![accent color palette](../../design/style/images/color/accent-color-palette.png)
 
 These shades can be accessed as [theme resources](../platform/xaml/xaml-theme-resources.md):
 
@@ -135,7 +135,7 @@ You can also access the accent color palette programmatically with the [**UISett
 
 You can use the accent color palette for color theming in your app. Below is an example of how you can use the accent color palette on a button.
 
-![Accent color palette applied to a button](../../design/style/images/color/color-theme-button.svg)
+![Accent color palette applied to a button](../../design/style/images/color/color-theme-button.png)
 
 ```xaml
 <Page.Resources>

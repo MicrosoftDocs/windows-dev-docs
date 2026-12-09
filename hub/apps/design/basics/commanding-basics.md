@@ -5,7 +5,7 @@ ms.assetid: 1DB48285-07B7-4952-80EF-02B57D4469F2
 label: Command design basics
 template: detail.hbs
 op-migration-status: ready
-ms.date: 09/24/2020
+ms.date: 12/08/2026
 ms.topic: concept-article
 ms.localizationpriority: medium
 ---
@@ -48,7 +48,7 @@ Using the right elements in a command interface can make the difference between 
 
 :::row:::
     :::column:::
-![list image](images/thumbnail-list.svg)
+![list image](images/thumbnail-list.png)
     :::column-end:::
     :::column span="2":::
 **Lists**
@@ -81,7 +81,7 @@ Lets users choose from a few options, such as when completing a survey or config
 
 :::row:::
     :::column:::
-![Predictive text entry image](images/thumbnail-autosuggest.svg)
+![Predictive text entry image](images/thumbnail-autosuggest.png)
     :::column-end:::
     :::column span="2":::
 **Predictive text entry**
@@ -104,7 +104,7 @@ Here's a list of some of the most common command surfaces.
 
 :::row:::
     :::column:::
-![app canvas image](images/thumbnail-canvas.svg)
+![app canvas image](images/thumbnail-canvas.png)
     :::column-end:::
     :::column span="2":::
 **App canvas (content area)**
@@ -115,7 +115,7 @@ If a command is constantly needed for users to complete core scenarios, put it o
 
 :::row:::
     :::column:::
-![commandbar image](images/thumbnail-commandbar.svg)
+![commandbar image](images/thumbnail-commandbar.png)
     :::column-end:::
     :::column span="2":::
 **Command bars and menu bars**
@@ -126,7 +126,7 @@ If a command is constantly needed for users to complete core scenarios, put it o
 
 :::row:::
     :::column:::
-![context menu image](images/thumbnail-contextmenu.svg)
+![context menu image](images/thumbnail-contextmenu.png)
     :::column-end:::
     :::column span="2":::
 **Menus and context menus**
@@ -150,7 +150,7 @@ Here are some ways to provide feedback in your app.
 
 :::row:::
     :::column:::
-![commandbar content area image](images/thumbnail-commandbar2.svg)
+![commandbar content area image](images/thumbnail-commandbar2.png)
     :::column-end:::
     :::column span="2":::
 **Command bar**
@@ -161,7 +161,7 @@ The content area of the [CommandBar](../../develop/ui/controls/command-bar.md) i
 
 :::row:::
     :::column:::
-![Flyout image](images/thumbnail-flyout.svg)
+![Flyout image](images/thumbnail-flyout.png)
     :::column-end:::
     :::column span="2":::
 **Flyouts**
@@ -172,7 +172,7 @@ The content area of the [CommandBar](../../develop/ui/controls/command-bar.md) i
 
 :::row:::
     :::column:::
-![Dialog image](images/thumbnail-dialog.svg)
+![Dialog image](images/thumbnail-dialog.png)
     :::column-end:::
     :::column span="2":::
 **Dialog controls**
