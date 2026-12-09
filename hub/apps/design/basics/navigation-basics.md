@@ -5,7 +5,7 @@ ms.assetid: B65D33BA-AAFE-434D-B6D5-1A0C49F59664
 label: Navigation design basics
 template: detail.hbs
 op-migration-status: ready
-ms.date: 04/03/2025
+ms.date: 12/08/2026
 ms.topic: article
 ms.localizationpriority: medium
 ---
@@ -163,7 +163,7 @@ With few exceptions, any app that has multiple pages uses a frame. Typically, an
 
 :::row:::
     :::column:::
-        ![tabs and pivot image](images/nav/thumbnail-tabs-pivot.svg)
+        ![tabs and pivot image](images/nav/thumbnail-tabs-pivot.png)
     :::column-end:::
     :::column span="2":::
         [**Top navigation**](../../develop/ui/controls/navigationview.md)
@@ -180,7 +180,7 @@ Use top navigation when:
 
 :::row:::
     :::column:::
-        ![tabs and pivot image](images/nav/thumbnail-tabs-pivot.svg)
+        ![tabs and pivot image](images/nav/thumbnail-tabs-pivot.png)
     :::column-end:::
     :::column span="2":::
         [**Tabs**](../../develop/ui/controls/tab-view.md)
@@ -197,7 +197,7 @@ Use tabs when:
 
 :::row:::
     :::column:::
-        ![tabs and pivot image](images/nav/thumbnail-tabs-pivot.svg)
+        ![tabs and pivot image](images/nav/thumbnail-tabs-pivot.png)
     :::column-end:::
     :::column span="2":::
         [**Breadcrumb**](../../develop/ui/controls/breadcrumbbar.md)

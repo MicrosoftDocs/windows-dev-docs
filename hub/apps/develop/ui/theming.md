@@ -1,7 +1,7 @@
 ---
 description: Learn how to change themes, use theme brushes, and work with accent colors in your Windows app.
 title: Theming in Windows apps
-ms.date: 02/16/2026
+ms.date: 12/08/2026
 ms.topic: how-to
 keywords: windows 11, theming, theme, light, dark, accent color, theme brushes, color API
 ms.localizationpriority: medium
@@ -55,7 +55,7 @@ When creating templates for custom controls, use theme brushes rather than hard 
 For example, these [item templates for ListView](controls/item-templates-listview.md) demonstrate how to use theme brushes in a custom template.
     :::column-end:::
     :::column:::
- ![double line list item with icon example](../../design/style/images/color/list-view.svg)
+ ![double line list item with icon example](../../design/style/images/color/list-view.png)
     :::column-end:::
 :::row-end:::
 

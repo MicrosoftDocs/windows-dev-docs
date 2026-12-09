@@ -1,7 +1,7 @@
 ---
 description: Use alignment, margin, and padding properties to arrange the layout of elements on a page.
 title: Alignment, margin, and padding for layout
-ms.date: 09/26/2024
+ms.date: 12/08/2026
 ms.topic: article
 keywords: windows 10, uwp
 ms.localizationpriority: medium
@@ -72,7 +72,7 @@ In each of these cases, elements also have a Margin property. If both Margin and
 
 Let's look at the effects of Margin and Padding on real controls. Here’s a TextBox inside of a Grid with the default Margin and Padding values of 0.
 
-![TextBox with margin and padding of 0](../../design/layout/images/xaml-layout-textbox-no-margins-padding.svg)
+![TextBox with margin and padding of 0](../../design/layout/images/xaml-layout-textbox-no-margins-padding.png)
 
 Here’s the same TextBox and Grid with Margin and Padding values on the TextBox as shown in this XAML.
 
