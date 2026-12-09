@@ -82,7 +82,7 @@ Here’s the same TextBox and Grid with Margin and Padding values on the TextBox
 </Grid>
 ```
 
-![TextBox with positive margin and padding values](../../design/layout/images/xaml-layout-textbox-with-margins-padding.svg)
+![TextBox with positive margin and padding values](../../design/layout/images/xaml-layout-textbox-with-margins-padding.png)
 
 ## Style resources
 

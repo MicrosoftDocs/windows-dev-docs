@@ -37,7 +37,7 @@ Using the right elements in a command interface can make the difference between 
 
 :::row:::
     :::column:::
-![button image](images/thumbnail-button.svg)
+![button image](images/thumbnail-button.png)
     :::column-end:::
     :::column span="2":::
 **Buttons**
@@ -59,7 +59,7 @@ Using the right elements in a command interface can make the difference between 
 
 :::row:::
     :::column:::
-![selection control image](images/thumbnail-selection.svg)
+![selection control image](images/thumbnail-selection.png)
     :::column-end:::
     :::column span="2":::
 **Selection controls**
@@ -70,7 +70,7 @@ Lets users choose from a few options, such as when completing a survey or config
 
 :::row:::
     :::column:::
-![Calendar  image](images/thumbnail-calendar.svg)
+![Calendar  image](images/thumbnail-calendar.png)
     :::column-end:::
     :::column span="2":::
 **Calendar, date and time pickers**
