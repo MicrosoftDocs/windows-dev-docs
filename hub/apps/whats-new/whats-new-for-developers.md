@@ -4,7 +4,7 @@ description: Explore new Windows platform capabilities, SDK and API updates, des
 keywords: what's new, Windows 11, Windows, developers, WinUI, sdk, tools
 author: GrantMeStrength
 ms.author: jken
-ms.date: 12/02/2026
+ms.date: 12/09/2026
 ms.topic: whats-new
 ms.localizationpriority: medium
 ---
@@ -19,22 +19,22 @@ This section curates the latest platform capabilities, SDK and API additions, AI
 
 Find the latest downloads, release notes, and updates for the Windows SDK, Windows App SDK, and WinUI 3.
 
-Versions below are current as of December 2, 2026. Use the release notes to review the changes and requirements for each channel or SDK build.
+Versions below are current as of December 8, 2026. Use the release notes to review the changes and requirements for each channel or SDK build.
 
 :::row:::
     :::column:::
         ![Windows App SDK icon](images/wasdk-hero.png)<br>
         **Windows App SDK**<br>
-        Latest stable: 2.7.0<br>
+        Latest stable: 2.7.2<br>
         Latest experimental: 2.7.1-experimental<br>
-        [Stable release notes](../windows-app-sdk/release-notes/windows-app-sdk-2-0.md?pivots=stable#version-270)<br>
+        [Stable release notes](../windows-app-sdk/release-notes/windows-app-sdk-2-0.md?pivots=stable#version-272)<br>
         [Experimental release notes](../windows-app-sdk/release-notes/windows-app-sdk-2-0.md?pivots=experimental#version-27-experimental-271-experimental)<br>
         [View downloads](../windows-app-sdk/downloads.md)
     :::column-end:::
     :::column:::
         ![Windows SDK icon](images/wsdk-hero.png)<br>
         **Windows SDK**<br>
-        Latest 28000-series build: 10.0.28000.2957<br>
+        Latest 28000-series build: 10.0.28000.3231<br>
         Latest 26100-series build: 10.0.26100.9457<br>
         [View release notes](../windows-sdk/release-notes.md)<br>
         [View downloads](../windows-sdk/downloads.md)
@@ -47,6 +47,9 @@ Versions below are current as of December 2, 2026. Use the release notes to revi
 
 ### SDK releases and developer blog posts
 
+- **Windows App SDK 2.7.2**: The December 8 stable release updates the Windows ML dependency to 2.5.103. `ExecutionProviderCatalog.FindAllProviders` now returns the WebGPU execution provider by default, so apps can acquire it with `ExecutionProvider.EnsureReadyAsync`. See the [Windows App SDK 2.7.2 release notes](../windows-app-sdk/release-notes/windows-app-sdk-2-0.md?pivots=stable#version-272).
+- **Inside MSIX: coordinate external-location updates**: The December 8 post explains how disabling a package blocks new activations and stops its existing processes while an installer coordinates updates to the package and its external payload. Changing this machine-wide status requires administrator privileges; unpackaged processes need separate coordination. See [Using PackageStatus.Disabled to Coordinate External Location Updates](https://devblogs.microsoft.com/insidemsix/packagestatus-disabled-external-location-updates/).
+- **DirectX Compute Graph Compiler (DXCGC)**: The December 8 update explains the MLIR-based compiler and runtime for Direct3D 12 and its experimental Windows ML integration. Direct gaming access remains a managed-partner private preview; public preview and open source are targeted for early 2027. See [DirectX Compute Graph Compiler (DXCGC) '26](https://devblogs.microsoft.com/directx/directx-compute-graph-compiler26-and-plans-ahead/).
 - **DirectX Agility SDK 1.621 and Shader Model 6.10**: The December 2 release brings LinAlg Matrix to general availability for hardware-accelerated matrix operations, along with shader debugging and other Direct3D 12 improvements. Hardware and driver support varies by feature. [PIX 2612.02](https://devblogs.microsoft.com/pix/pix-2612-02/) adds day-one debugging support, although inspecting LinAlg matrix variables isn't yet available. See the [Agility SDK 1.621 announcement](https://devblogs.microsoft.com/directx/agility-sdk-1-621-retail-and-shader-model-6-10/).
 - **WARP 1.0.23**: This is the first Windows Advanced Rasterization Platform release licensed for redistribution with Windows applications. Release builds have deployment and licensing requirements; preview builds remain for development and testing. See [WARP is now redistributable with your Windows applications](https://devblogs.microsoft.com/directx/warp-is-now-redistributable-with-your-windows-applications/).
 - **DirectStorage 1.4 and Game Asset Conditioning Library 1.2**: Both releases move out of preview. DirectStorage adds Zstd decompression on the GPU or CPU, and GACL helps compress textures for game distribution. GPU support varies, and some GACL features remain experimental. See the [DirectStorage and GACL announcement](https://devblogs.microsoft.com/directx/directstorage-1-4-and-the-game-asset-conditioning-library-1-2-are-now-available/).
@@ -56,9 +59,17 @@ Versions below are current as of December 2, 2026. Use the release notes to revi
 
 ### Documentation highlights
 
+- **Video super resolution: device selection and performance**: Updated `VideoScaler` guides cover scenario-specific device selection and fallback, GPU requirements, CPU performance, and frame formats and color. The documented explicit device, scenario, and quality controls require the experimental contract version 2 surface in Windows App SDK 2.6.6-experimental; don't assume availability in stable packages. See [Video super resolution](/windows/ai/apis/video-super-resolution) and [Device selection and performance](/windows/ai/apis/video-super-resolution-device-selection).
+- **Windows SDK build 10.0.28000.3231**: Release notes now cover this October 2026 SDK build, including `GetSystemPowerStatus2`, I3C user-mode headers, and DirectX color-space additions. Check API-specific runtime requirements before using them. See the [Windows SDK release notes](../windows-sdk/release-notes.md#build-100280003231).
+- **WinUI tooling in the CLI and VS Code**: Refreshed guides cover experimental WinUI DevTools inspection, local ETW performance profiling, project-based debugging, and experimental XAML IntelliSense. Both tools remain in public preview. Review toolchain prerequisites and C++/WinRT limitations in [Using WinApp CLI with WinUI](../dev-tools/winapp-cli/guides/winui.md) and [VS Code tools for Windows development](../develop/ai-assisted/vs-code-tools.md).
+- **Human control for AI agents**: Updated Windows AI guidance covers least-privilege authorization outside the model, untrusted tool and document content, and operation-specific approval for consequential actions. See [Keep agents under human control](/windows/ai/rai#keep-agents-under-human-control).
 - **TableView column headers and sizing**: The TableView guide describes experimental header styling and mouse double-click auto-fit introduced in Windows App SDK 2.7.1-experimental, including resize constraints. See [TableView control for WinUI apps](../develop/ui/controls/table-view.md).
 - **Windows App SDK deployment guidance**: Updated guidance distinguishes Bootstrapper auto-initialization, explicit initialization, and self-contained deployment. See [Tutorial: Use the bootstrapper API in an unpackaged app](../windows-app-sdk/tutorial-unpackaged-deployment.md).
 - **Windows Program support**: Updated guidance explains support routes for Store publishers, including account-specific options and app certification issues. See [Help and guidance for Windows developers](../develop/support.md#partner-center-and-store-support).
+
+### Thank you to the Windows Dev Docs team
+
+At the end of the year, we'd like to take this opportunity to thank the members of the Windows Dev Docs Team who have worked for many years on keeping information up to date and accurate, and who have moved to bigger and better things. Thanks to Alvin, Drew, Jim, Karl, Steve, Matt, Alexis, Quinn, Erika, Josh, Michael, Mick, Shawn, and so many more. Thank you for your contributions and focus on helping Windows developers.
 
 ---
 
