@@ -46,7 +46,7 @@ Let's start with the basic principles of good navigation design:
 
 Navigation should be consistent with user expectations. Using [standard controls](#use-the-right-controls) that users are familiar with and following standard conventions for icons, location, and styling will make navigation predictable and intuitive for users.
 
-![page components image](images/nav/page-components.svg)
+![page components image](images/nav/page-components.png)
 
 > *Users expect to find certain UI elements in standard locations.*
 
@@ -58,14 +58,14 @@ Fewer navigation items simplify decision making for users. Providing easy access
     :::column:::
         ![First screenshot of a green bar that has a green check mark and the word Do in it.](images/nav/do.svg)
 
-        ![navview good](images/nav/navview-good.svg)
+        ![navview good](images/nav/navview-good.png)
 
 Present navigation items in a familiar navigation menu.
     :::column-end:::
     :::column:::
         ![don't example](images/nav/dont.svg)
 
-        ![navview bad](images/nav/navview-bad.svg)
+        ![navview bad](images/nav/navview-bad.png)
 
 Don't overwhelm users with many navigation options.
     :::column-end:::
@@ -75,7 +75,7 @@ Don't overwhelm users with many navigation options.
 
 Clear paths allow for logical navigation for users. Making navigation options obvious and clarifying relationships between pages should prevent users from getting lost.
 
-![Screenshot of a mock-up of an application showing clear paths for navigation for a user.](images/nav/clarity-image.svg)
+![Screenshot of a mock-up of an application showing clear paths for navigation for a user.](images/nav/clarity-image.png)
 
 > *Destinations are clearly labeled so users know where they are.*
 
@@ -215,7 +215,7 @@ Use a breadcrumb when:
 :::row:::
     :::column:::
 
-        ![navview image](images/nav/thumbnail-navview.svg)
+        ![navview image](images/nav/thumbnail-navview.png)
     :::column-end:::
     :::column span="2":::
         [**Left navigation**](../../develop/ui/controls/navigationview.md)
@@ -245,7 +245,7 @@ List/details is well suited for email inboxes, contact lists, and data entry.
 
 :::row:::
     :::column:::
-        ![Hyperlinks and buttons image](images/nav/thumbnail-hyperlinks-buttons.svg)
+        ![Hyperlinks and buttons image](images/nav/thumbnail-hyperlinks-buttons.png)
     :::column-end:::
     :::column span="2":::
         [**Hyperlinks**](../../develop/ui/controls/hyperlinks.md)
