@@ -106,11 +106,14 @@ The **WinGet** tool supports the following options.
 | **-?, --help** | Shows additional help for WinGet. |
 | **--wait** | Prompts the user to press any key before exiting. |
 | **--logs,--open-logs** | Opens the default logs location. |
+| **--output-locale** | Sets the language of WinGet messages for the current command using a supported BCP 47 language tag. |
 | **--verbose,--verbose-logs** | Enables verbose logging for winget. |
 | **--nowarn,--ignore-warnings** | Suppresses warning outputs. |
 | **--disable-interactivity** | Disables interactive prompts. |
 | **--proxy** | Sets a proxy to use for this execution. |
 | **--no-proxy** | Disables the use of proxy for this execution. |
+
+Use `--output-locale` to override the `output.locale` setting for one invocation. This option affects WinGet messages. On commands that support `--locale`, use `--locale` to select the package information or installer locale.
 
 ## Supported installer formats
 
