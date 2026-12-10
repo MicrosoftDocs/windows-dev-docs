@@ -60,6 +60,23 @@ A benefit to the declarative (non-sequential) nature of WinGet configuration fil
 
 ![Screenshot of a PowerShell terminal running a WinGet Configuration file with the OSVersion assertion and dependent resources failing.](../../images/winget-configuration-results.png)
 
+### When should I use WinGet Configuration or DSC directly?
+
+Use WinGet Configuration for Windows project onboarding when the same file needs
+to install packages from WinGet sources and apply machine or application
+settings through DSC resources. For example, a team can install its development
+tools and configure their settings in a single `.winget` file. Use `dependsOn`
+to express which resources must complete before others can run.
+
+Use [DSC directly](/powershell/dsc/overview) when your workflow already manages
+its DSC processor and resources, or when it needs DSC resources on a platform
+that WinGet doesn't support. With [WinGet Configuration v3](/windows/package-manager/configuration/create-v3),
+WinGet uses the DSC v3 document schema. Each configuration needs a compatible
+processor and resources supported on the target system.
+
+Before applying a shared configuration, review the [configuration file and its
+resources](check.md).
+
 ### How do I use a WinGet Configuration file?
 
 To run a WinGet Configuration file, you can simply double-click to run the file in file explorer. Alternatively, you can use the [`winget configure` command](../winget/configure.md).
