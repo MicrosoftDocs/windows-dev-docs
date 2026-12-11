@@ -16,7 +16,7 @@ Mouse utilities in PowerToys is a collection of features that enhance mouse and 
 
 CursorBrake stops the cursor at the edges between monitors until you push through, so targets near an edge, like a scrollbar, a close button, or the taskbar, are easier to hit. To cross, keep pushing past the edge, or hold <kbd>Ctrl</kbd> (or the key you choose in **Cross freely while**). Outer screen edges and single-monitor setups aren't affected. You can also give a single edge its own strength, turn it off, or make it a wall that you cross only by holding that key.
 
-:::image type="content" source="images/mouse-utilities/cursorbrake.gif" alt-text="An animated gif of the PowerToys CursorBrake feature of its Mouse Utilities.":::
+:::image type="content" source="images/mouse-utilities/cursor-brake.gif" alt-text="An animated gif of the PowerToys CursorBrake feature of its Mouse Utilities.":::
 
 ### Settings
 
