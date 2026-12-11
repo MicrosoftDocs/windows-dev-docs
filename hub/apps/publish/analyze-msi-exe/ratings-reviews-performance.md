@@ -1,7 +1,7 @@
 ---
 description: Manage your app's performance in the store through ratings, reviews, and responses
 title: Ratings, reviews, and responses
-ms.date: 10/30/2022
+ms.date: 12/10/2026
 ms.topic: article
 keywords: windows 10, windows 11, uwp, msix, msi, exe, price, available, discoverable, free trial, trials, trial, apps, release date, reviews, ratings, responses, customer feedback
 ms.localizationpriority: medium
@@ -193,3 +193,11 @@ Listening and responding to your customers is only the beginning. Acting on thei
     - A reply feature that allows you to respond directly to reviews from within Partner Center.
     
     Responding to user feedback shows that you value customer input and are actively supporting your app. Keep responses professional and avoid including any personal or sensitive information.
+
+2. **Why does the Microsoft Store show "There aren't any reviews yet" when my app has ratings in Partner Center?**
+
+    Your app needs at least five ratings for the same market (country or region) and language (locale) combination before ratings and reviews appear in the Microsoft Store. Ratings without a written review count toward this minimum.
+
+    The global rating count in Partner Center doesn't determine visibility. The **Geographical spread** section shows totals by market, but ratings within each market can be spread across multiple locales. For example, five ratings from the United States split between English (United States) and Spanish (United States) don't meet the minimum for either combination.
+
+    When you view your app in the Microsoft Store app on Windows, your Windows **Language & region** settings determine which combination you see: **Country or region** sets the market, and **Windows display language** sets the locale. If that combination has fewer than five ratings, the Store shows "There aren't any reviews yet," even if another combination has enough ratings.
