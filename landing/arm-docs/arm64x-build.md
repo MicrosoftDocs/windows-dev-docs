@@ -247,7 +247,12 @@ You can build an Arm64X pure forwarder from the Arm64 developer command prompt b
 1. Link the empty `OBJ` and import `LIB` files by using the flag `/MACHINE:ARM64X` to produce the Arm6X pure forwarder DLL:
 
     ```cpp
-    link /dll /noentry /machine:arm64x /defArm64Native:foo_arm64.def /def:foo_x64.def empty_arm64.obj empty_x64.obj /out:foo.dll foo_arm64.lib foo_x64.lib
+    link /dll /noentry /machine:arm64x /dependentloadflag:0x100 /defArm64Native:foo_arm64.def /def:foo_x64.def empty_arm64.obj empty_x64.obj /out:foo.dll foo_arm64.lib foo_x64.lib
     ```
 
-The resulting `foo.dll` can be loaded into either an Arm64 or an x64/Arm64EC process. When an Arm64 process loads `foo.dll`, the operating system immediately loads `foo_arm64.dll` in its place and any API calls are handled by `foo_arm64.dll`.
+The resulting `foo.dll` can be loaded into either an Arm64 or an x64/Arm64EC process. Keep `foo.dll`, `foo_arm64.dll`, and `foo_x64.dll` in the same directory. When a process looks up a forwarded export (for example, via `GetProcAddress`), the loader resolves the target DLL (`foo_arm64.dll` or `foo_x64.dll`) by bare module name using the standard DLL search order.
+
+If a host loads `foo.dll` by full path without `LOAD_WITH_ALTERED_SEARCH_PATH` or `LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR` (for example, `LoadLibraryExW(path, nullptr, 0)`, which can happen for COM in-process servers), `GetProcAddress` fails with `ERROR_PROC_NOT_FOUND` (127) unless `/DEPENDENTLOADFLAG:0x100` (`LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR`) is set in the forwarder's load config.
+
+> [!NOTE]
+> Depending on the linker version, MSVC `link.exe` might write `/DEPENDENTLOADFLAG:0x100` only to the Arm64 view's load config and leave the x64/Arm64EC view unset, whereas `lld-link` applies it to both views. If your pure forwarder can be loaded into emulated x64 processes without explicit search-path flags, verify the `DependentLoadFlags` field in both views of the Arm64X binary.
