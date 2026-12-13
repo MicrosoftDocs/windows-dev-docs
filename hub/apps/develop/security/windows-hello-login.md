@@ -22,9 +22,11 @@ In order to build this project, you'll need some experience with C#, and XAML. Y
 - In Visual Studio, select **File** > **New** > **Project**.
 - In the **New Project** dialog's drop-down filters, select **C#/C++**, **Windows**, and **WinUI**, respectively.
 - Choose **WinUI Blank App (Packaged)** and name your application "WindowsHelloLogin".
-- Build and Run the new application (F5), you should see a blank window shown on the screen. Close the application.
 
-![A screenshot of the new Windows Hello Login app running for the first time](images/windows-hello-login-1.png)
+  ![Screenshot of the Configure your new project dialog for the Blank App, Packaged (WinUI 3 in Desktop) template.](images/windows-hello-login-1.png)
+
+- Select **Create**.
+- Press **F5** to build and run the application. You should see a blank window. Close the application.
 
 ## Exercise 1: Login with Windows Hello
 
@@ -652,7 +654,7 @@ In this exercise, you will continue from the previous exercise. When a user succ
     }
     ```
 
-- Build and run the application. Login with "sampleUsername" and click **Login**. Enter your PIN and if successful you should be navigated to the **Welcome** screen. Try clicking **Forget User** and monitor Visual Studio's **Output** window to see if the user was deleted. Notice that when the user is deleted, you remain on the **Welcome** page. You'll need to create a user selection page to which the app can navigate.
+- Build and run the application. Login with "sampleUsername" and click **Login**. Enter your PIN and if successful you should be navigated to the **Welcome** screen. Try clicking **Forget Me** and monitor Visual Studio's **Output** window to see if the user was deleted. Notice that when the user is deleted, you remain on the **Welcome** page. You'll need to create a user selection page to which the app can navigate.
 
     ![A screenshot of the Windows Hello welcome screen](images/windows-hello-login-9.png)
 
