@@ -4,7 +4,7 @@ ms.assetid: 9641C926-68C9-4842-8B55-C38C39A9E5C5
 title: Expose basic accessibility information
 label: Expose basic accessibility information
 template: detail.hbs
-ms.date: 08/29/2026
+ms.date: 12/14/2026
 ms.topic: how-to
 keywords: windows 11, winui, winappsdk, windows app sdk
 ms.localizationpriority: medium
@@ -23,9 +23,9 @@ The following table describes how to define or obtain an accessible name for var
 | Element type | Description |
 |--------------|-------------|
 | Static text | For [**TextBlock**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.textblock) and [**RichTextBlock**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.richtextblock) elements, an accessible name is automatically determined from the visible (inner) text. All of the text in that element is used as the name. See [Name from inner text](#name-from-inner-text). |
-| Images | The XAML [**Image**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.image) element does not have a direct analog to the HTML **alt** attribute of **img** and similar elements. Either use [**AutomationProperties.Name**](/dotnet/api/system.windows.automation.automationproperties.name) to provide a name, or use the captioning technique. See [Accessible names for images](#accessible-names-for-images). |
+| Images | The XAML [**Image**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.image) element does not have a direct analog to the HTML **alt** attribute of **img** and similar elements. Either use [**AutomationProperties.Name**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.automationproperties.name) to provide a name, or use the captioning technique. See [Accessible names for images](#accessible-names-for-images). |
 | Form elements | The accessible name for a form element should be the same as the label that is displayed for that element. See [Labels and LabeledBy](#labels-and-labeledby). |
-| Buttons and links | By default, the accessible name of a button or link is based on the visible text, using the same rules as described in [Name from inner text](#name-from-inner-text). In cases where a button contains only an image, use [**AutomationProperties.Name**](/dotnet/api/system.windows.automation.automationproperties.name) to provide a text-only equivalent of the button's intended action. |
+| Buttons and links | By default, the accessible name of a button or link is based on the visible text, using the same rules as described in [Name from inner text](#name-from-inner-text). In cases where a button contains only an image, use [**AutomationProperties.Name**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.automationproperties.name) to provide a text-only equivalent of the button's intended action. |
 
 Most container elements (such as panels) do not expose an accessible name. In UI Automation, the meaningful child items should provide the name and role, while the container primarily exposes structure for traversal.
 
@@ -36,7 +36,7 @@ XAML controls expose role (and, when applicable, value) through their built-in U
 Only controls with value semantics expose a UI Automation value. For example, [**TextBox**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.textbox) supports [**IValueProvider**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.provider.ivalueprovider) via [**TextBoxAutomationPeer**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.peers.textboxautomationpeer), so assistive technologies can detect and read its current value.
 
 > [!NOTE]
-> If you set [**AutomationProperties.Name**](/dotnet/api/system.windows.automation.automationproperties.name) explicitly, do not repeat role/type terms such as "button" or "list" in the name. Role/type comes from **LocalizedControlType**, and many assistive technologies append it to the name. Repeating role text can produce output like "button button". Validate this behavior with Narrator.
+> If you set [**AutomationProperties.Name**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.automationproperties.name) explicitly, do not repeat role/type terms such as "button" or "list" in the name. Role/type comes from **LocalizedControlType**, and many assistive technologies append it to the name. Repeating role text can produce output like "button button". Validate this behavior with Narrator.
 
 ## Influencing the UI Automation tree views
 
@@ -46,7 +46,7 @@ By default, most [**Control**](/windows/windows-app-sdk/api/winrt/microsoft.ui.x
 
 ## Name from inner text
 
-Many XAML controls can derive a default accessible name from text that is already visible in the UI. This behavior reduces the need to set [**AutomationProperties.Name**](/dotnet/api/system.windows.automation.automationproperties.name) explicitly for common text-based patterns, and helps keep what users hear aligned with what they see.
+Many XAML controls can derive a default accessible name from text that is already visible in the UI. This behavior reduces the need to set [**AutomationProperties.Name**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.automationproperties.name) explicitly for common text-based patterns, and helps keep what users hear aligned with what they see.
 
 * [**TextBlock**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.textblock), [**RichTextBlock**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.richtextblock), and [**TextBox**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.textbox) typically promote their text content as the default accessible name.
 * [**ContentControl**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.contentcontrol.content) subclasses evaluate their [**Content**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.contentcontrol.content) value and use an iterative "ToString" strategy to extract string content for the default accessible name.
@@ -56,7 +56,7 @@ Many XAML controls can derive a default accessible name from text that is alread
 
 ## Accessible names for images
 
-For non-text content such as images and charts, provide a text alternative so screen readers can identify and announce the element correctly. Because these elements typically do not expose inner text, UI Automation cannot derive a default accessible name automatically. (Purely decorative or structural visuals are an exception and generally should not be named.) When a meaningful image needs to be announced, set [**AutomationProperties.Name**](/dotnet/api/system.windows.automation.automationproperties.name) explicitly, as shown in the following example.
+For non-text content such as images and charts, provide a text alternative so screen readers can identify and announce the element correctly. Because these elements typically do not expose inner text, UI Automation cannot derive a default accessible name automatically. (Purely decorative or structural visuals are an exception and generally should not be named.) When a meaningful image needs to be announced, set [**AutomationProperties.Name**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.automationproperties.name) explicitly, as shown in the following example.
 
 ```xaml
 <Image
@@ -107,7 +107,7 @@ An accessible description provides supplemental information about a UI element w
 
 In Narrator, the description is typically read on demand rather than as part of the default announcement. Users can request this additional detail by pressing CapsLock+F.
 
-Treat the accessible name as the primary identifier for the control, and keep it concise. When more explanation is required, provide that extra detail through [**AutomationProperties.HelpText**](/dotnet/api/system.windows.automation.automationproperties.helptext) in addition to [**AutomationProperties.Name**](/dotnet/api/system.windows.automation.automationproperties.name).
+Treat the accessible name as the primary identifier for the control, and keep it concise. When more explanation is required, provide that extra detail through [**AutomationProperties.HelpText**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.automationproperties.helptext) in addition to [**AutomationProperties.Name**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.automationproperties.name).
 
 ## Testing accessibility early and often
 
@@ -121,13 +121,13 @@ Many Windows controls render content through *data binding*, which means accessi
 
 ## Accessible names and localization
 
-Accessible names must be localized with the same rigor as visible UI text. Store label strings in localization resources and connect them through [x:Uid directive](../../develop/platform/xaml/x-uid-directive.md) mappings so spoken output matches the user's language. If you set [**AutomationProperties.Name**](/dotnet/api/system.windows.automation.automationproperties.name) explicitly, ensure that value also comes from localized resources rather than hard-coded text.
+Accessible names must be localized with the same rigor as visible UI text. Store label strings in localization resources and connect them through [x:Uid directive](../../develop/platform/xaml/x-uid-directive.md) mappings so spoken output matches the user's language. If you set [**AutomationProperties.Name**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.automationproperties.name) explicitly, ensure that value also comes from localized resources rather than hard-coded text.
 
-Attached properties in [**AutomationProperties**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.automationproperties) use a qualified resource-key syntax so localization can target the attached property on a specific element. For example, if the element is named `MediumButton`, the resource key for [**AutomationProperties.Name**](/dotnet/api/system.windows.automation.automationproperties.name) is `MediumButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name`.
+Attached properties in [**AutomationProperties**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.automationproperties) use a qualified resource-key syntax so localization can target the attached property on a specific element. For example, if the element is named `MediumButton`, the resource key for [**AutomationProperties.Name**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.automationproperties.name) is `MediumButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name`.
 
 ## Related topics
 
 * [Accessibility overview](accessibility-overview.md)
-* [**AutomationProperties.Name**](/dotnet/api/system.windows.automation.automationproperties.name)
+* [**AutomationProperties.Name**](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.automationproperties.name)
 * [WinUI Gallery accessibility sample](https://github.com/microsoft/WinUI-Gallery/blob/main/WinUIGallery/Samples/AccessibilityScreenReader/AccessibilityScreenReaderPage.xaml)
 * [Accessibility testing](accessibility-testing.md)
