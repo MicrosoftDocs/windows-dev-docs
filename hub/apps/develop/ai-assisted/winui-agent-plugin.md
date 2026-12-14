@@ -2,7 +2,7 @@
 title: WinUI agent plugin for AI coding agents
 description: Install the WinUI agent plugin to give your AI coding agent, such as GitHub Copilot, Claude Code, or Codex, accurate WinUI 3 knowledge.
 ms.topic: how-to
-ms.date: 11/16/2026
+ms.date: 12/14/2026
 ms.author: jken
 author: GrantMeStrength
 ---
@@ -126,6 +126,8 @@ The plugin includes 7 specialized skills. Your coding agent selects the appropri
 | **winui-ui-testing** | Writes and runs UI tests with `winapp ui` for WinUI 3, WPF, Windows Forms, and Win32 apps |
 | **winui-packaging** | Guides MSIX packaging, signing, and Store submission |
 | **winui-wpf-migration** | Migrates WPF code to WinUI 3 with API-level mappings |
+
+For data-heavy interfaces, add the separate [Windows LOB XAML project skill](../../get-started/line-of-business/windows-lob-xaml-skill.md#choose-shared-guidance-and-lob-patterns) alongside the plugin's general `winui-design` workflow. It isn't one of the bundled plugin skills. Apply its shared design checks and select only the LOB patterns that fit your app; the article also covers activation evidence, design verification, and an optional controlled comparison of results.
 
 ## Browse and discover more plugins
 

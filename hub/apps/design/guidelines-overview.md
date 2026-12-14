@@ -1,7 +1,7 @@
 ---
 description: Deep-dive topics like layout, navigation, input, typography, and motion. Everything you need to build a solid UX foundation for your Windows app.
 title: Design guidelines
-ms.date: 09/05/2026
+ms.date: 12/14/2026
 ms.topic: article
 ms.localizationpriority: medium
 ---
@@ -11,6 +11,8 @@ ms.localizationpriority: medium
 The Guidelines section covers the core building blocks of Windows app design. These topics define the patterns, rules, and behaviors that ensure your app feels intuitive, polished, and aligned with Fluent Design. From color and typography to motion, layout, and materials, each foundation helps you make consistent decisions that scale across pages, features, and form factors.
 
 Use these fundamentals as a guide throughout your design process—whether you're mapping out your first screens, refining interaction patterns, or ensuring your UI matches Windows conventions. Exploring these foundations early can save development time, reduce rework, and lead to better experiences for your users.
+
+For AI-assisted WinUI 3 development, combine these fundamentals with the [WinUI agent plugin](../develop/ai-assisted/winui-agent-plugin.md) and the [Windows LOB XAML skill](../get-started/line-of-business/windows-lob-xaml-skill.md#choose-shared-guidance-and-lob-patterns). The skill separates shared WinUI design checks from optional LOB patterns and explains how to [record design-review evidence](../get-started/line-of-business/windows-lob-xaml-skill.md#record-design-review-evidence). Choose patterns for your app's tasks rather than applying a business-app layout to every utility.
 
 ---
 
