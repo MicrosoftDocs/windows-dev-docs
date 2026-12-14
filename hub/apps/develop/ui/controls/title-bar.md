@@ -4,7 +4,7 @@ title: Title bar
 label: Tile bar
 template: detail.hbs
 op-migration-status: ready
-ms.date: 10/13/2026
+ms.date: 12/14/2026
 ms.topic: how-to
 doc-status: Published
 ms.localizationpriority: medium
@@ -93,6 +93,14 @@ public MainWindow()
 }
 
 ```
+
+## Keep caption buttons consistent with the app theme
+
+The XAML TitleBar control and the system caption buttons have separate theming settings. If your app offers a light or dark theme override through `RequestedTheme`, don't assume that changing the XAML theme also updates the caption buttons.
+
+Use [AppWindowTitleBar.PreferredTheme](/windows/windows-app-sdk/api/winrt/microsoft.ui.windowing.appwindowtitlebar.preferredtheme) to choose the caption-button theme with [TitleBarTheme](/windows/windows-app-sdk/api/winrt/microsoft.ui.windowing.titlebartheme). Match the resolved theme of your window's root element, and keep the setting in sync when `ActualThemeChanged` occurs. Resolve `RequestedTheme="Default"` through the root element's `ActualTheme` rather than treating it as light or dark.
+
+Check both app themes without changing the Windows theme. Verify caption-button legibility in active, inactive, hover, pressed, and Contrast theme states. If you customize individual caption-button colors, follow [Color and transparency in caption buttons](../../title-bar.md#color-and-transparency-in-caption-buttons).
 
 ## Integration with NavigationView
 

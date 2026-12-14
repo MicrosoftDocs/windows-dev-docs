@@ -107,6 +107,9 @@ missing information instead of guessing.
 - Use `{ThemeResource}` for theme-reactive resources.
 - Use `VisualStateManager`, adaptive triggers, or named view-model state
   instead of WPF style triggers.
+- When you use state triggers, attach `VisualStateGroups` to the first child
+  of the root, not to a panel nested inside a `ScrollViewer`. Follow the
+  placement requirement in [Responsive layouts](https://learn.microsoft.com/windows/apps/develop/ui/layouts-with-xaml#adaptive-layouts-with-visual-states-and-state-triggers).
 - Use `ContentDialog` instead of `MessageBox`.
 - Use `DispatcherQueue` instead of WPF dispatcher APIs.
 - Use `Visibility="Collapsed"`; WinUI 3 has no `Hidden` visibility state.
@@ -265,6 +268,8 @@ missing information instead of guessing.
 - Exposes every interaction to keyboard and assistive technology.
 - Uses shared system resources for cards, text, state, and High Contrast.
 - Reorganizes content at narrow widths instead of only shrinking it.
+- Verifies that state triggers activate on both sides of each changed
+  breakpoint; a successful build doesn't establish that a state was applied.
 - Keeps forms reachable, validated at the correct time, and safe from data
   loss.
 - Makes dashboard summaries and related records actionable.
