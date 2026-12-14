@@ -2,7 +2,7 @@
 title: "AI-assisted testing for Windows apps"
 description: Use the winui-ui-testing skill and winapp ui commands to automate UI inspection and testing of your WinUI 3 app.
 ms.topic: overview
-ms.date: 10/02/2026
+ms.date: 12/14/2026
 ms.author: jken
 author: GrantMeStrength
 ---
@@ -31,10 +31,10 @@ The `winui-ui-testing` skill is included in the `winui@awesome-copilot` plugin. 
    dotnet run
    ```
 2. Ask your agent a natural-language question, such as:
-   > "Look at the running app and tell me if the Save button is reachable when the form is empty."
+   > "Look at the running app and report whether the Save button is visible and enabled when the form is empty."
 3. The agent uses `winapp ui inspect` and `winapp ui screenshot` to examine the app and respond.
 
-This workflow lets you catch issues — missing keyboard focus, disabled controls, layout problems — before writing a single line of test code.
+This workflow helps you find disabled controls and visible layout problems before writing test code. Tree inspection and screenshots alone don't establish keyboard reachability or screen reader usability.
 
 ## Write automated tests
 
@@ -63,6 +63,8 @@ For `winapp ui click` to target elements reliably, set `AutomationProperties.Aut
 
 Ask your agent: *"Add AutomationId attributes to all interactive controls in this XAML."*
 
+An `AutomationId` is a test identifier, not an accessible name. Inspect the name exposed to assistive technologies as well. Standard controls can derive that name from visible text; controls without suitable text need a label or explicit accessible name. See [Expose basic accessibility information](../../design/accessibility/basic-accessibility-information.md).
+
 ## Run tests in CI
 
 You can run `winapp ui` commands in a GitHub Actions workflow. The tests require a graphical session; use a Windows runner with `runs-on: windows-latest`.
@@ -90,22 +92,44 @@ jobs:
 > [!NOTE]
 > The `winapp ui` commands interact with the live accessibility tree of a running process. Tests must launch the app as part of the test setup (or in a `TestInitialize` step) and close it in teardown.
 
-## Check accessibility automatically
+## Combine automated and manual accessibility checks
 
-The `winapp ui inspect` command outputs the full accessibility tree — element names, types, states, and AutomationIds. Ask your agent to review it for accessibility gaps:
+Use `winapp ui inspect` as a first pass to review exposed names, types, states, and AutomationIds. Inspecting the tree doesn't exercise Tab navigation, control-specific keyboard interaction, focus restoration, or screen reader announcements. Invoking a control through UI Automation also doesn't prove that a keyboard user can reach and activate it.
 
 ```text
-Run "winapp ui inspect" on the running app and identify any issues:
-- Controls without accessible names
-- Missing keyboard focus order
-- Buttons or links that aren't reachable by Tab
-Report findings as a prioritized list, most critical first.
+Check the running app's main user task:
+1. Inspect the UI Automation tree for interactive controls and meaningful
+   images without suitable accessible names.
+2. Complete the task using actual keyboard input, not UI Automation
+   invocation. Use Tab, Shift+Tab, control-specific arrow keys, and
+   activation keys as appropriate.
+3. Record the observed focus sequence, visible focus indication, task
+   outcome, and focus restoration after closing dialogs or flyouts.
+4. Report expected versus actual behavior and prioritize the findings.
+   Mark checks that weren't performed as not tested or blocked.
+   Don't infer keyboard reachability from tree inspection.
 ```
 
-This prompt works well as a first-pass accessibility review before running a formal audit tool. For a complete accessibility checklist, see [Accessibility overview for Windows apps](../accessibility.md).
+Use the [Accessibility checklist](../../design/accessibility/accessibility-checklist.md) to define expectations and [Accessibility testing](../../design/accessibility/accessibility-testing.md) for the automated and manual verification workflow. Include tool-based checks with Accessibility Insights for Windows and direct Narrator testing of names, roles, states, and dynamic updates. If the agent can't observe the assistive technology output, record that limitation and have a tester perform the check rather than marking it passed.
+
+## Review visual design separately
+
+Functional tests don't establish visual quality. Start with the [Windows design guidelines](../../design/guidelines-overview.md), then review the app against the applicable guidance:
+
+| Area | What to review |
+|---|---|
+| Hierarchy and grouping | Compare typography, alignment, spacing, and primary actions with [Content layout and spacing](../../design/basics/content-basics.md). Have a person review whether the design communicates the intended tasks clearly. |
+| Layout and scaling | Exercise representative narrow, default, and wide windows with [Responsive design](../../design/layout/responsive-design.md). Check [Text scaling](../input/text-scaling.md) separately from display scaling, including long labels and filenames. |
+| Themes and interaction states | Review Light, Dark, and [high-contrast themes](../../design/accessibility/high-contrast-themes.md), including focus, selection, disabled, and error states. Check custom graphics as well as standard controls. |
+| Data and operation states | Review empty, populated, loading, error, and canceled states that apply to the app. Check that status and essential information remain understandable without color alone. |
+
+For each check, record the app build, settings, steps, expected result, observed result, and supporting screenshot or assistive technology observation. Keep passed, failed, not tested, and blocked outcomes distinct. Screenshots, tree inspection, and automated checks complement human review; none alone establishes that the app follows every design guideline or is fully accessible.
 
 ## Related content
 
 - [Quickstart: Build and publish a Windows app with AI](quickstart.md)
 - [WinUI agent plugin](winui-agent-plugin.md)
 - [Accessibility overview for Windows apps](../accessibility.md)
+- [Windows design guidelines](../../design/guidelines-overview.md)
+- [Accessibility checklist](../../design/accessibility/accessibility-checklist.md)
+- [Accessibility testing](../../design/accessibility/accessibility-testing.md)

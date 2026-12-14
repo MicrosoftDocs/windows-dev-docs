@@ -4,7 +4,7 @@ ms.assetid: AA053196-F331-4CBE-B032-4E9CBEAC699C
 title: Accessibility overview
 label: Accessibility overview
 template: detail.hbs
-ms.date: 08/21/2026
+ms.date: 12/14/2026
 ms.topic: concept-article
 keywords: windows 11, winui, winappsdk, windows app sdk
 ms.localizationpriority: medium
@@ -89,7 +89,7 @@ In many cases, you can communicate essential information more effectively by usi
 When needed, provide an alternative accessible UI that removes nonessential visuals and animation and simplifies interaction flows. The following code example shows how to switch one [UserControl](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.usercontrol) for another based on a user setting.
 
 ```xaml
-<StackPanel x:Name="LayoutRoot" Background="White">
+<StackPanel x:Name="LayoutRoot">
 
   <CheckBox x:Name="ShowAccessibleUICheckBox" Click="ShowAccessibleUICheckBox_Click">
     Show Accessible UI

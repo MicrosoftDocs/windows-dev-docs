@@ -1,7 +1,7 @@
 ---
 title: Using WinApp CLI with WinUI
 description: Create, run, debug, automate, and package WinUI 3 apps from the command line with WinApp CLI, from a new template to a signed MSIX.
-ms.date: 12/08/2026
+ms.date: 12/14/2026
 ms.topic: how-to
 ---
 
@@ -14,7 +14,7 @@ WinUI project templates already include a `Package.appxmanifest`, so you don't n
 ## Prerequisites
 
 - Windows 10 version 1809 or later, or Windows 11.
-- The [.NET SDK](https://dotnet.microsoft.com/download), version 8.0.100 or later. The experimental Reactor templates require the .NET 10 SDK. WinApp CLI doesn't install toolchains, so `winapp new` and `winapp run` stop with guidance if the .NET SDK is missing.
+- The [.NET SDK](https://dotnet.microsoft.com/download), version 8.0.100 or later, plus an SDK that supports the target framework of your app. For example, a template that targets `net10.0-windows...` requires the .NET 10 SDK, including when you choose a XAML template rather than an experimental Reactor template. WinApp CLI doesn't install toolchains, so installing the CLI doesn't satisfy your app's SDK requirement.
 - WinApp CLI:
 
   ```powershell
@@ -51,6 +51,14 @@ Run `winapp new --list` to see the templates in the installed pack. The pack inc
 > The Reactor templates reference prerelease `Microsoft.UI.Reactor` packages. Their APIs can change or be removed in a future release.
 
 For every option, see the [`new` command reference](../usage.md#new).
+
+After you create the app, check `<TargetFramework>` in its `.csproj` file and compare it with your installed SDKs:
+
+```powershell
+dotnet --list-sdks
+```
+
+Install an SDK that supports that target framework before building. The template pack can change its target framework independently of the minimum SDK version that WinApp CLI itself supports.
 
 ## Build and run with identity
 
