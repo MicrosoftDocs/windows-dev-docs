@@ -62,6 +62,9 @@ The options allow you to customize the list experience to meet your needs.
 | **-u, --unknown, --include-unknown** | Lists packages even if their current version cannot be determined. |
 | **--pinned, --include-pinned** | Lists packages even if they have a pin that prevents upgrades by WinGet. |
 | **--details** | Displays detailed, `show`-like output for each matched package instead of a table view. |
+| **--sort** | Sorts results by `name`, `id`, `version`, `source`, `available`, or `relevance`. Repeat the option to specify additional sort fields. |
+| **--asc, --ascending** | Sorts results in ascending order. |
+| **--desc, --descending** | Sorts results in descending order. |
 | **-?, --help** |  Get additional help on this command. |
 | **--wait** | Prompts the user to press any key before exiting. |
 | **--logs,--open-logs** | Open the default logs location. |
@@ -84,6 +87,12 @@ The following example lists all application by ID from a specific source.
 The following example limits the output of **list** to 9 apps.
 
 :::image type="content" source="./images/list-count.png" alt-text="Screenshot listing winget list --count 9 to limit the number of installed apps listed to only 9." lightbox="./images/list-count.png":::
+
+The following example sorts installed applications by name in descending order.
+
+```powershell
+winget list --sort name --desc
+```
 
 ## List with update
 
