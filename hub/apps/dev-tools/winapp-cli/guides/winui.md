@@ -52,6 +52,19 @@ Run `winapp new --list` to see the templates in the installed pack. The pack inc
 
 For every option, see the [`new` command reference](../usage.md#new).
 
+## Plan the design and accessibility checks
+
+A project template gives you a starting UI, not a finished design. Before you add features, define the main user tasks, choose the app's visual hierarchy, and decide how you will verify the experience. Start with the [Windows design guidelines](../../../design/guidelines-overview.md), then use the following guidance:
+
+| Design decision | Guidance |
+|---|---|
+| App structure and primary actions | [App silhouette](../../../design/basics/app-silhouette.md) and [Command basics](../../../design/basics/commanding-basics.md) |
+| Grouping, spacing, and readable hierarchy | [Content layout and spacing](../../../design/basics/content-basics.md) and [Typography](../../../design/signature-experiences/typography.md) |
+| Resizing and larger text | [Responsive design](../../../design/layout/responsive-design.md) and [Text scaling](../../../develop/input/text-scaling.md) |
+| Names, keyboard navigation, contrast, and screen readers | [Accessibility checklist](../../../design/accessibility/accessibility-checklist.md) |
+
+Record the window sizes, text and display scaling settings, themes, and UI states that you need to check. Include empty, populated, loading, and error states that apply to your app. Use control samples to implement the design, rather than treating a sample as proof that the completed app is accessible.
+
 After you create the app, check `<TargetFramework>` in its `.csproj` file and compare it with your installed SDKs:
 
 ```powershell
@@ -201,6 +214,8 @@ winapp ui screenshot -a MyApp
 The `PART_PaneToggleButton` selector targets the menu button in the `winui-navview` template. For your own controls, copy a selector from the output of `winapp ui inspect` or `winapp ui search`.
 
 To run the app in Windows Sandbox instead of on your desktop, add `--on sandbox` to `winapp run` and `winapp ui`. For more information, see [UI automation](../ui-automation.md) and [Sandbox execution](../sandbox-execution.md).
+
+A passing automation sequence doesn't establish visual quality or accessibility. Review screenshots against your design decisions across the planned sizes, scaling settings, themes, and states. Pair programmatic checks with keyboard-only and Narrator testing by following [Accessibility testing](../../../design/accessibility/accessibility-testing.md). Record checks that you couldn't perform instead of treating them as passed.
 
 ## Package and sign
 
