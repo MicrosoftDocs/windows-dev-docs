@@ -2,7 +2,7 @@
 title: "Quickstart: Build and publish a Windows app with AI"
 description: Build and publish a WinUI 3 app with Visual Studio Code, the WinUI Agent, .NET templates, and the Windows App Development CLI.
 ms.topic: quickstart
-ms.date: 11/16/2026
+ms.date: 12/14/2026
 ms.author: jken
 author: GrantMeStrength
 ---
@@ -125,6 +125,8 @@ code .
 
 ## Step 3: Use the AI agent to add a feature
 
+Before generating UI, define the primary tasks and design checks with the [Windows design guidelines](../../design/guidelines-overview.md). For reusable checks and optional data-heavy patterns, [add and explicitly request the Windows LOB XAML skill](../../get-started/line-of-business/windows-lob-xaml-skill.md#choose-shared-guidance-and-lob-patterns). It's a separate project skill, not bundled with the WinUI plugin; choose patterns for your tasks rather than assuming this sample's navigation shell fits every app.
+
 In VS Code, open GitHub Copilot Chat (**Ctrl+Alt+I**), switch to **Agent mode**, and select the **winui-dev** agent. Type a request such as:
 
 ```
@@ -138,6 +140,8 @@ dotnet run
 ```
 
 Navigate to the Settings page in the running app to confirm the feature was added correctly.
+
+For design validation beyond feature completion, [record design-review evidence](../../get-started/line-of-business/windows-lob-xaml-skill.md#record-design-review-evidence), including observed keyboard, screen reader, layout, and theme results. Mark checks you couldn't perform as not tested or blocked.
 
 > [!TIP]
 > Want to automate UI verification? See [Testing WinUI apps](testing.md) for `winapp ui` commands that inspect, search, and screenshot your app's UI tree — useful for CI pipelines.

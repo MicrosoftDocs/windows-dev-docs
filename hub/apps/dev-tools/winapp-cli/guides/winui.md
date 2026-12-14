@@ -186,6 +186,8 @@ For capture limits, startup coverage, and interpreting partial results, see the 
 
 `winapp find-ui` searches XAML and C# samples from WinUI Gallery and the Windows Community Toolkit by intent, and returns the code for a scenario that you pick. `winapp find-api` searches the Windows and WinRT API surface that your project references, such as Windows App SDK and Windows SDK types, members, and enums.
 
+Before selecting controls, use the [Windows LOB XAML skill's design workflow](../../../get-started/line-of-business/windows-lob-xaml-skill.md#choose-shared-guidance-and-lob-patterns) to state your app's tasks, shared design checks, and any appropriate LOB patterns. The skill is a separate project file, not a feature installed by WinApp CLI. Record which guidance the agent applies and verify the resulting UI; finding a sample or an API isn't a design review.
+
 ```powershell
 # Find a control by what you want to build
 winapp find-ui "tabbed layout"

@@ -2,7 +2,7 @@
 title: WinUI 3
 description: Provides info for WinUI and Windows app development with the Windows App SDK. 
 ms.topic: article
-ms.date: 10/02/2026
+ms.date: 12/14/2026
 ---
 
 # WinUI 3
@@ -104,3 +104,7 @@ To get started with WinUI, try out these resources:
         Tools, samples, and AI-powered resources to help you apps faster.
     :::column-end:::
 :::row-end:::
+
+## Design with an AI agent
+
+Use the [Windows design guidelines](../../design/guidelines-overview.md) and the [WinUI agent plugin](../../develop/ai-assisted/winui-agent-plugin.md) for the general design workflow. For reusable design checks and optional data-heavy interface patterns, use the [Windows LOB XAML skill](../../get-started/line-of-business/windows-lob-xaml-skill.md#choose-shared-guidance-and-lob-patterns). Apply the shared checks, select only patterns that fit your app's tasks, and record observed design-review evidence rather than treating generated XAML as a finished design.

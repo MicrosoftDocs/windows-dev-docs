@@ -2,7 +2,7 @@
 title: Use the Windows LOB XAML skill with GitHub Copilot
 description: Use an agent skill to create and review WinUI 3 line-of-business interfaces with guidance for data, layout, accessibility, and theming.
 ms.topic: how-to
-ms.date: 10/05/2026
+ms.date: 12/14/2026
 author: GrantMeStrength
 ms.author: jken
 ---
@@ -29,6 +29,14 @@ Use the skill when you want an agent to work on:
 
 The skill distinguishes WinUI 3 APIs from WPF and UWP APIs. For example, it directs an agent to use `Microsoft.UI.Xaml`, theme resources, `VisualStateManager`, and WinUI controls instead of WPF triggers, `DynamicResource`, or `MessageBox`.
 
+## Choose shared guidance and LOB patterns
+
+Start with the [Windows design guidelines](../../design/guidelines-overview.md) as the shared foundation for hierarchy, typography, layout, and interaction. If you use the [WinUI agent plugin](../../develop/ai-assisted/winui-agent-plugin.md), retain its general `winui-design` workflow. The Windows LOB XAML skill is a separate project skill that supplements that foundation; installing the plugin doesn't add this file to your project.
+
+Apply the skill's platform, theming, accessibility, and verification checks to the WinUI surfaces you change. Select its table, dashboard, form, task, and navigation patterns only when they support the requested workflow. A single-purpose utility doesn't need a navigation shell, dashboard cards, or business metrics merely because those patterns are available.
+
+Before implementation, ask the agent to state the primary tasks, app shape, information hierarchy, supported window sizes, relevant UI states, and planned design checks. Include the skill source or revision in the review record, and use client skill-loading evidence when available to confirm activation. A file's presence or a prompt naming it doesn't by itself prove that the agent loaded and applied it; record unavailable activation evidence as unverified.
+
 ## Add the skill to a project
 
 1. Create a `.github/skills/windows-lob-xaml` directory in your repository.
@@ -54,16 +62,37 @@ Design, implement, and review line-of-business (LOB) interfaces in WinUI 3 and
 the Windows App SDK. Favor clear workflows, consistent behavior, accessible
 interaction, and WinUI 3 APIs over WPF or UWP conventions.
 
+## Scope and design sources
+
+Use the [Windows design guidelines](https://learn.microsoft.com/windows/apps/design/guidelines-overview)
+as the shared foundation. Follow [responsive design guidance](https://learn.microsoft.com/windows/apps/design/layout/responsive-design),
+[text scaling guidance](https://learn.microsoft.com/windows/apps/develop/input/text-scaling),
+and the [accessibility checklist](https://learn.microsoft.com/windows/apps/design/accessibility/accessibility-checklist).
+Use [accessibility testing](https://learn.microsoft.com/windows/apps/design/accessibility/accessibility-testing)
+for verification procedures rather than maintaining a separate procedure here.
+
+Retain applicable general WinUI design instructions already used by the project.
+Apply the platform, theming, accessibility, and verification checks to the
+surfaces you change. Apply the LOB-specific table, dashboard, form, task, and
+shell patterns only when the user's workflow needs them. Do not turn a small
+utility into a dashboard or add global navigation without a task-based reason.
+If guidance disagrees, identify the source, framework, and version difference
+and report unresolved questions instead of inventing a rule.
+
 ## Workflow
 
 1. Identify whether the request is to create, implement, explain, or review.
-1. Identify the surface: data list, table, dashboard, form, task workflow,
-   record details, settings, or app shell.
+1. State the primary tasks and appropriate app shape. Select only the
+   matching LOB patterns.
+1. Before changing XAML, state a short design brief: information hierarchy,
+   supported window sizes, relevant UI states, and planned verification.
 1. Inspect the project resources, view models, and existing patterns before
    introducing new controls or styles.
+1. Record the skill source or revision and the applicable Learn guidance.
+   Identify which recommendations apply to this task and why.
 1. Make the smallest complete change that satisfies the workflow.
-1. Build and test visual, keyboard, accessibility, loading, empty, error, and
-   narrow-window states.
+1. For implementation tasks, build and verify the affected workflows and
+   visual states. Return the design verification evidence described below.
 
 Do not invent resource keys, APIs, measurements, package support, or test
 results. If a screenshot, requirement, or source file is unclear, identify the
@@ -209,7 +238,10 @@ missing information instead of guessing.
   Reserve assertive announcements for errors that need immediate attention.
 - Verify keyboard navigation, focus indicators, screen-reader names,
   selection, hover, pressed, disabled, and validation states.
-- Test at 100, 150, 200, and 250 percent scaling with long localized strings.
+- Test display scaling separately from Windows accessibility text size.
+  Use representative supported display settings, such as 100, 150, 200,
+  and 250 percent, and default, increased, and maximum available text size.
+  Record the actual settings and include long localized strings.
 - Test the initial, narrow, and portrait-like window sizes.
 - Keep one clear scroll owner and avoid nested scrolling dead zones.
 
@@ -237,6 +269,27 @@ missing information instead of guessing.
   loss.
 - Makes dashboard summaries and related records actionable.
 - Builds successfully and verifies the affected workflow at runtime.
+
+## Design verification evidence
+
+For each applicable check, record the build, settings, steps, expected result,
+observed result, and evidence location. Use passed, failed, not tested, or
+blocked outcomes. For a planning-only or static-review task, do not claim
+runtime checks were performed.
+
+| Area | Evidence to collect |
+|---|---|
+| Visual hierarchy | Screenshots and human review of hierarchy, typography, alignment, spacing, and primary actions against the design brief. |
+| Layout and scaling | Observed behavior at supported narrow, normal, and wide sizes, including long content and separate text/display scaling settings. |
+| Themes and states | Light, Dark, and High Contrast observations, including applicable empty, loading, error, selected, focused, and disabled states. |
+| Keyboard | Actual keyboard task completion, focus visibility/order, composite-control navigation, and focus restoration after dialogs or flyouts. UI Automation invocation isn't a keyboard test. |
+| Screen reader | Tester-observed Narrator names, roles, values, states, and dynamic announcements. Tree inspection alone doesn't verify the spoken experience. |
+| Accessibility tools | Tool/version/results, reviewed findings, and follow-up checks from the canonical accessibility testing guidance. |
+
+Respect task permissions and use approved test environments and disposable
+data. If a tool, setting, or assistive technology observation is unavailable,
+record the limitation rather than a pass. Screenshots, a build, and automated
+checks don't by themselves establish visual quality or full accessibility.
 ```
 
 ## See the skill in action
@@ -362,6 +415,44 @@ After an agent creates or modifies an interface:
 1. Confirm that lists remain virtualized and that narrow layouts keep all content reachable.
 
 For end-to-end WinUI 3 setup, build, testing, packaging, and migration workflows, see the [WinUI agent plugin](../../develop/ai-assisted/winui-agent-plugin.md).
+
+## Record design-review evidence
+
+Use the [Accessibility checklist](../../design/accessibility/accessibility-checklist.md) to define expectations and [Accessibility testing](../../design/accessibility/accessibility-testing.md) for tool-based and manual procedures. Keep the procedures in those canonical articles; use the skill's evidence matrix to record what you actually observe. Human visual review and direct assistive technology testing complement automated checks rather than being inferred from them.
+
+Ask the agent to distinguish discovery, application, and verification:
+
+```text
+Use the project's windows-lob-xaml skill for this WinUI 3 UI change.
+Identify the skill source/revision, available activation evidence, and
+applicable Learn sources. State the shared design checks and the optional
+LOB patterns that fit the requested tasks; don't add unrelated features.
+Before implementation, state a short design brief and verification plan.
+After implementation, map design decisions to changed files and return
+expected/observed results with evidence. Separate passed, failed, not tested,
+and blocked checks. Mark unavailable skill activation evidence unverified.
+Don't infer keyboard or Narrator results from UI Automation inspection.
+```
+
+Select test sizes and scaling settings for the app's supported environment rather than treating example percentages as universal requirements. Test Windows text size independently of display scaling, and record high-risk combinations such as increased text in a narrow window. Use human review to assess whether the rendered hierarchy and actions support the intended tasks; native controls and screenshots alone don't establish that result.
+
+## Evaluate the skill's effectiveness
+
+Use this optional comparison when evaluating changes to the skill, not as a prerequisite for each app. The before/after examples above illustrate patterns; they aren't controlled measurements or proof that every generated app improves.
+
+1. Define representative tasks and a review rubric before generating either version. Include relevant LOB tasks and a small non-LOB utility to check that optional patterns don't introduce unnecessary UI.
+1. Hold the functional requirements, model/settings, tools, SDK versions, other skills, and Learn access constant. Record the design skill's source/revision so the comparison changes only its use.
+1. Use fresh sessions and isolated workspaces with disposable data for the baseline and skill-assisted runs. Check all configured skill locations and record whether the baseline retrieves or applies the published skill through Learn. Keep Learn access unchanged; if the baseline uses the skill or activation can't be established, report that limitation rather than calling it a clean skill-on/skill-off comparison.
+1. Repeat matched tasks and retain all runs, not only favorable screenshots. Record failures, retries, and any human intervention, using the same allowed assistance for both conditions.
+1. Apply the same design evidence checks to both conditions. Where practical, hide the condition labels from human reviewers and use the same starting data, task steps, window sizes, and settings.
+1. Report results per task and run with their evidence and limitations. Distinguish observed improvements from untested outcomes and don't generalize a small demonstration to all WinUI apps.
+
+| Measure | What to record |
+|---|---|
+| Task completion | Whether users can finish each predefined task, including failures and recovery. |
+| Human visual review | Reviewers' assessments and rationale for hierarchy, readability, consistency, and action discoverability against the same rubric. |
+| Accessibility findings | Tool and manual findings, severity, and keyboard/Narrator task outcomes, with not tested or blocked checks identified. |
+| Layout failures | Clipped or unreachable content/actions and state-specific failures at the recorded sizes, text settings, display scales, and themes. |
 
 ## Related content
 
