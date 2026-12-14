@@ -1,7 +1,7 @@
 ---
 title: CLI Documentation and Usage
 description: Complete command reference for the winapp CLI covering setup, packaging, identity, certificates, signing, and other utility commands.
-ms.date: 11/07/2026
+ms.date: 12/14/2026
 ms.topic: reference
 ---
 
@@ -782,6 +782,17 @@ winapp run [<input>] [options]
 - `--json` - Format output as JSON for programmatic consumption (e.g. CI/automation). Useful with `--detach` to capture the PID. Cannot be combined with `--with-alias` or `--debug-output`.
 - `--on <target>` - Build on the host, then register and run in the target. Currently supports `sandbox`, with no fallback to local execution. Use `--detach` before follow-up UI commands. Sandbox `--debug-output` requires a packaged app. See [Windows Sandbox execution](sandbox-execution.md#running-and-rebuilding) for setup, runtime support, and detached-app lifetime.
 - `--expect-sandbox <id>` - Use only the Sandbox with this provider GUID, and fail instead of starting or taking over another one. Overrides `WINAPP_EXPECT_SANDBOX`. See [Using only a Sandbox you started](sandbox-execution.md#using-only-a-sandbox-you-started).
+
+> [!IMPORTANT]
+> If WinApp CLI is installed as an MSIX package, choose a loose-layout directory outside `AppData`. Windows can redirect the CLI's writes under `AppData` to its package-private storage, so Windows can't register the app from the requested path. This also applies when you set `--output-appx-directory` to a path under `$env:LOCALAPPDATA`.
+
+For example, use a directory under your user profile, outside `AppData`:
+
+```powershell
+winapp run .\MyApp.csproj --output-appx-directory "$env:USERPROFILE\winapp-layout\MyApp-Debug-x64"
+```
+
+Keep the layout available while the development package is registered. Use a separate layout directory for each app, configuration, and architecture so one build doesn't replace another registered build's files. For cleanup, see [`unregister`](#unregister).
 
 **Application data persistence:**
 
