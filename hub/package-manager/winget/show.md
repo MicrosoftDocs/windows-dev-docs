@@ -47,7 +47,7 @@ The following options are available.
 | **--moniker** | Filter results by application moniker. |
 | **-v,--version** | Use the specified version. The default is the latest version. |
 | **-s,--source** | Find the application using the specified [source](source.md). |
-| **-e,--exact** | Find the application using exact match. |
+| **-e,--exact** | Match the full value with case sensitivity. |
 | **--scope** | Select install scope (user or machine). |
 | **-a,--architecture** | Select the architecture to show. |
 | **--installer-type** |  Select the installer type to show. See [supported installer types for WinGet client](./index.md#supported-installer-formats). |
@@ -65,6 +65,15 @@ The following options are available.
 | **--disable-interactivity** | Disable interactive prompts. |
 | **--proxy** | Set a proxy to use for this execution. |
 | **--no-proxy** | Disable the use of proxy for this execution. |
+
+For example, use the package ID as listed in the source when using `--exact`:
+
+```powershell
+winget show --id Microsoft.PowerShell --source winget --exact
+```
+
+The lowercase query `microsoft.powershell` returns no results for this example
+with `--exact`. Omit `--exact` to make the ID match case-insensitive.
 
 ## Multiple selections
 
