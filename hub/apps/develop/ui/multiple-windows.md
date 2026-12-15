@@ -7,7 +7,7 @@ ms.localizationpriority: medium
 no-loc: [Window, Page, AppWindow, Frame, Dictionary, WindowId]
 appliesto:
   - ✅ <a href="https://learn.microsoft.com/en-us/windows/apps/winui/winui3/" target="_blank">WinUI</a>
-  - ✅ <a href="hhttps://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/" target="_blank">Windows App SDK</a>
+  - ✅ <a href="https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/" target="_blank">Windows App SDK</a>
 ---
 # Show multiple windows for your app
 
