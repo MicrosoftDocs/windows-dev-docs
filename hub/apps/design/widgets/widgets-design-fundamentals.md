@@ -1,4 +1,4 @@
----
+<img width="1617" height="212" alt="image" src="https://github.com/user-attachments/assets/3d3276f1-734e-4c4f-9d9b-7175b82a954b" />---
 description: Learn about the fundamentals of designing the UI for a Windows widget.
 title: Widget design fundamentals
 ms.date: 01/19/2022
@@ -37,9 +37,9 @@ Large sizes allow for more information to be presented, but the content should s
 
 ## Color and theming
 
-![Three example widget templates demonstrating the light theme. The first is an empty widget with a white backgronud. The second is an empty widget with a light gradient background. The third is a widget with an image background. All three have the word "text" in dark font to demonstrate the contrast with the light background. ](./images/widgets-color-theme-1.png)
+![Three example widget templates demonstrating the light theme. The first is an empty widget with a white background. The second is an empty widget with a light gradient background. The third is a widget with an image background. All three have the word "text" in dark font to demonstrate the contrast with the light background. ](./images/widgets-color-theme-1.png)
 
-![Three example widget templates demonstrating the dark theme. The first is an empty widget with a black backgroud. The second is an empty widget with a dark gradient background. The third is a widget with an image background. All three have the word "text" in a light font to demonstrate the contrast with the dark background.](./images/widgets-color-theme-2.png)
+![Three example widget templates demonstrating the dark theme. The first is an empty widget with a black background. The second is an empty widget with a dark gradient background. The third is a widget with an image background. All three have the word "text" in a light font to demonstrate the contrast with the dark background.](./images/widgets-color-theme-2.png)
 
 Windows 11 supports two color modes: light and dark. Each mode consists of a set of neutral color values that are automatically adjusted to ensure optimal contrast. For each widget size you support, make sure to create separate designs for light and dark themes so that the widget integrates seamlessly within the wider operating system and user's theme choice. The widget background supports customization with either a solid light/dark background, gradient tint, or image background. 
 
