@@ -1183,7 +1183,7 @@ Provides information about Microsoft accounts (MSA) and work or school accounts 
 |------|-------|---------|
 | MSA | 0   | Microsoft account. |
 | AAD | 1  | Azure Active Directory account,  |
-| Others | 2  | Oher account. |
+| Others | 2  | Other account. |
 
 ### Type: Windows.Data.Account.AccountInfo structure
 
