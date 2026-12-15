@@ -1,7 +1,7 @@
 ---
 description: To continue network communication while it's in the background, an app can use background tasks and either socket broker or control channel triggers.
 title: Network communications in the background
-ms.date: 09/27/2026
+ms.date: 12/15/2026
 author: GrantMeStrength
 ms.author: jken
 ms.topic: how-to
@@ -10,9 +10,70 @@ keywords: windows app sdk, winui, networking
 
 # Network communications in the background
 
-To continue network communication while it's not in the foreground, your app can use background tasks and one of these two options.
-- Socket broker. If your app uses sockets for long-term connections then, when it leaves the foreground, it can delegate ownership of a socket to a system socket broker. The broker then: activates your app when traffic arrives on the socket; transfers ownership back to your app; and your app then processes the arriving traffic.
-- Control channel triggers. 
+How you keep a network operation running depends on your app model, not whether its window is visible. Windows App SDK desktop apps aren't automatically suspended when they leave the foreground. UWP apps have a suspension lifecycle and can use system-brokered mechanisms for supported scenarios.
+
+## Desktop apps
+
+In a running desktop app, use asynchronous HTTP, socket, or WebSocket operations directly. You don't need a `ControlChannelTrigger` or socket broker solely because the user switches to another app. Observe the operation's task, handle disconnections, and cancel work when it's no longer needed.
+
+For example, this C# helper receives WebSocket data while the app process remains alive. It uses .NET APIs and doesn't depend on a XAML framework or package identity.
+
+```csharp
+using System;
+using System.Net.WebSockets;
+using System.Threading;
+using System.Threading.Tasks;
+
+public static async Task<(WebSocketCloseStatus? Status, string Description)> ReceiveWebSocketAsync(
+    Uri server,
+    Func<ReadOnlyMemory<byte>, WebSocketMessageType, bool, Task> onChunk,
+    CancellationToken cancellationToken)
+{
+    if (server.Scheme != "wss")
+    {
+        throw new ArgumentException("Use a secure wss:// endpoint.", nameof(server));
+    }
+
+    using var socket = new ClientWebSocket();
+    await socket.ConnectAsync(server, cancellationToken);
+    byte[] buffer = new byte[8192];
+
+    while (socket.State == WebSocketState.Open)
+    {
+        ValueWebSocketReceiveResult result = await socket.ReceiveAsync(
+            buffer.AsMemory(), cancellationToken);
+        if (result.MessageType == WebSocketMessageType.Close)
+        {
+            var close = (socket.CloseStatus, socket.CloseStatusDescription);
+            await socket.CloseOutputAsync(
+                WebSocketCloseStatus.NormalClosure, "", cancellationToken);
+            return close;
+        }
+
+        await onChunk(
+            buffer.AsMemory(0, result.Count),
+            result.MessageType,
+            result.EndOfMessage);
+    }
+
+    return (socket.CloseStatus, socket.CloseStatusDescription);
+}
+```
+
+The callback receives chunks, not necessarily complete messages. Accumulate data until `EndOfMessage` is true if your protocol needs a complete message, enforce an application-specific message-size limit, and copy any data you retain before the next receive reuses the buffer. Don't decode each chunk independently as UTF-8: a character can span chunks. Marshal UI updates through your window's `DispatcherQueue`.
+
+Await the helper's task and inspect its returned close `Status` and `Description`; a completed close handshake doesn't necessarily mean normal service completion. For example, a server can close because of a policy violation or an internal error. Treat the description as untrusted server text. Handle `WebSocketException` and `OperationCanceledException` at the call site. The example doesn't reconnect automatically; design a bounded reconnection policy appropriate for your service.
+
+This keeps work in your app process. It doesn't keep the process alive after exit or guarantee networking during sleep. For system-managed desktop file transfers, see [Background Intelligent Transfer Service (BITS)](/windows/win32/bits/about-bits). The Windows Runtime [Background Transfer](background-transfers.md) APIs require an AppContainer app, not just package identity. For activation without an already-running process, choose a supported notification or background-task model instead of assuming that an open socket survives process exit. See [Background execution in Windows App SDK desktop apps](../launch/background-execution.md).
+
+## UWP apps
+
+The remaining sections describe UWP socket-broker and control-channel scenarios. Their suspension handlers, background-task entry points, and transport-specific patterns aren't general requirements for a WinUI 3 desktop app.
+
+- **Socket broker:** A UWP app can delegate ownership of a supported socket to the system. The broker activates a registered background task when traffic arrives, and the task processes the traffic and returns socket ownership.
+- **Control channel triggers:** A UWP app can register transport-specific background notifications. Check the API's access, registration, and manifest requirements before using them.
+
+Declare the network and background-task capabilities and extensions required by your scenario. For `ControlChannelTrigger`, call [BackgroundExecutionManager.RequestAccessAsync](/uwp/api/windows.applicationmodel.background.backgroundexecutionmanager.requestaccessasync) before creating the trigger. See [ControlChannelTrigger](/uwp/api/windows.networking.sockets.controlchanneltrigger) and [Working with background tasks](../launch/create-and-register-a-background-task.md).
 
 ## Performing network operations in background tasks
 - Use a [SocketActivityTrigger](/uwp/api/windows.applicationmodel.background.socketactivitytrigger) to activate the background task when a packet is received and you need to perform a short-lived task. After performing the task, the background task should terminate in order to save power.
@@ -22,7 +83,7 @@ To continue network communication while it's not in the foreground, your app can
 
 - Add the **InternetAvailable** condition to your background task [BackgroundTaskBuilder.AddCondition](/uwp/api/Windows.ApplicationModel.Background.BackgroundTaskBuilder) to delay triggering the background task until the network stack is running. This condition saves power because the background task won't execute until the network is up. This condition does not provide real-time activation.
 
-Regardless of the trigger you use, set [IsNetworkRequested](/uwp/api/windows.applicationmodel.background.backgroundtaskbuilder) on your background task to ensure that the network stays up while the background task runs. This tells the background task infrastructure to keep the network up while the task is executing, even if the device has entered Connected Standby mode. If your background task does not use **IsNetworkRequested**, then your background task will not be able to access the network when in Connected Standby mode (for example, when a phone's screen is turned off).
+For UWP background tasks that require networking, set [IsNetworkRequested](/uwp/api/windows.applicationmodel.background.backgroundtaskbuilder.isnetworkrequested) when registering the task. This requests network availability while the task runs, including supported connected-standby scenarios; it doesn't override network or power policy.
 
 ## Socket broker and the SocketActivityTrigger
 If your app uses [**DatagramSocket**](/uwp/api/Windows.Networking.Sockets.DatagramSocket), [**StreamSocket**](/uwp/api/Windows.Networking.Sockets.StreamSocket), or [**StreamSocketListener**](/uwp/api/Windows.Networking.Sockets.StreamSocketListener) connections, then you should use [**SocketActivityTrigger**](/uwp/api/Windows.ApplicationModel.Background.SocketActivityTrigger) and the socket broker to be notified when traffic arrives for your app while it's not in the foreground.
@@ -63,7 +124,8 @@ An app transfers ownership of a socket to a socket broker and passes the ID for 
 
 // declare int _transferOwnershipCount as a field.
 
-private async void TransferOwnership(StreamSocketListener tcpListener)
+private async System.Threading.Tasks.Task TransferOwnershipAsync(
+    StreamSocketListener tcpListener)
 {
     await tcpListener.CancelIOAsync();
 
@@ -74,12 +136,22 @@ private async void TransferOwnership(StreamSocketListener tcpListener)
     tcpListener.TransferOwnership(_socketId, context);
 }
 
-private void OnSuspending(object sender, SuspendingEventArgs e)
+private async void OnSuspending(object sender, SuspendingEventArgs e)
 {
     var deferral = e.SuspendingOperation.GetDeferral();
-
-    TransferOwnership(_tcpListener);
-    deferral.Complete();
+    try
+    {
+        await TransferOwnershipAsync(_tcpListener);
+    }
+    catch (Exception ex)
+    {
+        System.Diagnostics.Debug.WriteLine(
+            $"Socket ownership transfer failed: {ex.Message}");
+    }
+    finally
+    {
+        deferral.Complete();
+    }
 }
 ```
 In your background task's event handler:
@@ -153,7 +225,7 @@ You will probably notice that the sample calls **TransferOwnership** as soon as 
 ## Control channel triggers
 First, ensure that you're using control channel triggers (CCTs) appropriately. If you're using [**DatagramSocket**](/uwp/api/Windows.Networking.Sockets.DatagramSocket), [**StreamSocket**](/uwp/api/Windows.Networking.Sockets.StreamSocket), or [**StreamSocketListener**](/uwp/api/Windows.Networking.Sockets.StreamSocketListener) connections, then we recommend that you use [**SocketActivityTrigger**](/uwp/api/Windows.ApplicationModel.Background.SocketActivityTrigger). You can use CCTs for **StreamSocket**, but they use more resources and might not work in Connected Standby mode.
 
-If you are using WebSockets, [**IXMLHTTPRequest2**](/previous-versions/windows/desktop/api/msxml6/nn-msxml6-ixmlhttprequest2), [**System.Net.Http.HttpClient**](/uwp/api/Windows.Web.Http.HttpClient), or [**Windows.Web.Http.HttpClient**](/uwp/api/windows.web.http.httpclient), then you must use [**ControlChannelTrigger**](/uwp/api/Windows.Networking.Sockets.ControlChannelTrigger).
+For the UWP brokered-background scenarios described here, WebSockets and supported HTTP transports use [ControlChannelTrigger](/uwp/api/windows.networking.sockets.controlchanneltrigger), not the socket broker. This isn't required for ordinary HTTP or WebSocket operations while a desktop process is running.
 
 ## ControlChannelTrigger with WebSockets
 
@@ -261,7 +333,7 @@ An additional detail for Websockets is the keep-alive handler. The WebSocket pro
 
 When using [**MessageWebSocket**](/uwp/api/Windows.Networking.Sockets.MessageWebSocket) or [**StreamWebSocket**](/uwp/api/Windows.Networking.Sockets.StreamWebSocket), register a [**WebSocketKeepAlive**](/uwp/api/Windows.Networking.Sockets.WebSocketKeepAlive) class instance as the [**TaskEntryPoint**](/uwp/api/windows.applicationmodel.background.backgroundtaskbuilder.taskentrypoint) for a KeepAliveTrigger to allow the app to be unsuspended and send keep-alive messages to the server (remote endpoint) periodically. This should be done as part of the background registration app code as well as in the package manifest.
 
-This task entry point of [**Windows.Sockets.WebSocketKeepAlive**](/uwp/api/Windows.Networking.Sockets.WebSocketKeepAlive) needs to be specified in two places:
+This task entry point of [**Windows.Networking.Sockets.WebSocketKeepAlive**](/uwp/api/Windows.Networking.Sockets.WebSocketKeepAlive) needs to be specified in two places:
 
 -   When creating KeepAliveTrigger trigger in the source code (see example below).
 -   In the app package manifest for the keepalive background task declaration.
@@ -428,6 +500,10 @@ async Task<bool> RegisterWithCCTHelper(string serverUri)
 For more information on using [**MessageWebSocket**](/uwp/api/Windows.Networking.Sockets.MessageWebSocket) or [**StreamWebSocket**](/uwp/api/Windows.Networking.Sockets.StreamWebSocket) with [**ControlChannelTrigger**](/uwp/api/Windows.Networking.Sockets.ControlChannelTrigger), see the [ControlChannelTrigger StreamWebSocket sample](https://github.com/microsoft/VCSamples/tree/master/VC2012Samples/Windows%208%20samples/C%2B%2B/Windows%208%20app%20samples/ControlChannelTrigger%20StreamSocket%20sample%20(Windows%208)).
 
 ## ControlChannelTrigger with HttpClient
+
+> [!IMPORTANT]
+> This section describes the UWP-specific `System.Net.Http.RtcRequestFactory` integration in `System.Net.Http.Rtc.dll`. It isn't the HttpClient programming model for current .NET desktop apps. For desktop requests, use [System.Net.Http.HttpClient](/dotnet/fundamentals/networking/http/httpclient) directly; don't copy these trigger-registration patterns into a WinUI 3 app.
+
 Some special considerations apply when using [HttpClient](/dotnet/api/system.net.http.httpclient) with [**ControlChannelTrigger**](/uwp/api/Windows.Networking.Sockets.ControlChannelTrigger). There are some transport-specific usage patterns and best practices that should be followed when using a [HttpClient](/dotnet/api/system.net.http.httpclient) with **ControlChannelTrigger**. In addition, these considerations affect the way that requests to receive packets on the [HttpClient](/dotnet/api/system.net.http.httpclient) are handled.
 
 **Note**  [HttpClient](/dotnet/api/system.net.http.httpclient) using SSL is not currently supported using the network trigger feature and [**ControlChannelTrigger**](/uwp/api/Windows.Networking.Sockets.ControlChannelTrigger).
@@ -451,7 +527,6 @@ using Windows.Networking.Sockets;
 
 public HttpRequestMessage httpRequest;
 public HttpClient httpClient;
-public HttpRequestMessage httpRequest;
 public ControlChannelTrigger channel;
 public Uri serverUri;
 

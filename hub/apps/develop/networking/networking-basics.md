@@ -1,501 +1,139 @@
 ---
 description: Learn how to enable your app for networking by adding network capability elements, providing authentication, and providing a secured connection.
 title: Networking basics
-ms.date: 10/03/2026
+ms.date: 12/15/2026
 author: GrantMeStrength
 ms.author: jken
 ms.topic: concept-article
 keywords: windows app sdk, winui, networking
 ---
 # Networking basics
-Things you must do for any network-enabled app.
+
+Before adding networking to a Windows app, identify its app model, choose an API for the server's protocol, and plan for authentication and connection failures. Requirements for AppContainer apps, such as UWP apps, aren't the same as those for full-trust desktop apps.
+
+For API choices, see [Which networking technology?](which-networking-technology.md). For HTTP(S) requests in C#, [System.Net.Http.HttpClient](/dotnet/api/system.net.http.httpclient) is available in .NET; [Windows.Web.Http.HttpClient](httpclient.md) is a separate Windows Runtime API.
 
 ## Capabilities
-In order to use networking, you must add appropriate capability elements to your app manifest. If no network capability is specified in your app's manifest, your app will have no networking capability, and any attempt to connect to the network will fail.
 
-The following are the most-used networking capabilities.
+Network capability declarations apply to AppContainer apps. A WinUI 3 (Windows App SDK) desktop app normally runs at medium integrity (full trust), even when packaged as MSIX. Packaging alone doesn't place it in an AppContainer.
+
+- **AppContainer apps:** Declare the capabilities required for public or private network access in the package manifest.
+- **Full-trust desktop apps:** Ordinary network access doesn't require the AppContainer `internetClient` capability. User permissions, Windows Firewall, and organization policy still apply.
+- **Package identity:** Some individual Windows APIs require package identity or additional declarations. Check the API's requirements separately from whether the process runs in an AppContainer.
+
+See [App capability declarations](../../package-and-deploy/app-capability-declarations.md) for the distinction and manifest syntax.
+
+The following are common network capabilities for AppContainer apps.
 
 | Capability | Description |
 |------------|-------------|
-| **internetClient** | Provides outbound access to the Internet and networks in public places, like airports and coffee shop. Most apps that require Internet access should use this capability. |
-| **internetClientServer** | Gives the app inbound and outbound network access from the Internet and networks in public places like airports and coffee shops. |
-| **privateNetworkClientServer** | Gives the app inbound and outbound network access at the user's trusted places, like home and work. |
+| **internetClient** | Allows outbound access to the internet and public networks. |
+| **internetClientServer** | Allows inbound and outbound access on the internet and public networks. |
+| **privateNetworkClientServer** | Allows inbound and outbound access on trusted private networks, such as home or work networks. |
 
-There are other capabilities that might be necessary for your app, in certain circumstances.
+Other capabilities apply to specific scenarios, rather than to every network client.
 
-| Capability | Description |
-|------------|-------------|
-| **enterpriseAuthentication** | Allows an app to connect to network resources that require domain credentials. For example, an app that retrieves data from SharePoint servers on a private Intranet. With this capability your credentials can be used to access network resources on a network that requires credentials. An app with this capability can impersonate you on the network. You don't need this capability in order to allow your app to access the Internet via an authenticating proxy.<br/><br/>For more details, see the documentation for the *Enterprise* capability scenario in [Restricted capabilities](../../package-and-deploy/app-capability-declarations.md#restricted-capabilities). |
-| **proximity** | Required for near-field proximity communication with devices in close proximity to the computer. Near-field proximity may be used to send or connect with an application on a nearby device. <br/><br/> This capability allows an app to access the network to connect to a device in close proximity, with user consent to send an invite or accept an invite. |
-| **sharedUserCertificates** | This capability allows an app to access software and hardware certificates, such as smart card certificates. When this capability is invoked at runtime, the user must take action, such as inserting a card or selecting a certificate. <br/><br/> With this capability, your software and hardware certificates or a smart card are used for identification in the app. This capability may be used by your employer, bank, or government services for identification. |
+| Capability | Scenario |
+|------------|----------|
+| **enterpriseAuthentication** | Access to enterprise resources that require Windows domain credentials from an AppContainer app. |
+| **proximity** | Proximity communication with nearby devices. |
+| **sharedUserCertificates** | Access to shared user certificates, such as certificates on a smart card. |
+
+Declare only what your app needs. A capability doesn't override a denied permission, an unavailable network, or a firewall rule.
 
 ## Communicating when your app is not in the foreground
-[Background tasks](../../windows-app-sdk/applifecycle/background-tasks.md) provide general information about doing work when your app is not in the foreground. More specifically, your code must take special steps to be notified when it is not the current foreground app and data arrives over the network for it. Control Channel Triggers are supported in Windows for this purpose. For details, see [**ControlChannelTrigger**](/uwp/api/Windows.Networking.Sockets.ControlChannelTrigger). A newer technology provides better functionality with lower overhead for some scenarios, such as push-enabled stream sockets: the socket broker and socket activity triggers.
 
-If your app uses [**DatagramSocket**](/uwp/api/Windows.Networking.Sockets.DatagramSocket), [**StreamSocket**](/uwp/api/Windows.Networking.Sockets.StreamSocket), or [**StreamSocketListener**](/uwp/api/Windows.Networking.Sockets.StreamSocketListener), then your app can transfer ownership of an open socket to a socket broker provided by the system, and then leave the foreground, or even terminate. When a connection is made on the transferred socket, or traffic arrives on that socket, then your app or its designated background task are activated. If your app is not running, it is started. The socket broker then notifies your app using a [**SocketActivityTrigger**](/uwp/api/Windows.ApplicationModel.Background.SocketActivityTrigger) that new traffic has arrived. Your app reclaims the socket from the socket broker and process the traffic on the socket. This means that your app consumes far less system resources when it is not actively processing network traffic.
+Windows App SDK desktop apps continue running when the user switches to another app. You don't need a socket broker, `ControlChannelTrigger`, or a background task to keep an ordinary network operation running in a process that's still alive. This doesn't guarantee execution during sleep or after process exit.
 
-The socket broker is intended to replace Control Channel Triggers where it is applicable, because it provides the same functionality, but with fewer restrictions and a smaller memory footprint. Socket broker can be used by apps that are not lock screen apps, and it is used the same way on phones as on other devices. Apps need not be running when traffic arrives in order to be activated by the socket broker. And the socket broker supports listening on TCP sockets, which Control Channel Triggers do not support.
+UWP apps have a different lifecycle. If you maintain a UWP app that must receive socket traffic while suspended, review the socket-broker and control-channel scenarios in [Network communications in the background](network-communications-in-the-background.md).
+
+For Windows-managed file transfers outside your process, see [Background transfers](background-transfers.md) for AppContainer apps or [Background Intelligent Transfer Service (BITS)](/windows/win32/bits/about-bits) for full-trust desktop apps. For desktop execution and power considerations, see [Background execution in Windows App SDK desktop apps](../launch/background-execution.md).
 
 ### Choosing a network trigger
-There are some scenarios where either kind of trigger would be suitable. When you are choosing which kind of trigger to use in your app, consider the following advice.
 
--   If you are using [**IXMLHTTPRequest2**](/previous-versions/windows/desktop/api/msxml6/nn-msxml6-ixmlhttprequest2), [**System.Net.Http.HttpClient**](/uwp/api/Windows.Web.Http.HttpClient) or [System.Net.Http.HttpClientHandler](/dotnet/api/system.net.http.httpclienthandler), you must use [**ControlChannelTrigger**](/uwp/api/Windows.Networking.Sockets.ControlChannelTrigger).
--   If you are using push-enabled **StreamSockets**, you can use control channel triggers, but should prefer [**SocketActivityTrigger**](/uwp/api/Windows.ApplicationModel.Background.SocketActivityTrigger). The latter choice allows the system to free up memory and reduce power requirements when the connection is not being actively used.
--   If you want to minimize the memory footprint of your app when it is not actively servicing network requests, prefer [**SocketActivityTrigger**](/uwp/api/Windows.ApplicationModel.Background.SocketActivityTrigger) when possible.
--   If you want your app to be able to receive data while the system is in Connected Standby mode, use [**SocketActivityTrigger**](/uwp/api/Windows.ApplicationModel.Background.SocketActivityTrigger).
+Choose a trigger only if your scenario requires system activation, not merely because the app's window isn't visible. The supported trigger, registration, and manifest setup depend on the app model.
 
-For details and examples of how to use the socket broker, see [Network communications in the background](network-communications-in-the-background.md).
+For UWP socket-broker scenarios, [SocketActivityTrigger](/uwp/api/windows.applicationmodel.background.socketactivitytrigger) works with the supported Windows Runtime socket types. [ControlChannelTrigger](/uwp/api/windows.networking.sockets.controlchanneltrigger) has additional transport-specific requirements; it isn't a prerequisite for using HttpClient or WebSockets in a desktop app.
 
 ## Secured connections
-Secure Sockets Layer (SSL) and the more recent Transport Layer Security (TLS) are cryptographic protocols designed to provide authentication and encryption for network communication. These protocols are designed to prevent eavesdropping and tampering when sending and receiving network data. These protocols use a client-server model for the protocol exchanges. These protocols also use digital certificates and certificate authorities to verify that the server is who it claims to be.
+
+Use HTTPS for web requests and `wss://` for WebSockets. Transport Layer Security (TLS) protects traffic and authenticates the server. Don't use obsolete SSL protocols or disable certificate validation to make a connection succeed.
 
 ### Creating secure socket connections
-A [**StreamSocket**](/uwp/api/Windows.Networking.Sockets.StreamSocket) object can be configured to use SSL/TLS for communications between the client and the server. This support for SSL/TLS is limited to using the **StreamSocket** object as the client in the SSL/TLS negotiation. You cannot use SSL/TLS with the **StreamSocket** created by a [**StreamSocketListener**](/uwp/api/Windows.Networking.Sockets.StreamSocketListener) when incoming communications are received, because SSL/TLS negotiation as a server is not implemented by the **StreamSocket** class.
 
-There are two ways to secure a [**StreamSocket**](/uwp/api/Windows.Networking.Sockets.StreamSocket) connection with SSL/TLS:
+Use a higher-level HTTP or WebSocket client for those protocols. If you need a Windows Runtime TCP socket, [StreamSocket](/uwp/api/windows.networking.sockets.streamsocket) supports client-side TLS through `ConnectAsync` and `UpgradeToSslAsync`. `StreamSocketListener` doesn't provide TLS for accepted TCP connections.
 
--   [**ConnectAsync**](/uwp/api/windows.networking.sockets.streamsocket.connectasync) - Make the initial connection to a network service and negotiate immediately to use SSL/TLS for all communications.
--   [**UpgradeToSslAsync**](/uwp/api/windows.networking.sockets.streamsocket.upgradetosslasync) - Connect initially to a network service without encryption. The app may send or receive data. Then, upgrade the connection to use SSL/TLS for all further communications.
+#### Use ConnectAsync
 
-The SocketProtectionLevel specifies the desired socket protection level the app wants to establish or upgrade the connection with. However, the eventual protection level of the established connection is determined in a negotiation process between both endpoints of the connection. The result can be a lower protection level than the one you specified, if the other endpoint requests a lower level. 
-
- After the async operation has completed successfully, you can retrieve the requested protection level used in the [**ConnectAsync**](/uwp/api/windows.networking.sockets.streamsocket.connectasync) or [**UpgradeToSslAsync**](/uwp/api/windows.networking.sockets.streamsocket.upgradetosslasync) call through the  [**StreamSocketInformation.ProtectionLevel**](/uwp/api/windows.networking.sockets.streamsocketinformation.protectionlevel) property. However, this does not reflect the actual protection level the connection is using.
-
-> [!NOTE]
-> Your code should not implicitly depend on using a particular protection level, or on the assumption that a given security level is used by default. The security landscape changes constantly, and protocols and default protection levels change over time in order to avoid the use of protocols with known weaknesses. Defaults can vary depending on individual machine configuration, or on which software is installed and which patches have been applied. If your app depends on the use of a particular security level, then you must explicitly specify that level and then check to be sure that it is actually in use on the established connection.
-
-### Use ConnectAsync
-[**ConnectAsync**](/uwp/api/windows.networking.sockets.streamsocket.connectasync) can be used to establish the initial connection with a network service and then negotiate immediately to use SSL/TLS for all communications. There are two **ConnectAsync** methods that support passing a *protectionLevel* parameter:
-
--   [**ConnectAsync(EndpointPair, SocketProtectionLevel)**](/uwp/api/windows.networking.sockets.streamsocket.connectasync) - Starts an asynchronous operation on a [**StreamSocket**](/uwp/api/Windows.Networking.Sockets.StreamSocket) object to connect to a remote network destination specified as an [**EndpointPair**](/uwp/api/Windows.Networking.EndpointPair) object and a [**SocketProtectionLevel**](/uwp/api/Windows.Networking.Sockets.SocketProtectionLevel).
--   [**ConnectAsync(HostName, String, SocketProtectionLevel)**](/uwp/api/windows.networking.sockets.streamsocket.connectasync) - Starts an asynchronous operation on a [**StreamSocket**](/uwp/api/Windows.Networking.Sockets.StreamSocket) object to connect to a remote destination specified by a remote hostname, a remote service name, and a [**SocketProtectionLevel**](/uwp/api/Windows.Networking.Sockets.SocketProtectionLevel).
-
-If the *protectionLevel* parameter is set to **Windows.Networking.Sockets.SocketProtectionLevel.Ssl** when calling either of the above [**ConnectAsync**](/uwp/api/windows.networking.sockets.streamsocket.connectasync) methods, the [**StreamSocket**](/uwp/api/Windows.Networking.Sockets.StreamSocket) will be established to use SSL/TLS for encryption. This value requires encryption and never allows a NULL cipher to be used.
-
-The normal sequence to use with one of these [**ConnectAsync**](/uwp/api/windows.networking.sockets.streamsocket.connectasync) methods is the same.
-
--   Create a [**StreamSocket**](/uwp/api/Windows.Networking.Sockets.StreamSocket).
--   If an advanced option on the socket is needed, use the [**StreamSocket.Control**](/uwp/api/windows.networking.sockets.streamsocket.control) property to get the [**StreamSocketControl**](/uwp/api/Windows.Networking.Sockets.StreamSocketControl) instance associated with a [**StreamSocket**](/uwp/api/Windows.Networking.Sockets.StreamSocket) object. Set a property on the **StreamSocketControl**.
--   Call one of the above [**ConnectAsync**](/uwp/api/windows.networking.sockets.streamsocket.connectasync) methods to start an operation to connect to a remote destination and immediately negotiate the use of SSL/TLS.
--   The SSL strength actually negotiated using [**ConnectAsync**](/uwp/api/windows.networking.sockets.streamsocket.connectasync) can be determined by getting the [**StreamSocketInformation.ProtectionLevel**](/uwp/api/windows.networking.sockets.streamsocketinformation.protectionlevel) property after the async operation has completed successfully.
-
-The following example creates a [**StreamSocket**](/uwp/api/Windows.Networking.Sockets.StreamSocket) and tries to establish a connection to the network service and negotiate immediately to use SSL/TLS. If the negotiation is successful, all network communication using the **StreamSocket** between the client the network server will be encrypted.
+The following C# method connects to a server that expects TLS immediately. The caller supplies the host and service (port), awaits the method, and disposes the returned socket after completing the application protocol.
 
 ```csharp
+using System;
+using System.Threading;
+using System.Threading.Tasks;
 using Windows.Networking;
 using Windows.Networking.Sockets;
 
-    // Define some variables and set values
-    StreamSocket clientSocket = new StreamSocket();
-     
-    HostName serverHost = new HostName("www.contoso.com");
-    string serverServiceName = "https";
-    
-    // For simplicity, the sample omits implementation of the
-    // NotifyUser method used to display status and error messages 
-    
-    // Try to connect to contoso using HTTPS (port 443)
-    try {
-
-        // Call ConnectAsync method with SSL
-        await clientSocket.ConnectAsync(serverHost, serverServiceName, SocketProtectionLevel.Ssl);
-
-        NotifyUser("Connected");
-    }
-    catch (Exception exception) {
-        // If this is an unknown status it means that the error is fatal and retry will likely fail.
-        if (SocketError.GetStatus(exception.HResult) == SocketErrorStatus.Unknown) {
-            throw;
-        }
-        
-        NotifyUser("Connect failed with error: " + exception.Message);
-        // Could retry the connection, but for this simple example
-        // just close the socket.
-        
-        clientSocket.Dispose();
-        clientSocket = null; 
-    }
-           
-    // Add code to send and receive data using the clientSocket
-    // and then close the clientSocket
-```
-
-```cppwinrt
-#include <winrt/Windows.Networking.Sockets.h>
-
-using namespace winrt;
-...
-    // Define some variables, and set values.
-    Windows::Networking::Sockets::StreamSocket clientSocket;
-
-    Windows::Networking::HostName serverHost{ L"www.contoso.com" };
-    winrt::hstring serverServiceName{ L"https" };
-
-    // For simplicity, the sample omits implementation of the
-    // NotifyUser method used to display status and error messages.
-
-    // Try to connect to the server using HTTPS and SSL (port 443).
+public static async Task<StreamSocket> ConnectTlsAsync(
+    string host, string service, CancellationToken cancellationToken)
+{
+    var socket = new StreamSocket();
     try
     {
-        co_await clientSocket.ConnectAsync(serverHost, serverServiceName, Windows::Networking::Sockets::SocketProtectionLevel::Tls12);
-        NotifyUser(L"Connected");
+        await socket.ConnectAsync(
+            new HostName(host), service, SocketProtectionLevel.Tls12)
+            .AsTask(cancellationToken);
+        return socket;
     }
-    catch (winrt::hresult_error const& exception)
+    catch
     {
-        NotifyUser(L"Connect failed with error: " + exception.message());
-        clientSocket = nullptr;
+        socket.Dispose();
+        throw;
     }
-    // Add code to send and receive data using the clientSocket,
-    // then set the clientSocket to nullptr when done to close it.
+}
 ```
 
-```cpp
-using Windows::Networking;
-using Windows::Networking::Sockets;
+`Tls12` is a [SocketProtectionLevel](/uwp/api/windows.networking.sockets.socketprotectionlevel) option, not a guarantee of a TLS 1.2 minimum: its documented negotiation set includes older TLS versions. The negotiated connection also depends on the server and Windows TLS policy. If your application requires a particular protocol minimum, enforce that policy with an API and deployment configuration that support it. Don't use the deprecated `SocketProtectionLevel.Ssl` value.
 
-    // Define some variables and set values
-    StreamSocket^ clientSocket = ref new StreamSocket();
- 
-    HostName^ serverHost = ref new HostName("www.contoso.com");
-    String^ serverServiceName = "https";
+#### Use UpgradeToSslAsync
 
-    // For simplicity, the sample omits implementation of the
-    // NotifyUser method used to display status and error messages 
+Use [UpgradeToSslAsync](/uwp/api/windows.networking.sockets.streamsocket.upgradetosslasync) only when the application protocol explicitly defines an upgrade from plaintext to TLS, such as STARTTLS. First connect with `PlainSocket`, complete the protocol's upgrade negotiation, and then await `UpgradeToSslAsync` with the server's validation hostname before sending sensitive data.
 
-    // Try to connect to the server using HTTPS and SSL (port 443)
-    task<void>(clientSocket->ConnectAsync(serverHost, serverServiceName, SocketProtectionLevel::Ssl)).then([this] (task<void> previousTask) {
-        try
-        {
-            // Try getting all exceptions from the continuation chain above this point.
-            previousTask.Get();
-            NotifyUser("Connected");
-        }
-        catch (Exception^ exception)
-        {
-            NotifyUser("Connect failed with error: " + exception->Message);
-            
-            clientSocket->Close();
-            clientSocket = null;
-        }
-    });
-    // Add code to send and receive data using the clientSocket
-    // Then close the clientSocket when done
-```
-
-### Use UpgradeToSslAsync
-When your code uses [**UpgradeToSslAsync**](/uwp/api/windows.networking.sockets.streamsocket.upgradetosslasync), it first establishes a connection to a network service without encryption. The app may send or receive some data, then upgrade the connection to use SSL/TLS for all further communications.
-
-The [**UpgradeToSslAsync**](/uwp/api/windows.networking.sockets.streamsocket.upgradetosslasync) method takes two parameters. The *protectionLevel* parameter indicates the protection level desired. The *validationHostName* parameter is the hostname of the remote network destination that is used for validation when upgrading to SSL. Normally the *validationHostName* would be the same hostname that the app used to initially establish the connection. If the *protectionLevel* parameter is set to **Windows.System.Socket.SocketProtectionLevel.Ssl** when calling **UpgradeToSslAsync**, the [**StreamSocket**](/uwp/api/Windows.Networking.Sockets.StreamSocket) must use the SSL/TLS for encryption on further communications over the socket. This value requires encryption and never allows a NULL cipher to be used.
-
-The normal sequence to use with the [**UpgradeToSslAsync**](/uwp/api/windows.networking.sockets.streamsocket.upgradetosslasync) method is as follows:
-
--   Create a [**StreamSocket**](/uwp/api/Windows.Networking.Sockets.StreamSocket).
--   If an advanced option on the socket is needed, use the [**StreamSocket.Control**](/uwp/api/windows.networking.sockets.streamsocket.control) property to get the [**StreamSocketControl**](/uwp/api/Windows.Networking.Sockets.StreamSocketControl) instance associated with a [**StreamSocket**](/uwp/api/Windows.Networking.Sockets.StreamSocket) object. Set a property on the **StreamSocketControl**.
--   If any data needs to be sent and received unencrypted, send it now.
--   Call the [**UpgradeToSslAsync**](/uwp/api/windows.networking.sockets.streamsocket.upgradetosslasync) method to start an operation to upgrade the connection to use SSL/TLS.
--   The SSL strength actually negotiated using [**UpgradeToSslAsync**](/uwp/api/windows.networking.sockets.streamsocket.upgradetosslasync) can be determined by getting the [**StreamSocketInformation.ProtectionLevel**](/uwp/api/windows.networking.sockets.streamsocketinformation.protectionlevel) property after the async operation completes successfully.
-
-The following example creates a [**StreamSocket**](/uwp/api/Windows.Networking.Sockets.StreamSocket), tries to establish a connection to the network service, sends some initial data, and then negotiates to use SSL/TLS. If the negotiation is successful, all network communication using the **StreamSocket** between the client and the network server will be encrypted.
-
-```csharp
-using Windows.Networking;
-using Windows.Networking.Sockets;
-using Windows.Storage.Streams;
-
-    // Define some variables and set values
-    StreamSocket clientSocket = new StreamSocket();
- 
-    HostName serverHost = new HostName("www.contoso.com");
-    string serverServiceName = "http";
-
-    // For simplicity, the sample omits implementation of the
-    // NotifyUser method used to display status and error messages 
-
-    // Try to connect to contoso using HTTP (port 80)
-    try {
-        // Call ConnectAsync method with a plain socket
-        await clientSocket.ConnectAsync(serverHost, serverServiceName, SocketProtectionLevel.PlainSocket);
-
-        NotifyUser("Connected");
-
-    }
-    catch (Exception exception) {
-        // If this is an unknown status it means that the error is fatal and retry will likely fail.
-        if (SocketError.GetStatus(exception.HResult) == SocketErrorStatus.Unknown) {
-            throw;
-        }
-
-        NotifyUser("Connect failed with error: " + exception.Message, NotifyType.ErrorMessage);
-        // Could retry the connection, but for this simple example
-        // just close the socket.
-
-        clientSocket.Dispose();
-        clientSocket = null; 
-        return;
-    }
-
-    // Now try to send some data
-    DataWriter writer = new DataWriter(clientSocket.OutputStream);
-    string hello = "Hello, World! ☺ ";
-    Int32 len = (int) writer.MeasureString(hello); // Gets the UTF-8 string length.
-    writer.WriteInt32(len);
-    writer.WriteString(hello);
-    NotifyUser("Client: sending hello");
-
-    try {
-        // Call StoreAsync method to store the hello message
-        await writer.StoreAsync();
-
-        NotifyUser("Client: sent data");
-
-        writer.DetachStream(); // Detach stream, if not, DataWriter destructor will close it.
-    }
-    catch (Exception exception) {
-        NotifyUser("Store failed with error: " + exception.Message);
-        // Could retry the store, but for this simple example
-            // just close the socket.
-
-            clientSocket.Dispose();
-            clientSocket = null; 
-            return;
-    }
-
-    // Now upgrade the client to use SSL
-    try {
-        // Try to upgrade to SSL
-        await clientSocket.UpgradeToSslAsync(SocketProtectionLevel.Ssl, serverHost);
-
-        NotifyUser("Client: upgrade to SSL completed");
-           
-        // Add code to send and receive data 
-        // The close clientSocket when done
-    }
-    catch (Exception exception) {
-        // If this is an unknown status it means that the error is fatal and retry will likely fail.
-        if (SocketError.GetStatus(exception.HResult) == SocketErrorStatus.Unknown) {
-            throw;
-        }
-
-        NotifyUser("Upgrade to SSL failed with error: " + exception.Message);
-
-        clientSocket.Dispose();
-        clientSocket = null; 
-        return;
-    }
-```
-
-```cppwinrt
-#include <winrt/Windows.Networking.Sockets.h>
-#include <winrt/Windows.Storage.Streams.h>
-
-using namespace winrt;
-using namespace Windows::Storage::Streams;
-...
-    // Define some variables, and set values.
-    Windows::Networking::Sockets::StreamSocket clientSocket;
-
-    Windows::Networking::HostName serverHost{ L"www.contoso.com" };
-    winrt::hstring serverServiceName{ L"https" };
-
-    // For simplicity, the sample omits implementation of the
-    // NotifyUser method used to display status and error messages. 
-
-    // Try to connect to the server using HTTP (port 80).
-    try
-    {
-        co_await clientSocket.ConnectAsync(serverHost, serverServiceName, Windows::Networking::Sockets::SocketProtectionLevel::PlainSocket);
-        NotifyUser(L"Connected");
-    }
-    catch (winrt::hresult_error const& exception)
-    {
-        NotifyUser(L"Connect failed with error: " + exception.message());
-        clientSocket = nullptr;
-    }
-
-    // Now, try to send some data.
-    DataWriter writer{ clientSocket.OutputStream() };
-    winrt::hstring hello{ L"Hello, World! ☺ " };
-    uint32_t len{ writer.MeasureString(hello) }; // Gets the size of the string, in bytes.
-    writer.WriteInt32(len);
-    writer.WriteString(hello);
-    NotifyUser(L"Client: sending hello");
-
-    try
-    {
-        co_await writer.StoreAsync();
-        NotifyUser(L"Client: sent hello");
-
-        writer.DetachStream(); // Detach the stream when you want to continue using it; otherwise, the DataWriter destructor closes it.
-    }
-    catch (winrt::hresult_error const& exception)
-    {
-        NotifyUser(L"Store failed with error: " + exception.message());
-        // We could retry the store operation. But, for this simple example, just close the socket by setting it to nullptr.
-        clientSocket = nullptr;
-        co_return;
-    }
-
-    // Now, upgrade the client to use SSL.
-    try
-    {
-        co_await clientSocket.UpgradeToSslAsync(Windows::Networking::Sockets::SocketProtectionLevel::Tls12, serverHost);
-        NotifyUser(L"Client: upgrade to SSL completed");
-
-        // Add code to send and receive data using the clientSocket,
-        // then set the clientSocket to nullptr when done to close it.
-    }
-    catch (winrt::hresult_error const& exception)
-    {
-        // If this is an unknown status, then the error is fatal and retry will likely fail.
-        Windows::Networking::Sockets::SocketErrorStatus socketErrorStatus{ Windows::Networking::Sockets::SocketError::GetStatus(exception.to_abi()) };
-        if (socketErrorStatus == Windows::Networking::Sockets::SocketErrorStatus::Unknown)
-        {
-            throw;
-        }
-
-        NotifyUser(L"Upgrade to SSL failed with error: " + exception.message());
-        // We could retry the store operation. But for this simple example, just close the socket by setting it to nullptr.
-        clientSocket = nullptr;
-        co_return;
-    }
-```
-
-```cpp
-using Windows::Networking;
-using Windows::Networking::Sockets;
-using Windows::Storage::Streams;
-
-    // Define some variables and set values
-    StreamSocket^ clientSocket = ref new StreamSocket();
- 
-    HostName^ serverHost = ref new HostName("www.contoso.com");
-    String^ serverServiceName = "http";
-
-    // For simplicity, the sample omits implementation of the
-    // NotifyUser method used to display status and error messages 
-
-    // Try to connect to contoso using HTTP (port 80)
-    task<void>(clientSocket->ConnectAsync(serverHost, serverServiceName, SocketProtectionLevel::PlainSocket)).then([this] (task<void> previousTask) {
-        try
-        {
-            // Try getting all exceptions from the continuation chain above this point.
-            previousTask.Get();
-            NotifyUser("Connected");
-        }
-        catch (Exception^ exception)
-        {
-            NotifyUser("Connect failed with error: " + exception->Message);
- 
-            clientSocket->Close();
-            clientSocket = null;
-        }
-    });
-       
-    // Now try to send some data
-    DataWriter^ writer = ref new DataWriter(clientSocket->OutputStream);
-    String^ hello = "Hello, World! ☺ ";
-    Int32 len = (int) writer->MeasureString(hello); // Gets the UTF-8 string length.
-    writer->WriteInt32(len);
-    writer->WriteString(hello);
-    NotifyUser("Client: sending hello");
-
-    task<void>(writer->StoreAsync()).then([this] (task<void> previousTask) {
-        try {
-            // Try getting all exceptions from the continuation chain above this point.
-            previousTask.Get();
-
-            NotifyUser("Client: sent hello");
-
-            writer->DetachStream(); // Detach stream, if not, DataWriter destructor will close it.
-       }
-       catch (Exception^ exception) {
-               NotifyUser("Store failed with error: " + exception->Message);
-               // Could retry the store, but for this simple example
-               // just close the socket.
- 
-               clientSocket->Close();
-               clientSocket = null;
-               return;
-       }
-    });
-
-    // Now upgrade the client to use SSL
-    task<void>(clientSocket->UpgradeToSslAsync(SocketProtectionLevel::Ssl, serverHost)).then([this] (task<void> previousTask) {
-        try {
-            // Try getting all exceptions from the continuation chain above this point.
-            previousTask.Get();
-
-           NotifyUser("Client: upgrade to SSL completed");
-           
-           // Add code to send and receive data 
-           // Then close clientSocket when done
-        }
-        catch (Exception^ exception) {
-            // If this is an unknown status it means that the error is fatal and retry will likely fail.
-            if (SocketError.GetStatus(exception.HResult) == SocketErrorStatus.Unknown) {
-                throw;
-            }
-
-            NotifyUser("Upgrade to SSL failed with error: " + exception.Message);
-
-            clientSocket->Close();
-            clientSocket = null; 
-            return;
-        }
-    });
-```
+Don't send arbitrary plaintext to an HTTPS endpoint and then attempt an upgrade. HTTPS expects the TLS handshake before any HTTP request. Dispose the socket if negotiation fails; don't continue on an unprotected connection.
 
 ### Creating secure WebSocket connections
-Like traditional socket connections, WebSocket connections can also be encrypted with Transport Layer Security (TLS)/Secure Sockets Layer (SSL) when using the [**StreamWebSocket**](/uwp/api/Windows.Networking.Sockets.StreamWebSocket) and [**MessageWebSocket**](/uwp/api/Windows.Networking.Sockets.MessageWebSocket) features for a Windows app. In most cases you'll want to use a secure WebSocket connection. This will increase the chances that your connection will succeed, as many proxies will reject unencrypted WebSocket connections.
 
-For examples of how to create, or upgrade to, a secure socket connection to a network service, see [How to secure WebSocket connections with TLS/SSL](/previous-versions/windows/apps/hh994399(v=win.10)).
+Use a `wss://` URI with [ClientWebSocket](/dotnet/api/system.net.websockets.clientwebsocket), [MessageWebSocket](/uwp/api/windows.networking.sockets.messagewebsocket), or [StreamWebSocket](/uwp/api/windows.networking.sockets.streamwebsocket). Use `ws://` only when an unencrypted connection is appropriate for the scenario.
 
-In addition to TLS/SSL encryption, a server may require a **Sec-WebSocket-Protocol** header value to complete the initial handshake. This value, represented by the [**StreamWebSocketInformation.Protocol**](/uwp/api/windows.networking.sockets.streamwebsocketinformation.protocol) and [**MessageWebSocketInformation.Protocol**](/uwp/api/windows.networking.sockets.messagewebsocketinformation.protocol) properties, indicate the protocol version of the connection and enables the server to correctly interpret the opening handshake and the data being exchanged afterwards. Using this protocol information, if at any point if the server cannot interpret the incoming data in a safe manner the connection can be closed.
-
-If the initial request from the client either does not contain this value, or provides a value that doesn't match what the server expects, the expected value is sent from the server to the client on WebSocket handshake error.
+If the server requires a WebSocket subprotocol, configure the client's supported subprotocols before connecting. A subprotocol identifies the application-level message protocol; it isn't a TLS version. See [ClientWebSocketOptions.AddSubProtocol](/dotnet/api/system.net.websockets.clientwebsocketoptions.addsubprotocol) and [MessageWebSocketControl.SupportedProtocols](/uwp/api/windows.networking.sockets.messagewebsocketcontrol.supportedprotocols).
 
 ## Authentication
-How to provide authentication credentials when connecting over the network.
+
+Use the authentication mechanism required by the service. Transport encryption doesn't replace authentication, and authentication credentials don't replace TLS.
 
 ### Providing a client certificate with the StreamSocket class
-The [**Windows.Networking.Sockets.StreamSocket**](/uwp/api/windows.networking.sockets.streamsocket) class supports using SSL/TLS to authenticate the server the app is talking to. In certain cases, the app also needs to authenticate itself to the server using a TLS client certificate. In Windows 10, you can provide a client certificate on the [**StreamSocket.Control**](/uwp/api/Windows.Networking.Sockets.StreamSocketControl) object (this must be set before the TLS handshake is started). If the server requests the client certificate, Windows will respond with the certificate provided.
 
-Here is a code snippet showing how to implement this:
-
-```csharp
-var socket = new StreamSocket();
-Windows.Security.Cryptography.Certificates.Certificate certificate = await GetClientCert();
-socket.Control.ClientCertificate = certificate;
-await socket.ConnectAsync(destination, SocketProtectionLevel.Tls12);
-```
+If the server uses TLS client-certificate authentication, set [StreamSocket.Control.ClientCertificate](/uwp/api/windows.networking.sockets.streamsocketcontrol.clientcertificate) before starting the TLS handshake. Obtain the certificate through your app's certificate-selection or provisioning flow; don't hard-code private keys or certificate passwords.
 
 ### Providing authentication credentials to a web service
-The networking APIs that enable apps to interact with secure web services each provide their own methods to either initialize a client or set a request header with server and proxy authentication credentials. Each method is set with a [**PasswordCredential**](/uwp/api/Windows.Security.Credentials.PasswordCredential) object that indicates a user name, password, and the resource for which these credentials are used. The following table provides a mapping of these APIs:
 
-| **WebSockets** | [**MessageWebSocketControl.ServerCredential**](/uwp/api/windows.networking.sockets.messagewebsocketcontrol.servercredential) |
-|-------------------------|----------------------------------------------------------------------------------------------------------|
-|  | [**MessageWebSocketControl.ProxyCredential**](/uwp/api/windows.networking.sockets.messagewebsocketcontrol.proxycredential) |
-|  | [**StreamWebSocketControl.ServerCredential**](/uwp/api/windows.networking.sockets.streamwebsocketcontrol.servercredential) |
-|  | [**StreamWebSocketControl.ProxyCredential**](/uwp/api/windows.networking.sockets.streamwebsocketcontrol.proxycredential) |
-| **Background Transfer** | [**BackgroundDownloader.ServerCredential**](/uwp/api/windows.networking.backgroundtransfer.backgrounddownloader.servercredential) |
-|  | [**BackgroundDownloader.ProxyCredential**](/uwp/api/windows.networking.backgroundtransfer.backgrounddownloader.proxycredential) |
-|  | [**BackgroundUploader.ServerCredential**](/uwp/api/windows.networking.backgroundtransfer.backgrounduploader.servercredential) |
-|  | [**BackgroundUploader.ProxyCredential**](/uwp/api/windows.networking.backgroundtransfer.backgrounduploader.proxycredential) |
-| **Syndication** | [**SyndicationClient(PasswordCredential)**](/uwp/api/windows.web.syndication.syndicationclient.-ctor) |
-|  | [**SyndicationClient.ServerCredential**](/uwp/api/windows.web.syndication.syndicationclient.servercredential) |
-|  | [**SyndicationClient.ProxyCredential**](/uwp/api/windows.web.syndication.syndicationclient.proxycredential) |
-| **AtomPub** | [**AtomPubClient(PasswordCredential)**](/uwp/api/windows.web.atompub.atompubclient.-ctor) |
-|  | [**AtomPubClient.ServerCredential**](/uwp/api/windows.web.atompub.atompubclient.servercredential) |
-|  | [**AtomPubClient.ProxyCredential**](/uwp/api/windows.web.atompub.atompubclient.proxycredential) |
+Configure credentials before connecting or starting a request. The APIs in this table use Windows Runtime credential types; their properties aren't interchangeable with .NET HttpClient handlers.
+
+| API | Credential properties |
+|-----|-----------------------|
+| WebSockets | [MessageWebSocketControl.ServerCredential](/uwp/api/windows.networking.sockets.messagewebsocketcontrol.servercredential), [ProxyCredential](/uwp/api/windows.networking.sockets.messagewebsocketcontrol.proxycredential), [StreamWebSocketControl.ServerCredential](/uwp/api/windows.networking.sockets.streamwebsocketcontrol.servercredential), [ProxyCredential](/uwp/api/windows.networking.sockets.streamwebsocketcontrol.proxycredential) |
+| Background Transfer | [BackgroundDownloader.ServerCredential](/uwp/api/windows.networking.backgroundtransfer.backgrounddownloader.servercredential), [ProxyCredential](/uwp/api/windows.networking.backgroundtransfer.backgrounddownloader.proxycredential), [BackgroundUploader.ServerCredential](/uwp/api/windows.networking.backgroundtransfer.backgrounduploader.servercredential), [ProxyCredential](/uwp/api/windows.networking.backgroundtransfer.backgrounduploader.proxycredential) |
+| Syndication | [SyndicationClient.ServerCredential](/uwp/api/windows.web.syndication.syndicationclient.servercredential), [ProxyCredential](/uwp/api/windows.web.syndication.syndicationclient.proxycredential) |
+| AtomPub | [AtomPubClient.ServerCredential](/uwp/api/windows.web.atompub.atompubclient.servercredential), [ProxyCredential](/uwp/api/windows.web.atompub.atompubclient.proxycredential) |
+
+For bearer-token authentication, use the service's supported token flow and authorization header. Don't log secrets or include them in example source code.
 
 ## Handling network exceptions
-In most areas of programming, an exception indicates a significant problem or failure, caused by some flaw in the program. In network programming, there is an additional source for exceptions: the network itself, and the nature of network communications. Network communications are inherently unreliable and prone to unexpected failure. For each of the ways your app uses networking, you must maintain some state information; and your app code must handle network exceptions by updating that state information and initiating appropriate logic for your app to re-establish or retry communication failures.
 
-When Universal Windows apps throw an exception, your exception handler can retrieve more detailed information on the cause of the exception to better understand the failure and make appropriate decisions.
+Connections can fail during name resolution, authentication, connection establishment, or data transfer. Await asynchronous operations, handle cancellation separately, and keep enough application state to decide whether retrying is safe.
 
-Each language projection supports a method to access this more detailed information. An exception projects as an **HRESULT** value in Universal Windows apps. The *Winerror.h* include file contains a very large list of possible **HRESULT** values that includes network errors.
+Don't retry authentication failures or invalid input indefinitely. For transient failures, apply a bounded retry policy and avoid repeating a non-idempotent request unless the service supports it.
 
-The networking APIs support different methods for retrieving this detailed information on the cause of an exception.
+Windows Runtime networking APIs expose failure information through an exception's `HResult`. Use the helper for the API you're calling, such as [SocketError.GetStatus](/uwp/api/windows.networking.sockets.socketerror.getstatus), [BackgroundTransferError.GetStatus](/uwp/api/windows.networking.backgroundtransfer.backgroundtransfererror.getstatus), or [SyndicationError.GetStatus](/uwp/api/windows.web.syndication.syndicationerror.getstatus). Keep the original exception information for errors that don't map to a network status.
 
--   Some APIs provide a helper method that converts the **HRESULT** value from the exception to an enumeration value.
--   Other APIs provide a method to retrieve the actual **HRESULT** value.
+With HTTP clients, also inspect the response status: an HTTP error response isn't the same as a transport failure. See [HttpClient](httpclient.md) for Windows Runtime examples and [Make HTTP requests with HttpClient](/dotnet/fundamentals/networking/http/httpclient) for .NET.
