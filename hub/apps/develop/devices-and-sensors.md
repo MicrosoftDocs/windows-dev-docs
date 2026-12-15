@@ -1,39 +1,65 @@
 ---
 title: Devices and sensors
-description: This article provides an index of development features that are related to device and sensor scenarios in Windows apps.
+description: Learn how WinUI 3 and other Windows App SDK apps use Windows Runtime and Win32 APIs from the Windows SDK to work with devices and sensors.
 ms.topic: article
-ms.date: 11/23/2026
+ms.date: 12/15/2026
 keywords: 
 ---
 
 # Devices and sensors
 
-This article provides an index of development features that are related to scenarios involving devices and sensors in Windows apps.
+This article explains how to use devices and sensors in WinUI 3 and other Windows App SDK apps, and links to guidance for each scenario.
 
-> [!NOTE]
-> The [Windows App SDK](../windows-app-sdk/index.md) currently does not provide APIs related to devices and sensors scenarios.
+The [Windows App SDK](../windows-app-sdk/index.md) doesn't include separate device or sensor APIs. Instead, your app calls the Windows Runtime APIs in the [Windows SDK](../windows-sdk/index.md) directly, such as the APIs in the `Windows.Devices.Sensors`, `Windows.Devices.Enumeration`, `Windows.Devices.Bluetooth`, and `Windows.Devices.Power` namespaces. These are the same APIs that UWP apps use, and they're the recommended starting point for WinUI 3 apps.
 
-## Windows OS features
+## Use device and sensor APIs in a WinUI 3 app
 
-Windows 10 and later OS releases provide a wide variety of APIs related to devices and sensors scenarios for apps. These features are available via a combination of WinRT and Win32 (C++ and COM) APIs provided by the [Windows SDK](../windows-sdk/index.md).
+Before you use the articles in this section, check the following requirements. They differ from the UWP guidance that some older articles assume.
 
-#### WinRT APIs
+- **Project setup**: A C# project must target a Windows-specific target framework moniker (TFM), such as `net8.0-windows10.0.19041.0`, to call Windows Runtime APIs. Projects created from the WinUI 3 templates already do this. C++ projects use C++/WinRT. For details, see [Call Windows Runtime APIs in desktop apps](../desktop/modernize/winrt-apis-desktop-apps.md).
+- **Capabilities and packaging**: Some devices, such as Bluetooth devices, cameras, and location sensors, require a device capability declaration in *Package.appxmanifest* when your app is packaged. Unpackaged apps don't use a package manifest. Some Windows Runtime APIs also require [package identity](../desktop/modernize/package-identity-overview.md). For details, see [Enable device capabilities](devices-sensors/enable-device-capabilities.md).
+- **Threading**: Sensor and device events, such as `ReadingChanged`, are raised on a background thread. To update UI from an event handler, use `Microsoft.UI.Dispatching.DispatcherQueue`, not the UWP `CoreDispatcher`.
+- **Window handles**: WinUI 3 apps don't have a `CoreWindow`. APIs that show system UI, such as `PrintManager` and `DevicePicker`, must be associated with your app's window handle (HWND). For details, see [Display WinRT UI objects that depend on CoreWindow](ui/display-ui-objects.md) and [Retrieve a window handle (HWND)](ui/retrieve-hwnd.md).
 
-The following articles provide information about features available via WinRT APIs provided by the Windows SDK.
+The following C# example shows the basic pattern for reading a sensor from a WinUI 3 page that contains a `TextBlock` named `xAxisText`. For a complete walkthrough, see [Use the accelerometer](devices-sensors/use-the-accelerometer.md).
+
+```csharp
+using Microsoft.UI.Dispatching;
+using Windows.Devices.Sensors;
+
+// Get the default sensor. GetDefault returns null when the device has no accelerometer.
+Accelerometer? accelerometer = Accelerometer.GetDefault();
+
+if (accelerometer != null)
+{
+    accelerometer.ReadingChanged += (sender, args) =>
+    {
+        // ReadingChanged is raised on a background thread, so update UI on the UI thread.
+        DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Normal, () =>
+        {
+            xAxisText.Text = $"{args.Reading.AccelerationX:0.00}";
+        });
+    };
+}
+```
+
+## Windows Runtime APIs
+
+The following articles describe device and sensor features that are available through Windows Runtime APIs in the Windows SDK.
 
 | Article | Description |
 |---------|-------------|
-| [Devices, sensors, and power](/windows/uwp/devices-sensors) | Learn about the breadth of features available for integrating external devices and sensors into your app. |
-| [Enumerate devices](/windows/apps/develop/devices-sensors/enumerate-devices) | Learn how to find devices that are internally connected to the system, externally connected, or detectable over wireless or networking protocols. |
-| [Sensors](/windows/apps/develop/devices-sensors/sensors) | Learn how to access sensors such as accelerometers, compasses, and gyrometers. |
-| [Bluetooth](/windows/apps/develop/devices-sensors/bluetooth) | Learn how to integrate classic Bluetooth (RFCOMM) and Bluetooth Low Energy (LE) into your apps. |
-| [Printing and scanning](/windows/uwp/devices-sensors/printing-and-scanning) | Learn how to print and scan from your app. |
-| [3D printing](/windows/uwp/devices-sensors/3d-printing) | Learn how to add 3D printing functionality to your app. |
-| [Get battery information](/windows/apps/develop/devices-sensors/get-battery-info) | Learn how to get detailed battery information, including the charge, capacity, and status of a battery or aggregate of batteries. |
+| [Enumerate devices](devices-sensors/enumerate-devices.md) | Learn how to find devices that are internally connected to the system, externally connected, or detectable over wireless or networking protocols. |
+| [Sensors](devices-sensors/sensors.md) | Learn how to access sensors such as accelerometers, compasses, and gyrometers. |
+| [Bluetooth](devices-sensors/bluetooth.md) | Learn how to integrate classic Bluetooth (RFCOMM) and Bluetooth Low Energy (LE) into your apps. |
+| [Printing and scanning](devices-sensors/printing-and-scanning.md) | Learn how to print and scan from a WinUI 3 app, including the window handle interop that printing requires. |
+| [Get battery information](devices-sensors/get-battery-info.md) | Learn how to get detailed battery information, including the charge, capacity, and status of a battery or aggregate of batteries. |
+| [Enable device capabilities](devices-sensors/enable-device-capabilities.md) | Learn which device capabilities to declare in your app package manifest, and how capabilities apply to packaged and unpackaged apps. |
+| [3D printing (UWP)](/windows/uwp/devices-sensors/3d-printing) | Learn how to add 3D printing functionality to your app. This article is written for UWP apps. In a WinUI 3 app, replace `CoreWindow`-based calls by following [Display WinRT UI objects that depend on CoreWindow](ui/display-ui-objects.md). |
 
-#### Win32 (C++ and COM) APIs
+## Win32 APIs
 
-The following articles provide information about features available via Win32 (C++ and COM) APIs provided by the Windows SDK.
+The following articles describe device and sensor features that are available through Win32 (C++ and COM) APIs in the Windows SDK. Use these APIs when your app needs functionality that the Windows Runtime APIs don't provide, or when you're adding device support to existing Win32 C++ code.
 
 | Article | Description |
 |---------|-------------|
