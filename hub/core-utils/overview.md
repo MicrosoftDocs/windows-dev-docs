@@ -34,6 +34,12 @@ Or [download from GitHub](https://github.com/microsoft/coreutils/releases/latest
 
 The utilities are implemented in Rust on top of the [uutils/coreutils](https://github.com/uutils/coreutils) project — the same cross-platform reimplementation of GNU coreutils that ships in modern Linux distributions. Microsoft maintains a Windows-focused build that bundles `coreutils`, `findutils` (`find`, `xargs`), and a GNU-compatible `grep` together as a single package. It also includes integrated ports of the original DOS `sort` and `find`, so existing CMD scripts that rely on `/switch`-style syntax keep working alongside the UNIX-style versions. For details, see [Shell conflicts](https://github.com/microsoft/coreutils#shell-conflicts).
 
+### PowerShell aliases
+
+If you enable PowerShell integration during setup, Coreutils rewrites commands at the interactive prompt. For example, `Get-Alias sort` can still show `Sort-Object` even though entering `sort` runs Coreutils. To sort PowerShell objects, use the full cmdlet name, such as `Get-ChildItem | Sort-Object Length`.
+
+The integration doesn't rewrite commands in scripts. To explicitly run a Coreutils utility in a script, use `coreutils.exe` followed by the command name, such as `coreutils.exe ls -l`.
+
 ## Related content
 
 - [Windows Subsystem for Linux](/windows/wsl/)
