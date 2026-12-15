@@ -1,4 +1,4 @@
-<img width="1617" height="212" alt="image" src="https://github.com/user-attachments/assets/3d3276f1-734e-4c4f-9d9b-7175b82a954b" />---
+---
 description: Learn about the fundamentals of designing the UI for a Windows widget.
 title: Widget design fundamentals
 ms.date: 01/19/2022
