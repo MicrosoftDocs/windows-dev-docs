@@ -2,7 +2,7 @@
 title: Coreutils for Windows commands
 description: Reference list of the UNIX core utility commands available in Coreutils for Windows, with links to upstream documentation.
 ms.topic: reference
-ms.date: 05/14/2026
+ms.date: 12/15/2026
 ---
 
 # Commands
