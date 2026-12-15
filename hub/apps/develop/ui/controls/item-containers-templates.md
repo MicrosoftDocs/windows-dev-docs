@@ -104,7 +104,7 @@ namespace ColorsListApp
     public sealed partial class MainPage : Page
     {
         // The list of colors won't change after it's populated, so we use List<T>. 
-        // If the data can change, we should use an ObservableCollection<T> intead.
+        // If the data can change, we should use an ObservableCollection<T> instead.
         List<NamedColor> NamedColors = new List<NamedColor>();
 
         public MainPage()
