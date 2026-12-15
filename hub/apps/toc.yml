@@ -8,6 +8,8 @@ items:
     href: get-started/app-journey.md
   - name: Build an app with an AI agent
     href: get-started/build-with-agent.md
+  - name: WinUI agent development workflow
+    href: develop/ai-assisted/winui-agent-workflow.md
   - name: Plan your Windows app
     href: get-started/plan-your-app.md
   - name: Build your first WinUI app
