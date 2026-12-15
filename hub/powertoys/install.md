@@ -156,7 +156,7 @@ cd $Env:WIX\"bin"
 ```
 ---
 
-### Troubeshooting
+### Troubleshooting
 #### Fixes for uninstalling 0.51 and earlier builds issues
 
 If you have an issue with the MSI being inaccessible, you can download the installer that corresponds with the installed version via the [PowerToys releases page](https://github.com/microsoft/PowerToys/releases) and run the following command. You'll need to change EXECUTABLE_INSTALLER_NAME to the actual file name.
