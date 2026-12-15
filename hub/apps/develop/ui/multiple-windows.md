@@ -1,7 +1,7 @@
 ---
 description: Use multiple windows to show your app content.
 title: Use the Window class to show secondary windows for an app
-ms.date: 10/13/2026
+ms.date: 12/15/2026
 ms.topic: article
 ms.localizationpriority: medium
 no-loc: [Window, Page, AppWindow, Frame, Dictionary, WindowId]
@@ -75,7 +75,7 @@ Let's take a look at the steps to show content in a new window.
 
     If you created a [Window](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.window) subclass with a `.xaml` file, you can add the window content directly in XAML. Otherwise, you add the content in code as shown here.
 
-    It's common to create a XAML [Frame](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.frame), then navigate the Frame to a XAML [Page](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.page where you've defined your app content. For more info about frames and pages, see [Peer-to-peer navigation between two pages](/windows/apps/design/basics/navigate-between-two-pages).
+    It's common to create a XAML [Frame](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.frame), then navigate the Frame to a XAML [Page](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.page) where you've defined your app content. For more info about frames and pages, see [Peer-to-peer navigation between two pages](/windows/apps/design/basics/navigate-between-two-pages).
 
     ```csharp
     Frame contentFrame = new Frame();
