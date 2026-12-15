@@ -13,6 +13,8 @@ Coreutils for Windows ships the following commands. Each command supports the st
 - `find` and `xargs` come from [uutils/findutils](https://github.com/uutils/findutils).
 - `grep` comes from the [uutils/grep](https://github.com/uutils/grep) submodule.
 
+When `ls` is enabled, the interactive PowerShell integration expands `la` to `ls --color=auto -AFhl`. In scripts, use `coreutils.exe ls --color=auto -AFhl` for the same listing.
+
 For information on commands that collide with shell built-ins, see [Shell conflicts](https://github.com/microsoft/coreutils#shell-conflicts).
 
 | Command | Description |
@@ -45,7 +47,6 @@ For information on commands that collide with shell built-ins, see [Shell confli
 | [`head`](https://uutils.github.io/coreutils/docs/utils/head.html) | Print the first 10 lines of each FILE to standard output. |
 | [`hostname`](https://uutils.github.io/coreutils/docs/utils/hostname.html) | Display or set the system's host name. |
 | [`join`](https://uutils.github.io/coreutils/docs/utils/join.html) | Join two files on a common field. |
-| [`la`](https://uutils.github.io/coreutils/docs/utils/ls.html) | List directory contents, including hidden entries (alias for `ls -A`). |
 | [`link`](https://uutils.github.io/coreutils/docs/utils/link.html) | Call the `link` function to create a link named FILE2 to an existing FILE1. |
 | [`ln`](https://uutils.github.io/coreutils/docs/utils/ln.html) | Make links between files. |
 | [`ls`](https://uutils.github.io/coreutils/docs/utils/ls.html) | List directory contents. |
@@ -57,6 +58,7 @@ For information on commands that collide with shell built-ins, see [Shell confli
 | [`nproc`](https://uutils.github.io/coreutils/docs/utils/nproc.html) | Print the number of cores available to the current process. |
 | [`numfmt`](https://uutils.github.io/coreutils/docs/utils/numfmt.html) | Convert numbers from or to human-readable strings. |
 | [`od`](https://uutils.github.io/coreutils/docs/utils/od.html) | Dump files in octal and other formats. |
+| [`paste`](https://uutils.github.io/coreutils/docs/utils/paste.html) | Join corresponding lines from files using a tab as the default delimiter. |
 | [`pathchk`](https://uutils.github.io/coreutils/docs/utils/pathchk.html) | Check whether file names are valid or portable. |
 | [`pr`](https://uutils.github.io/coreutils/docs/utils/pr.html) | Paginate or columnate FILE(s) for printing. |
 | [`printenv`](https://uutils.github.io/coreutils/docs/utils/printenv.html) | Display the values of the specified environment VARIABLE(s). |
