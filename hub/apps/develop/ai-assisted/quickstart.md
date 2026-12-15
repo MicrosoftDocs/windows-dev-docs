@@ -2,7 +2,7 @@
 title: "Quickstart: Build and publish a Windows app with AI"
 description: Build and publish a WinUI 3 app with Visual Studio Code, the WinUI Agent, .NET templates, and the Windows App Development CLI.
 ms.topic: quickstart
-ms.date: 12/14/2026
+ms.date: 12/15/2026
 ms.author: jken
 author: GrantMeStrength
 ---
@@ -150,17 +150,17 @@ For design validation beyond feature completion, [record design-review evidence]
 
 ## Step 4: Package the app
 
-Publish your app to a folder, then package it as an MSIX installer.
-
-> [!IMPORTANT]
-> The packaging step installs a certificate to your machine's trusted root store and requires an **elevated (Administrator) terminal**. Right-click PowerShell or Windows Terminal and select **Run as administrator**, then navigate back to your project folder.
+Build and package the app directly from its project file. The following command creates an unsigned Release x64 MSIX for Store submission or a separate signing pipeline:
 
 ```powershell
-dotnet publish -o ./publish
-winapp pack ./publish --generate-cert --install-cert
+winapp package .\MyFirstApp.csproj -c Release --arch x64 --no-sign
 ```
 
-`--generate-cert --install-cert` creates and installs a local development certificate so you can install and test the package. Don't distribute packages signed with this certificate.
+Use the package path reported by the command in later steps. Creating this artifact doesn't require an elevated terminal, install the app, or add a certificate to your machine's trust stores. An unsigned package isn't ready for local installation.
+
+For local sideload testing, follow [Package and sign a WinUI app](../../dev-tools/winapp-cli/guides/winui.md#package-and-sign). Treat development signing and certificate trust as separate decisions: signing a package doesn't require trusting its certificate, but installing a self-signed package requires trust on the intended test machine. Don't let an agent install a certificate without your approval.
+
+Before distribution, choose and verify your [Windows App SDK and .NET runtime deployment](../../package-and-deploy/self-contained-deploy/deploy-self-contained-apps.md). Packaging alone doesn't verify runtime dependencies or successful installation on another device.
 
 You don't need your own code-signing certificate to publish to the Microsoft Store, because the Store signs your package. Before you submit, make sure the package identity in your manifest matches your app's identity in Partner Center. Work through the [Store readiness checklist](../../publish/store-readiness-checklist.md) to catch common upload and certification problems.
 
@@ -175,7 +175,7 @@ Publishing has two parts: a one-time setup in Partner Center, and then command-l
 1. **Submit updates from the command line.** After your app is published, you can submit updated packages:
 
    ```powershell
-   winapp store publish ./*.msix --appId <your-app-id>
+   winapp store publish "<path-to-package.msix>" --appId <your-app-id>
    ```
 
 > [!NOTE]
