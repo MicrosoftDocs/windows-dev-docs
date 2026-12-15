@@ -306,7 +306,7 @@ Check user group and application sensitivity.
 
 ### Performance Considerations
 
-- **Batch Processing**: Windows might send multiple queries at the same time to be more effecient. Optimize your code to handle batch processing.
+- **Batch Processing**: Windows might send multiple queries at the same time to be more efficient. Optimize your code to handle batch processing.
 - **Caching**: Cache policy decisions when appropriate to improve response times. Use the `FlushEnterpriseContext` function to manage cache lifecycle.
 - **Asynchronous Operations**: Avoid blocking operations in the query function. Return quickly to prevent impacting user experience.
 
