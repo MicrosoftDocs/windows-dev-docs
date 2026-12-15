@@ -475,7 +475,7 @@ Partner apps can call the `addBrowserContext` method to add browser history. The
 
 1. **Prepare** by ensuring that private LTW is installed. Confirm that LTW is connected to PC: [How to manage your mobile device on your PC](https://support.microsoft.com/topic/phone-link-requirements-and-setup-cd2a1ee7-75a7-66a6-9d4e-bf22e735f9e3#bkmk_cdeh_learn_more). Confirm that LTW is connected to Phone Link: [Phone Link requirements and setup](https://support.microsoft.com/topic/phone-link-requirements-and-setup-cd2a1ee7-75a7-66a6-9d4e-bf22e735f9e3). If after scanning the QR code, you cannot jump into LTW, open LTW first and scan the QR code within the app. Lastly, verify that the partner app has integrated the Continuity SDK.
 
-2. **Validate** by launching the app adn initializing the Continuity SDK. Confirm that `onContextRequestReceived()` is called. Once `onContextRequestReceived()` is called, the app can send the app context to LTW. If `onContextResponseSuccess()` is called after sending app context, the SDK integration is successful.
+2. **Validate** by launching the app and initializing the Continuity SDK. Confirm that `onContextRequestReceived()` is called. Once `onContextRequestReceived()` is called, the app can send the app context to LTW. If `onContextResponseSuccess()` is called after sending app context, the SDK integration is successful.
 
 ## Windows Cross-Device repo on GitHub
 
