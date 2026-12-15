@@ -1,7 +1,7 @@
 ---
 description: Use HttpClient and the rest of the Windows.Web.Http namespace API to send and receive information using the HTTP 2.0 and HTTP 1.1 protocols.
 title: HttpClient
-ms.date: 10/03/2026
+ms.date: 12/15/2026
 author: GrantMeStrength
 ms.author: jken
 ms.topic: article
@@ -214,7 +214,7 @@ int main()
 
 To POST the contents of an actual binary file (rather than the explicit binary data used above), you'll find it easier to use an [HttpStreamContent](/uwp/api/windows.web.http.httpstreamcontent) object. Construct one and, as the argument to its constructor, pass the value returned from a call to [StorageFile.OpenReadAsync](/uwp/api/windows.storage.storagefile.openreadasync). That method returns a stream for the data inside your binary file.
 
-Also, if you're uploading a large file (larger than about 10MB), then we recommend that you use the Windows Runtime [Background Transfer](/uwp/api/windows.networking.backgroundtransfer) APIs.
+For large files that need system-managed transfer policies, consider [Background Transfer](background-transfers.md) for an AppContainer app or [Background Intelligent Transfer Service (BITS)](/windows/win32/bits/about-bits) for a full-trust desktop app. Background Transfer requires an AppContainer app with package identity; packaging alone isn't sufficient. HttpClient can stream large files, but it doesn't persist a request across process exit.
 
 ## POST JSON data over HTTP
 
@@ -435,7 +435,7 @@ An exception is thrown when an invalid string for a Uniform Resource Identifier 
 
 **.NET:**  The [**Windows.Foundation.Uri**](/uwp/api/Windows.Foundation.Uri) type appears as [**System.Uri**](/dotnet/api/system.uri) in C# and VB.
 
-In C# and Visual Basic, this error can be avoided by using the [**System.Uri**](/dotnet/api/system.uri) class in the .NET 4.5 and one of the [**System.Uri.TryCreate**](/dotnet/api/system.uri.trycreate#overloads) methods to test the string received from a user before the URI is constructed.
+In C# and Visual Basic, use [System.Uri.TryCreate](/dotnet/api/system.uri.trycreate) to validate user input before creating a request. Require an absolute HTTP or HTTPS URI; successful URI parsing alone doesn't establish that the address is suitable for an HTTP request.
 
 In C++, there is no method to try and parse a string to a URI. If an app gets input from the user for the [**Windows.Foundation.Uri**](/uwp/api/Windows.Foundation.Uri), the constructor should be in a try/catch block. If an exception is thrown, the app can notify the user and request a new hostname.
 

@@ -1,7 +1,7 @@
 ---
 description: An overview of the networking technologies available for a Windows developer, with suggestions on how to choose the technologies that are right for your app.
 title: Which networking technology?
-ms.date: 06/25/2026
+ms.date: 12/15/2026
 author: GrantMeStrength
 ms.author: jken
 ms.topic: article
@@ -12,15 +12,17 @@ keywords: windows app sdk, winui, networking
 
 An overview of the networking technologies available for a Windows developer, with suggestions on how to choose the technologies that are right for your app.
 
+Choose an API based on your protocol, app model, and whether work must continue outside your process. Windows App SDK desktop apps aren't suspended when they leave the foreground; UWP background-execution requirements don't automatically apply to them. See [Networking basics](networking-basics.md) for capability and app-model requirements.
+
 ## Sockets
 
 Use [Sockets](sockets.md) when you are communicating with another device and want to use your own protocol.
 
-Two implementations of sockets are available for Windows developers: [**Windows.Networking.Sockets**](/uwp/api/Windows.Networking.Sockets), and [Winsock](/windows/desktop/WinSock/windows-sockets-start-page-2). If you are writing new code, then Windows.Networking.Sockets has the advantage of being a modern API, designed for use by Windows developers. If you are using cross-platform networking libraries or other existing Winsock code, or prefer the Winsock API, then use that.
+For C# apps, [System.Net.Sockets](/dotnet/api/system.net.sockets) provides TCP and UDP APIs that also support cross-platform .NET code. [Windows.Networking.Sockets](/uwp/api/windows.networking.sockets) provides Windows Runtime socket APIs, and [Winsock](/windows/win32/winsock/windows-sockets-start-page-2) provides native Windows socket APIs. Choose the API that fits your language, platform requirements, and existing code.
 
 ### When to use sockets
 
--   Both sockets implementations enable you to communicate with other devices using protocols of your own choice, using TCP or UDP.
+-   Use TCP or UDP when you need a protocol not already provided by a higher-level client library.
 
 -   Choose the sockets API that best meets your needs based on experience and any existing code you might be using.
 
@@ -31,7 +33,7 @@ Two implementations of sockets are available for Windows developers: [**Windows.
 
 ## WebSockets
 
-The [WebSockets](websockets.md) protocol defines a mechanism for fast, secure two-way communication between a client and a server over the web. Data is transferred immediately over a full-duplex single socket connection, allowing messages to be sent and received from both endpoints in real time. WebSockets are ideal for use in real-time gaming where instant social network notifications and up-to-date displays of information (like game statistics) need to be secure and use fast data transfer. Windows developers can use the [**StreamWebSocket**](/uwp/api/Windows.Networking.Sockets.StreamWebSocket) and [**MessageWebSocket**](/uwp/api/Windows.Networking.Sockets.MessageWebSocket) classes to connect with servers that support the WebSocket protocol.
+The [WebSockets](websockets.md) protocol provides full-duplex communication between a client and server over a persistent connection. Use a secure `wss://` endpoint for TLS protection. C# apps can use [System.Net.WebSockets.ClientWebSocket](/dotnet/api/system.net.websockets.clientwebsocket); Windows Runtime alternatives include [StreamWebSocket](/uwp/api/windows.networking.sockets.streamwebsocket) and [MessageWebSocket](/uwp/api/windows.networking.sockets.messagewebsocket).
 
 ### When to use WebSockets
 
@@ -44,7 +46,7 @@ The [WebSockets](websockets.md) protocol defines a mechanism for fast, secure tw
 
 ## HttpClient
 
-Use [HttpClient](httpclient.md) (and the rest of the [**Windows.Web.Http**](/uwp/api/Windows.Web.Http) namespace API) when you are using HTTP(S) to communicate with a web service or a web server.
+Use [System.Net.Http.HttpClient](/dotnet/api/system.net.http.httpclient) for HTTP(S) requests in .NET apps. [Windows.Web.Http.HttpClient](httpclient.md) is the Windows Runtime alternative. These are different API families; don't mix their request, response, or handler types.
 
 ### When to use HttpClient
 
@@ -55,25 +57,28 @@ Use [HttpClient](httpclient.md) (and the rest of the [**Windows.Web.Http**](/uwp
 
 ### When not to use HttpClient
 
--   If you are transferring large files, or large numbers of files, consider using background transfers instead.
--   If you want to be able to restrict upload/download limits based on connection type, or if you want to save progress and resume upload/download after an interruption, you must use background transfers.
--   If you are communicating between two devices and neither one is designed to act as an HTTP(S) server, you should use sockets. Do not attempt to implement your own HTTP server and use [HttpClient](httpclient.md) to communicate with it.
+-   If you need Windows-managed file transfer and network-cost handling outside your app process, consider [background transfers](background-transfers.md) for an AppContainer app or [BITS](/windows/win32/bits/about-bits) for a full-trust desktop app. Large file size alone doesn't prevent you from streaming a response with HttpClient.
+-   HttpClient doesn't persist a request across process exit. Your app must implement any retry, resumption, or network-cost policy it needs.
+-   If the remote endpoint doesn't implement HTTP(S), choose a client for its protocol rather than HttpClient.
 
 ## Background transfers
 
-Use the [background transfer API](background-transfers.md) when you want to reliably transfer files over the network. The background transfer API provides advanced upload and download features that run in the background during app suspension and persist beyond app termination. The API monitors network status and automatically suspends and resumes transfers when connectivity is lost, and transfers are also Data Sense-aware and Battery Sense-aware, meaning that download activity adjusts based on your current connectivity and device battery status. These capabilities are essential when your app is running on mobile or battery-powered devices. The API is ideal for uploading and downloading large files using HTTP(S). FTP is also supported, but only for downloads.
+Use the [background transfer API](background-transfers.md) for file transfers managed by Windows separately from your app process. The API monitors connectivity and network cost and can pause and resume transfers as conditions change. HTTP(S) supports uploads and downloads; FTP supports downloads only.
 
-Background transfer supports triggering post-processing when a file transfer has completed, so that you can update local catalogs, activate other apps, or notify the user when a download is complete.
+Background Transfer requires an AppContainer app with package identity, such as a UWP app. Packaging a normal full-trust desktop app doesn't make these APIs available. For full-trust desktop apps, see [Background Intelligent Transfer Service (BITS)](/windows/win32/bits/about-bits).
+
+Background Transfer supports completion groups for post-processing through a registered background task. Transfer persistence depends on the operation and HTTP method; don't assume that every upload survives app termination. Your app must enumerate and attach to persisted transfers on startup.
 
 ### When to use background transfers
 
--   Use background transfers to reliably transfer large files, or large numbers of files.
+-   Use background transfers for large files that benefit from system-managed transfer policies. Don't exceed 200 combined upload and download operations at a time.
 -   Use background transfers with background transfer completion groups when you want to post-process file transfers with a background task.
 -   Use background transfers if you want to be able to resume a transfer in progress after a network interruption.
 -   Use background transfers if you want to be able to change transfer behavior based on network conditions like being on a metered data plan.
 
 ### When not to use background transfers
 
+-   If your app runs without package identity or outside an AppContainer, use another API such as HttpClient or, for system-managed desktop file transfers, BITS.
 -   If you are transferring a small number of small files, and you don't need to do any post-processing when the transfer is complete, consider using [**HttpClient**](/uwp/api/Windows.Web.Http.HttpClient) PUT or POST methods.
 -   If you want to stream data and use it locally as it arrives, use [**HttpClient**](/uwp/api/Windows.Web.Http.HttpClient).
 
@@ -85,7 +90,7 @@ The APIs in the [**Windows.Networking.Connectivity**](/uwp/api/Windows.Networkin
 
 ### DNS Service Discovery
 
-The [**Windows.Networking.ServiceDiscovery.Dnssd**](/uwp/api/Windows.Networking.ServiceDiscovery.Dnssd) API enables you to advertise a network service to other devices on the network using the DNS-SD protocol described in IETF [RFC 2782](https://datatracker.ietf.org/doc/html/rfc2782).
+Use [Windows.Networking.ServiceDiscovery.Dnssd](/uwp/api/windows.networking.servicediscovery.dnssd) for DNS Service Discovery (DNS-SD) registration and [Windows.Devices.Enumeration](/uwp/api/windows.devices.enumeration) for Windows Runtime service discovery. [DnssdServiceWatcher](/uwp/api/windows.networking.servicediscovery.dnssd.dnssdservicewatcher) isn't supported. Native desktop apps can also use [DnsServiceRegister](/windows/win32/api/windns/nf-windns-dnsserviceregister) and [DnsServiceBrowse](/windows/win32/api/windns/nf-windns-dnsservicebrowse).
 
 ### Communicating over Bluetooth
 
@@ -93,7 +98,7 @@ Among other things, the [**Windows.Devices.Bluetooth**](/uwp/api/Windows.Devices
 
 ### Push notifications (WNS)
 
-The [**Windows.Networking.PushNotifications**](/uwp/api/Windows.Networking.PushNotifications) API enables you to use the Windows Notification Service (WNS) to receive push notifications over the network. For more information about using this API, see [Windows Push Notification Services (WNS) overview](/windows/apps/design/shell/tiles-and-notifications/windows-push-notification-services--wns--overview)
+For desktop apps, see [Push notifications in the Windows App SDK](../notifications/push-notifications/index.md), including its registration and packaging requirements. UWP apps use [Windows.Networking.PushNotifications](/uwp/api/windows.networking.pushnotifications) with Windows Push Notification Services (WNS). Push delivery isn't the same as maintaining a live socket connection.
 
 ### Near field communications
 
@@ -121,12 +126,12 @@ The [**Windows.Devices.WiFiDirect.Services**](/uwp/api/Windows.Devices.WiFiDirec
 
 ### Mobile operators
 
-Windows exposes to a wide developer audience some APIs that have previously only been exposed to device manufacturers and mobile operators. Note that while these APIs are exposed now, they are also gated by specific app capabilities that must be approved by Microsoft before an app can be published. Actual use of these APIs will still be limited primarily to device manufacturers and mobile operators.
+Mobile broadband management and app-directed SMS APIs serve specialized operator, device-manufacturer, and privileged-app scenarios. Their availability in API metadata doesn't mean that a general-purpose desktop app can use them. Check the API's device, capability, and Store approval requirements.
 
 ### Network operations
 
-The [**Windows.Networking.NetworkOperators**](/uwp/api/Windows.Networking.NetworkOperators) API deals primarily with the configuration and provisioning of phones. As such, permission to use the capabilities that control it are limited to device manufacturers and telecom providers.
+The [Windows.Networking.NetworkOperators](/uwp/api/windows.networking.networkoperators) APIs support mobile broadband account management and provisioning. These APIs require the privileged access and capabilities described in their reference documentation; they aren't general networking clients.
 
 ### SMS
 
-The [**Windows.Devices.Sms**](/uwp/api/Windows.Devices.Sms) namespace deals with SMS and related messages as low-level entities. It is provided for use by mobile operators for app-directed SMS use, and is controlled by a capability that will not be approved for use by most app developers. If you are writing an app to deal with messages, you should use the [**Windows.ApplicationModel.Chat**](/uwp/api/Windows.ApplicationModel.Chat) API instead, as it is designed to handle not just SMS messages, but also messages from other sources such as realtime chat apps, enabling a much richer chat/messaging experience.
+The [Windows.Devices.Sms](/uwp/api/windows.devices.sms) APIs support SMS on compatible mobile broadband devices, primarily for mobile operator and other privileged apps. Review the capability and device restrictions for the specific API. Don't use these APIs as a general-purpose chat framework; an internet messaging app typically communicates with its service through HTTP(S) or WebSockets.
