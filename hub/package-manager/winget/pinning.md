@@ -246,7 +246,7 @@ winget pin reset [<options>]
 
 ### Options
 
-The options allow you to customize reseting pins to meet your needs.
+The options allow you to customize resetting pins to meet your needs.
 
 | Option  | Description |
 |-------------|-------------|
