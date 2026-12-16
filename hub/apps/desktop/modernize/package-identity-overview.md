@@ -1,7 +1,7 @@
 ---
-description: An overview of Windows package identity and how it uniquely identifies a package.
+description: Understand Windows package identity, distinguish package and application IDs, and activate installed packaged apps by AUMID.
 title: An overview of Package Identity in Windows apps
-ms.date: 07/09/2026
+ms.date: 12/16/2026
 ms.topic: concept-article
 keywords: windows 10, windows 11, desktop, package, identity, MSIX, Win32
 ms.localizationpriority: medium
@@ -250,10 +250,28 @@ In other words:
 - **Package identity** (the 5-part tuple described above) uniquely identifies a *package*.
 - **Application identity** (AUMID) uniquely identifies an *application* within that package.
 
-Windows uses the AUMID to reason about applications at runtime — for example, to group windows in the taskbar, route notifications, and manage app lifecycle. The AUMID is declared in the package manifest's [Application](/uwp/schemas/appxpackage/uapmanifestschema/element-application) element and is derived from the package family name and the application's declared ID.
+Windows uses the AUMID to reason about applications at runtime — for example, to group windows in the taskbar, route notifications, and manage app lifecycle. For a packaged app, the AUMID combines the package family name with the `Id` attribute of the manifest's [Application](/uwp/schemas/appxpackage/uapmanifestschema/element-application) element:
+
+```text
+<PackageFamilyName>!<PackageRelativeApplicationId>
+```
+
+The package-relative application ID is the manifest's application `Id`, not its `Executable` value. Don't substitute a versioned package full name for the package family name.
+
+For example, a package with family name `Contoso.PointOfSale_eh4htm4n7tdre` that declares `<Application Id="CardReader" Executable="PointOfSale.exe" ...>` has the AUMID `Contoso.PointOfSale_eh4htm4n7tdre!CardReader`. A second application in the same package has the same package family name but a different application ID and AUMID.
 
 > [!TIP]
 > For a deeper exploration of why applications are not packages and how AUMID bridges the two concepts, see [Applications are not packages](https://devblogs.microsoft.com/insidemsix/applications-are-not-packages/) on the Inside MSIX blog.
+
+### Activate a packaged app by AUMID
+
+To launch an installed packaged app by its application identity, use [IApplicationActivationManager::ActivateApplication](/windows/win32/api/shobjidl_core/nf-shobjidl_core-iapplicationactivationmanager-activateapplication). Pass its AUMID as `appUserModelId`, an optional app-specific argument string, and activation options such as `AO_NONE` for a normal launch. Check the returned `HRESULT` before using the output process ID.
+
+This activates the application through Windows rather than treating the package family name or AUMID as an executable path. The target package must already be registered for the user; activation doesn't install it.
+
+For a short-lived launcher, create the activation manager with `CLSCTX_LOCAL_SERVER` rather than `CLSCTX_INPROC_SERVER`. This gives the activation manager a lifetime independent of the launcher so activation arguments remain available after the caller exits. See [IApplicationActivationManager remarks](/windows/win32/api/shobjidl_core/nn-shobjidl_core-iapplicationactivationmanager).
+
+For examples, see [Activation via AppUserModelId](https://devblogs.microsoft.com/insidemsix/activation-via-appusermodelid/) on the Inside MSIX blog. When adapting its C# example, add `[PreserveSig]` to the COM interface's `ActivateApplication` declaration if it returns the native `HRESULT` as an `int`; without that attribute, COM interop translates the HRESULT instead of returning it to `Marshal.ThrowExceptionForHR`. For handling activation inside a Windows App SDK desktop app, see [App activation](../../develop/launch/activate-an-app.md).
 
 ## See also
 
