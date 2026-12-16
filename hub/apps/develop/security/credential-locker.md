@@ -1,7 +1,7 @@
 ---
 title: Credential locker for Windows apps
 description: This article describes how Windows apps can use the Credential Locker to securely store and retrieve user credentials.
-ms.date: 11/23/2026
+ms.date: 12/15/2026
 ms.topic: how-to
 #customer intent: As a Windows developer, I want to learn how I can integrate the Credential Locker APIs into my native apps to store and retrieve user credentials.
 ---
@@ -11,6 +11,11 @@ ms.topic: how-to
 This article describes how Windows apps can use the Credential Locker to securely store and retrieve user credentials, and roam them between devices with the user's Microsoft account.
 
 The Windows Runtime (WinRT) APIs for Credential Locker access are part of the [Windows Software Development Kit (SDK)](../../windows-sdk/index.md). These APIs can be used in WinUI as well as other desktop apps, such as WPF and WinForms. For more information about using WinRT APIs in your Windows desktop app, see [Call Windows Runtime APIs in desktop apps](/windows/apps/desktop/modernize/desktop-to-uwp-enhance).
+
+> [!IMPORTANT]
+> Credential access depends on whether your app runs in an AppContainer, as described in the [PasswordVault](/uwp/api/windows.security.credentials.passwordvault) reference. An app running in an AppContainer can access only its own locker for the current user. A desktop app running outside an AppContainer can access all of the current user's lockers, including those of AppContainer apps.
+>
+> MSIX packaging alone does not mean your app runs in an AppContainer. For guidance on identifying or configuring the process model, see [AppContainer or Medium IL](../../get-started/intro-pack-dep-proc.md#appcontainer-or-medium-il).
 
 ## Overview of the sample scenario
 
@@ -35,10 +40,12 @@ vault.Add(new Windows.Security.Credentials.PasswordCredential(
 
 You have several options for retrieving user credentials from the Credential Locker after you have a reference to the [PasswordVault](/uwp/api/Windows.Security.Credentials.PasswordVault) object.
 
-- You can retrieve all the credentials the user has supplied for your app in the locker with the [PasswordVault.RetrieveAll](/uwp/api/windows.security.credentials.passwordvault.retrieveall) method.
+- You can retrieve all credentials accessible through the vault with the [PasswordVault.RetrieveAll](/uwp/api/windows.security.credentials.passwordvault.retrieveall) method.
 - If you know the username for the stored credentials, you can retrieve all the credentials for that username with the [PasswordVault.FindAllByUserName](/uwp/api/windows.security.credentials.passwordvault.findallbyusername) method.
 - If you know the resource name for the stored credentials, you can retrieve all the credentials for that resource name with the [PasswordVault.FindAllByResource](/uwp/api/windows.security.credentials.passwordvault.findallbyresource) method.
 - Finally, if you know both the username and the resource name for a credential, you can retrieve just that credential with the [PasswordVault.Retrieve](/uwp/api/windows.security.credentials.passwordvault.retrieve) method.
+
+For desktop apps running outside an AppContainer, do not assume that credentials returned by any of these methods belong only to your app.
 
 Let’s look at an example where we have stored the resource name globally in an app and we log the user on automatically if we find a credential for them. If we find multiple credentials for the same user, we ask the user to select a default credential to use when logging on.
 
