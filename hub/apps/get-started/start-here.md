@@ -4,7 +4,7 @@ description: Install your tools, create and run a C# WinUI app with winapp CLI o
 author: GrantMeStrength
 ms.author: jken
 ms.topic: quickstart
-ms.date: 11/13/2026
+ms.date: 12/16/2026
 keywords: windows, desktop development, winui
 ms.localizationpriority: medium
 ms.collection: windows11
@@ -157,6 +157,20 @@ Congratulations! You've created, run, and updated your first WinUI app. The wind
 | The build reports an SDK or restore error. | Check the selected workflow's prerequisites and the first error in the build output. Use [Windows App SDK support](../windows-app-sdk/support.md) to check version requirements before changing project properties. |
 | Deployment reports that Developer Mode is disabled. | Enable [Developer Mode](../../advanced-settings/developer-mode.md), then run the app again. |
 | Your new message does not appear. | Save the XAML file and relaunch the project. In templates with a `MainPage.xaml`, add the message to that page rather than replacing the window's hosting frame. |
+
+## Turn your idea into app behavior
+
+A running blank app confirms that your tools work. To build your own app, start with what a person needs to do, what information they use, and what should happen after they close the app. You don't need to know control names or describe the implementation before you start.
+
+Use the following guidance to choose your next step:
+
+| What you want the app to do | Implementation guidance | What to verify in the running app |
+|---|---|---|
+| Keep records between sessions. | Follow the [Notes tutorial](../tutorials/winui-notes/intro.md) for pages, binding, and local storage. Check [app data storage](../develop/data/store-and-retrieve-app-data.md) before choosing where to save records. | Add more than one record, close and reopen the app, and check that the records return. Test invalid input, and explain what happens to data when the app is uninstalled. |
+| Find an item and inspect its details. | Use the [list/details pattern](../develop/ui/controls/list-details.md) for selection and the [data binding guide](../develop/data-binding/data-binding-in-depth.md) for updates to the displayed collection. | Search for an item, select different results, try a query with no matches, and clear the query. Check that the details belong to the selected item. |
+| Organize app options, such as a color preference. | Follow [app settings guidelines](../design/app-settings/guidelines-for-app-settings.md) and use [NavigationView](../develop/ui/controls/navigationview.md) when the app needs page navigation. | Open Settings, change an option, navigate away and back, and check that the option and its effect remain consistent. Inspect the navigation pane as well as the page content when changing themes. |
+
+If you use an AI coding assistant, give it your goal in your own words and ask it to state its assumptions and the checks it will perform. [Define the app and write the first prompt](../tutorials/winui-ai-assisted/plan.md) shows how to turn that request into a small, verifiable implementation. Keep the working project, package identity, and window hosting structure as you add features.
 
 ## Share your app
 

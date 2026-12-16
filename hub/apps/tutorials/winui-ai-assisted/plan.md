@@ -3,13 +3,45 @@ title: "AI-assisted WinUI tutorial - Plan and prompt"
 description: Define verifiable requirements, constrain an AI coding assistant to WinUI 3, create the project, and inspect the generated files.
 author: GrantMeStrength
 ms.author: jken
-ms.date: 08/31/2026
+ms.date: 12/16/2026
 ms.topic: tutorial
 ---
 
 # Define the app and write the first prompt
 
-A useful first prompt identifies the technology, app behavior, constraints, and the evidence that will show the work is complete. This reduces the chance that the assistant chooses a familiar but incorrect Windows framework.
+Your first request can describe a user's goal without naming controls, APIs, or an architecture. Before generating code, ask the assistant to translate that goal into app behavior, state its assumptions, and identify the evidence that will show the work is complete.
+
+## Start with the user's task
+
+Describe who uses the app, what they need to accomplish, and what information the app should remember. For example, "Help me keep track of equipment I lend out" describes a goal, not an implementation. The assistant should propose a small first version and explain decisions that your request leaves open.
+
+Use these questions to review the proposal:
+
+| Decision | What to clarify |
+|---|---|
+| Records and actions | What fields does one record contain? Can a user add, edit, or remove it? Which inputs are invalid? |
+| Display and search | What appears before any records exist? What does a query search, and what happens when it has no matches or is cleared? If there is a details view, which record does it show? |
+| Data lifetime | Should records survive closing the app? Is app-local storage sufficient, or does the user need export or backup? Explain that uninstalling the app removes app-local data. |
+| Pages and preferences | Which tasks need separate pages? When a preference changes, where does its effect apply, and should it last for the session or survive a restart? |
+
+For implementation guidance, see [app data storage](../../develop/data/store-and-retrieve-app-data.md), [list/details](../../develop/ui/controls/list-details.md), [data binding](../../develop/data-binding/data-binding-in-depth.md), and [app settings](../../design/app-settings/guidelines-for-app-settings.md). A list/details layout describes selection and presentation; adding search also requires filtering the collection and handling an empty result.
+
+You can ask the assistant to expand your request with this tool-neutral prompt. Adapt it to your goal; you don't need to use this exact wording:
+
+```text
+I want a Windows desktop app that helps [people] [complete a task].
+It should display [information], support [actions], and remember
+[information that must survive closing the app].
+
+Use C# and WinUI 3. Start with the smallest runnable version.
+State assumptions about the data, search, pages, and preferences.
+Write down observable checks before generating code.
+Preserve the working project's package identity and window hosting.
+Build, launch, and exercise each requested behavior, and distinguish
+what you tested from what you only inspected in the source.
+```
+
+If you have an existing app, ask the assistant to inspect its project and current behavior before proposing changes. Don't create a second project or replace the app's framework to add a feature.
 
 ## Start with acceptance criteria
 
@@ -37,7 +69,7 @@ Technology constraints:
 - Use Microsoft.UI.Xaml namespaces. Don't use UWP, Windows.UI.Xaml,
   WPF, Windows Forms, .NET MAUI, or third-party UI controls.
 - Create a packaged app and build for x64.
-- Start from the dotnet new winui-mvvm template.
+- Use winapp new with the winui-mvvm template.
 - Use CommunityToolkit.Mvvm for observable properties and commands.
 
 App requirements:
@@ -77,15 +109,16 @@ Ask the assistant to revise its plan if it proposes a database, dependency injec
 The assistant should run commands equivalent to:
 
 ```powershell
-dotnet new winui-mvvm -n TaskTally
+winapp new --name TaskTally --template winui-mvvm --use-defaults
 cd TaskTally
 dotnet build -p:Platform=x64
+winapp run
 ```
 
 If you use Visual Studio, you can instead create a packaged C# WinUI project and add the MVVM Toolkit. Keep the project name `TaskTally` so that the namespaces in this tutorial match.
 
 > [!NOTE]
-> A packaged WinUI app must be deployed with its package identity. Use Visual Studio, `dotnet run` with the supported WinUI templates, or the `winapp` CLI. Don't launch the generated `.exe` directly.
+> A packaged WinUI app must be deployed with its package identity. Use Visual Studio or `winapp run` from the project folder. Don't launch the generated `.exe` directly.
 
 ## Inspect the generated project
 

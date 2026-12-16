@@ -1,9 +1,11 @@
 ---
-description: This article describes best practices for creating and displaying app settings in WinUI apps.
+description: Choose controls and navigation for a WinUI 3 settings page, apply theme changes at runtime, and verify that preferences remain consistent.
 title: Guidelines for app settings
+author: GrantMeStrength
+ms.author: jken
 label: Guidelines
 template: detail.hbs
-ms.date: 04/08/2026
+ms.date: 12/16/2026
 ms.topic: article
 keywords: windows 11, winui
 ms.localizationpriority: medium
@@ -77,6 +79,16 @@ If your app allows users to choose the app's color mode, present these options u
 You may also want to add a hyperlink to the Colors page of Windows Settings where users can access and modify the current default app mode. Use the string "Windows color settings" for the hyperlink text and `ms-settings:colors` for the URI.
 
 !["Choose a mode" section](images/appsettings_mode.png)
+
+### Apply and verify the theme
+
+For a preference that takes effect while the app runs, set [FrameworkElement.RequestedTheme](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.frameworkelement.requestedtheme) on a persistent XAML root that contains the app's navigation and page content. Don't set [Application.RequestedTheme](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.application.requestedtheme) after startup; that property can't be changed while the app runs. Changing the XAML content theme doesn't automatically customize the window's title bar.
+
+Keep the selected preference outside a settings page that is recreated during navigation. When you return to the page, initialize its control from the current preference without treating that initialization as a new user change. If you also save the preference between sessions, load it when the app starts.
+
+Use [theme resources](../../develop/platform/xaml/xaml-theme-resources.md) for foreground and background brushes, including the navigation pane background. A fixed light background can remain light while text inherits a dark theme, making navigation labels difficult to read. Inspect the entire XAML shell, not just the settings card.
+
+Verify each option in the running app, navigate to another page and back, and check that the selected option and visible theme agree. Check contrast themes separately because they override the requested light or dark theme. If a feature specifically requires a binary dark-mode switch rather than the recommended three choices, explicitly define whether **Off** means Light or the system preference, and verify that behavior.
 
 ## About section
 
