@@ -3,7 +3,7 @@ description: Learn about raw notifications, which are short, general purpose pus
 title: Raw notification overview
 ms.assetid: A867C75D-D16E-4AB5-8B44-614EEB9179C7
 template: detail.hbs
-ms.date: 08/24/2026
+ms.date: 12/15/2026
 ms.topic: article
 keywords: windows 10, uwp
 ms.localizationpriority: medium
@@ -12,6 +12,20 @@ ms.localizationpriority: medium
 
 
 Raw notifications are short, general purpose push notifications. They are strictly instructional and do not include a UI component. As with other push notifications, the Windows Push Notification Services (WNS) feature delivers raw notifications from your cloud service to your app.
+
+> [!IMPORTANT]
+> The `Windows.Networking.PushNotifications`, `PushNotificationTrigger`, and background-access instructions below describe the UWP client model. They aren't the registration or activation model for WinUI 3 or other Windows App SDK desktop apps, including desktop apps packaged with MSIX.
+>
+> For desktop apps, use `Microsoft.Windows.PushNotifications.PushNotificationManager` and [Push notifications quickstart](push-quickstart.md). Register foreground handlers and push activation in the order shown there, and follow its requirements for your packaging model.
+
+## Choose the client model
+
+| Client | Channel and reception APIs | Setup |
+|--------|----------------------------|-------|
+| Windows App SDK desktop app, including WinUI 3 | `PushNotificationManager.CreateChannelAsync`, `PushReceived`, and Windows App SDK push activation | [Windows App SDK push quickstart](push-quickstart.md), using Microsoft Entra ID app registration |
+| UWP app | `PushNotificationChannelManager`, channel `PushNotificationReceived`, and optional `PushNotificationTrigger` background tasks | The UWP guidance in the remaining sections, using the UWP identity and activation model |
+
+The WNS raw-notification HTTP headers are shared, but that doesn't make the client APIs or authentication setup interchangeable. See [Push notifications functionality migration](../../../windows-app-sdk/migrate-to-windows-app-sdk/guides/notifications.md).
 
 You can use raw notifications for a variety of purposes, including to trigger your app to run a background task if the user has given the app permission to do so. By using WNS to communicate with your app, you can avoid the processing overhead of creating persistent socket connections, sending HTTP GET messages, and other service-to-app connections.
 
@@ -34,9 +48,9 @@ All raw notifications are push notifications. Therefore, the setup required to s
 
 The body of the notification is in an app-defined format. The client receives the data as a null-terminated string (**HSTRING**) that only needs to be understood by the app.
 
-If the client is offline, raw notifications will be cached by WNS only if the [X-WNS-Cache-Policy](/previous-versions/windows/apps/hh465435(v=win.10)) header is included in the notification. However, only one raw notification will be cached and delivered once the device comes back online.
+To enable offline caching for raw notifications, set [X-WNS-Cache-Policy](push-request-response-headers.md#x-wns-cache-policy) to `cache`. The default for raw notifications is `no-cache`; including that value doesn't enable caching. WNS can cache one raw notification per channel, but cached items can expire before the device reconnects, so offline delivery isn't guaranteed.
 
-There are only three possible paths for a raw notification to take on the client: they will be delivered to your running app through a notification delivery event, sent to a background task, or dropped. Therefore, if the client is offline and WNS attempts to deliver a raw notification, the notification is dropped.
+For the UWP client model, a raw notification can reach a running app's notification delivery event, trigger a registered background task, or be dropped. Offline caching depends on the cache policy described above; don't treat raw push delivery as guaranteed.
 
 ## Creating a raw notification
 
