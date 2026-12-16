@@ -1,7 +1,7 @@
 ---
 description: The Pricing and availability page of the app submission process lets you determine how much your MSIX app will cost, whether you'll offer a free trial, and how, when, and where it will be available to customers.
 title: Set app pricing and availability for MSIX app
-ms.date: 10/30/2022
+ms.date: 12/16/2026
 ms.topic: article
 ms.localizationpriority: medium
 ---
@@ -74,6 +74,14 @@ Choose **Unlimited** to let customers access your app for free indefinitely. You
 By default, your trial will be available as soon as your app is published, and it will never stop being offered. If you’d like, you can specify the date and time that your trial should start to be offered and when it should stop being offered.
 
 To set dates for when your trial should be offered to customers on Windows 10 or Windows 11, change the **Starts on** and/or **Ends on** dropdown to **at**, then choose the date and time. If you do so, you can either choose **UTC** so that the time you select will be Universal Coordinated Time (UTC) time, or choose **Local** so that these times will be used in each time zone associated with a market. (Note that for markets that include more than one time zone, only one time zone in that market will be used. For the United States, the Eastern time zone is used.) You can select **Customize for specific markets** if you want to set different dates for any market(s).
+
+### Implement and test trial behavior
+
+The trial's **Starts on** and **Ends on** settings control when customers can acquire the trial. To check a customer's current app license, use [StoreContext.GetAppLicenseAsync](/uwp/api/windows.services.store.storecontext.getapplicenseasync). Check [StoreAppLicense.IsActive](/uwp/api/windows.services.store.storeapplicense.isactive) to determine whether the license is valid, and [StoreAppLicense.IsTrial](/uwp/api/windows.services.store.storeapplicense.istrial) to determine whether it is a trial license.
+
+If your app changes feature availability when a trial expires or the customer purchases the full app while it is running, handle [StoreContext.OfflineLicensesChanged](/uwp/api/windows.services.store.storecontext.offlinelicenseschanged) and retrieve the updated license. Purchasing the full app can change a time-limited or **Unlimited** trial license. For implementation guidance, see [Implement a trial version of your app](/windows/uwp/monetize/implement-a-trial-version-of-your-app). That sample targets UWP; desktop apps must also follow the [StoreContext configuration requirements for desktop applications](/windows/uwp/monetize/in-app-purchases-and-trials#desktop).
+
+To test code that uses **Windows.Services.Store**, follow [Test your in-app purchase or trial implementation](/windows/uwp/monetize/in-app-purchases-and-trials#testing). This process uses a Store-published app and its license, with your development project associated with that app. **CurrentAppSimulator** belongs to the older **Windows.ApplicationModel.Store** namespace, not **Windows.Services.Store**.
 
 ## Sale pricing
 
