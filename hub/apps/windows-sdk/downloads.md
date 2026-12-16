@@ -2,7 +2,7 @@
 title: Windows SDK downloads
 description: Downloads for the Windows SDK
 ms.topic: article
-ms.date: 12/07/2026
+ms.date: 12/16/2026
 keywords: windows win32, windows app development, Windows App SDK, windows sdk
 ms.localizationpriority: medium
 ---
@@ -12,6 +12,18 @@ ms.localizationpriority: medium
 This page provides links to the **.ISO** and **Installer** files for all supported and preview Windows SDK releases and updates for both Windows 10 and Windows 11. The NuGet packages are available on the [Windows SDK NuGet feed](https://www.nuget.org/profiles/WindowsSDK).
 
 For older versions, see the [Windows SDK download archive](downloads-archive.md).
+
+## Install Debugging Tools for Windows
+
+To install only Debugging Tools for Windows, start the Windows SDK installation, select **Debugging Tools for Windows**, and clear the other optional features. For the supported installation options and command-line debuggers, including CDB, see [Debugging Tools for Windows](/windows-hardware/drivers/debugger/debugger-download-tools).
+
+For a version-specific deployment, use the download for that SDK release. Do not assume that package names, dependencies, or ISO contents are the same across SDK releases.
+
+## Verify a version-specific download
+
+Use the **Installer** or **ISO** link in the row for the SDK version you need. Where the row includes release notes, use them to check the release details. Do not infer the SDK version or package contents from a redirected URL or file name alone.
+
+If your acquisition process requires an independently published checksum or a signed package manifest, obtain that evidence for the exact release from the Windows SDK publisher. You can use [Get-FileHash](/powershell/module/microsoft.powershell.utility/get-filehash) to compare a downloaded file with a trusted, published hash value. A hash you compute locally, without a trusted expected value to compare it with, does not establish that the file came from Microsoft.
  
 ## Windows 11 — 28000 versions
 
