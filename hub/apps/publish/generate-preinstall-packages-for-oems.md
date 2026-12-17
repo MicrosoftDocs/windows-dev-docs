@@ -2,7 +2,7 @@
 description: If your developer account has been granted the appropriate permissions, you can generate and download preinstall packages so that an OEM can include your app in their OS image.
 title: Generate preinstall packages for OEMs
 ms.assetid: AC3A45E8-7BBD-44E9-B2D3-B74B7C9B2BC9
-ms.date: 10/30/2022
+ms.date: 12/17/2026
 ms.topic: how-to
 keywords: windows 10, uwp
 ms.localizationpriority: medium
@@ -33,6 +33,8 @@ Once an account has been enabled with preinstall permissions, complete the follo
 1. After the package has been generated, a link to **Download package** will appear. Select this link to download the .zip file.
 
 You can then provide the .zip file to the OEM for inclusion in their OS image.
+
+For the OEM steps to provision the app, its dependencies, and its license into a Windows image, see [Preinstall apps using DISM](/windows-hardware/manufacture/desktop/preinstall-apps-using-dism).
 
 ## Support
 
