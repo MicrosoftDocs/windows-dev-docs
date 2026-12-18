@@ -1,7 +1,7 @@
 ---
 title: Windows Hello
 description: This article describes the Windows Hello technology that ships as part of Windows and discusses how developers can implement this technology to protect their Windows apps and backend services.
-ms.date: 09/27/2026
+ms.date: 12/18/2026
 ms.topic: article
 keywords: windows, winrt, security, identity
 ms.custom: sfi-image-nochange
@@ -269,7 +269,7 @@ Next, the server must validate the signature. When you request the public key an
 
 In the sample, the reason we convert the ASN.1-encoded blob to a CNG blob is so that it can be used with [CNG](/windows/win32/SecCNG/cng-portal) and the BCrypt API. If you look up the CNG blob, it will point you to the related [BCRYPT_KEY_BLOB structure](/windows/win32/api/bcrypt/ns-bcrypt-bcrypt_key_blob). This API surface can be used for authentication and encryption in Windows applications. ASN.1 is a documented standard for communicating data structures that can be serialized, and it's commonly used in public key cryptography and with certificates. That's why the public key information is returned in this manner. The public key is an RSA key; and that's the algorithm that Windows Hello uses when it signs data.
 
-Once you have the CNG blob, you need to validate the signed challenge against the public key of the user. Since everyone uses his or her own system or backend technology, there is no generic way to implement this logic. We are using SHA256 as the hash algorithm and Pkcs1 for SignaturePadding, so make sure that’s what you use when you validate the signed response from the client. Again, refer to the sample for a way to do it on your server in .NET 4.6, but in general it will look something like this:
+Once you have the CNG blob, you need to validate the signed challenge against the public key of the user. Since everyone uses his or her own system or backend technology, there is no generic way to implement this logic. [KeyCredential.RequestSignAsync](/uwp/api/windows.security.credentials.keycredential.requestsignasync) signs the raw challenge bytes using RSA with **RSASSA-PKCS1-v1_5** padding and the **SHA-256** hash algorithm (`HashAlgorithmName.SHA256` and `RSASignaturePadding.Pkcs1` in .NET), so make sure your server verifier uses those exact parameters when validating the signed response from the client. Again, refer to the sample for a way to do it on your server in .NET 4.6, but in general it will look something like this:
 
 ```csharp
 using (RSACng pubKey = new RSACng(publicKey))
