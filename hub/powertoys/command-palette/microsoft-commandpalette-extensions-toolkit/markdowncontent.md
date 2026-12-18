@@ -1,6 +1,6 @@
 ---
 title: MarkdownContent Class
-description: The MarkdownContent class is used to define the content of a a command palette item in markdown format.
+description: The MarkdownContent class represents Markdown text in a PowerToys Command Palette item.
 ms.date: 2/25/2025
 ms.topic: reference
 no-loc: [PowerToys, Windows, Insider]
@@ -16,7 +16,7 @@ Inherits [BaseObservable](baseobservable.md)
 
 Implements [IMarkdownContent](../microsoft-commandpalette-extensions/imarkdowncontent.md)
 
-The **MarkdownContent** class is used to represent the content of a command palette item in markdown format. It provides properties to specify the body of the markdown content and whether it should be rendered as HTML.
+Use the **Body** property of **MarkdownContent** to specify the Markdown text to display in a Command Palette item.
 
 ## Properties
 
