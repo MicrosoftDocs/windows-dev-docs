@@ -1,7 +1,7 @@
 ---
 title: WinGet Configuration
 description: WinGet Configuration uses the winget configure command, PowerShell, and a YAML-formatted configuration file listing all of the software versions, packages, tools, and settings required to achieve the set up the desired state of the development environment on your Windows machine. Minimizing manual project setup and onboarding to a single command that is reliable and repeatable.
-ms.date: 11/02/2026
+ms.date: 12/18/2026
 ms.topic: overview
 ms.custom: sfi-image-nochange
 ---
@@ -59,6 +59,23 @@ In this example, the assertion checking for the required version of the Operatin
 A benefit to the declarative (non-sequential) nature of WinGet configuration files is that the position of new resources being added to the file does not matter. This is especially helpful for long configuration files as you can just add additional resources to the bottom of the file. As long as you have properly defined the assertions and dependencies, you do not need to be concerned with the sequence, or which set up steps occur first, second, etc.
 
 ![Screenshot of a PowerShell terminal running a WinGet Configuration file with the OSVersion assertion and dependent resources failing.](../../images/winget-configuration-results.png)
+
+### When should I use WinGet Configuration or DSC directly?
+
+Use WinGet Configuration for Windows project onboarding when the same file needs
+to install packages from WinGet sources and apply machine or application
+settings through DSC resources. For example, a team can install its development
+tools and configure their settings in a single `.winget` file. Use `dependsOn`
+to express which resources must complete before others can run.
+
+Use [DSC directly](/powershell/dsc/overview) when your workflow already manages
+its DSC processor and resources, or when it needs DSC resources on a platform
+that WinGet doesn't support. With [WinGet Configuration v3](create-v3.md),
+WinGet uses the DSC v3 document schema. Each configuration needs a compatible
+processor and resources supported on the target system.
+
+Before applying a shared configuration, review the [configuration file and its
+resources](check.md).
 
 ### How do I use a WinGet Configuration file?
 
