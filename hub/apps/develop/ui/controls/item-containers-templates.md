@@ -3,7 +3,7 @@ description: Use templates to modify the look of items in ListView or GridView c
 title: Item containers and templates
 label: Item containers and templates
 template: detail.hbs
-ms.date: 10/13/2026
+ms.date: 12/18/2026
 ms.topic: article
 keywords: winui, xaml controls
 ms.assetid: d8eb818d-b62e-4314-a612-f29142dbd93f
@@ -109,7 +109,7 @@ namespace ColorsListApp
     public sealed partial class MainPage : Page
     {
         // The list of colors won't change after it's populated, so we use List<T>. 
-        // If the data can change, we should use an ObservableCollection<T> intead.
+        // If the data can change, we should use an ObservableCollection<T> instead.
         List<NamedColor> NamedColors = new List<NamedColor>();
 
         public MainPage()

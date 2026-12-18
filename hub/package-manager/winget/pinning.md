@@ -1,7 +1,7 @@
 ---
 title: '`pin` Command'
 description: Pin a package to a specific version or within a specific version range using WinGet, the Windows Package Manager client.
-ms.date: 07/19/2026
+ms.date: 12/18/2026
 ms.topic: reference
 no-loc: [winget, pin, upgrade, --accept-source-agreements, --all, --authentication-account, --authentication-mode, --blocking, --cmd, --command, --disable-interactivity, --exact, --force, --header, --help, --id, --ignore-warnings, --include-pinned, --installed, --logs, --moniker, --name, --no-proxy, --nowarn, --open-logs, --proxy, --query, --source, --tag, --verbose, --verbose-logs, --version, --wait]
 ---
@@ -247,7 +247,7 @@ winget pin reset [<options>]
 
 ### Options
 
-The options allow you to customize reseting pins to meet your needs.
+The options allow you to customize resetting pins to meet your needs.
 
 |               Option                |                                      Description                                       |
 |-------------------------------------|----------------------------------------------------------------------------------------|

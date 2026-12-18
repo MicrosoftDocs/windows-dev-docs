@@ -3,7 +3,7 @@ description: The Usage report in Partner Center provides developers with a detai
 title: Usage report
 author: Sankalpm-1
 ms.author: sankalpm
-ms.date: 07/15/2026
+ms.date: 12/18/2026
 ms.topic: article
 keywords: windows 10, windows 11, windows, windows store, store, analytics, insights, usage, activity, sessions, engagement, regions, adoption
 ms.localizationpriority: medium
@@ -48,7 +48,7 @@ The [Usage report](https://partner.microsoft.com/dashboard/insights/analytics/st
 * App Version Breakdown: Instantly see usage distributed by app version, including actives and sessions, with sortable columns for fastest insight into the best and worst performing releases.
 * Country Distribution: Explore regional trends with a table showing active devices and sessions by country or region, supporting global monitoring and targeted analysis.
 
-:::image type="content" source="../images/usage-distribution-metrics-adoption.png" lightbox="../images/usage-distribution-metrics-adoption.png" alt-text="A screenshot showing usage app distibution metrics for app adoption in Partner Center.":::
+:::image type="content" source="../images/usage-distribution-metrics-adoption.png" lightbox="../images/usage-distribution-metrics-adoption.png" alt-text="A screenshot showing usage app distribution metrics for app adoption in Partner Center.":::
 
 * App Version Adoption Over Time: Stacked area charts visualize how quickly new versions are being adopted and which versions dominate at any point in time.
 

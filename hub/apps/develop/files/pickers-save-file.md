@@ -1,7 +1,7 @@
 ---
 title: Save a File with a Windows App SDK Picker
 description: Use FileSavePicker in Windows App SDK to let users choose a name and location for saved files in your WinUI app, with code examples.
-ms.date: 11/10/2026
+ms.date: 12/18/2026
 ms.topic: how-to
 keywords: windows 11, winui, windows app sdk
 ms.localizationpriority: medium
@@ -122,7 +122,7 @@ Because the user is saving a document or text file, the sample sets the **Sugges
 
 To save the user some typing, the example sets a [SuggestedFileName](/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.filesavepicker.suggestedfilename). The suggested file name should be relevant to the file being saved. For example, like Word, you can suggest the existing file name if there is one, or the first line of a document if the user is saving a file that doesn't have a name yet.
 
-Use the [FileTypeChoices](/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.filesavepicker.filetypechoices) property when specifing the file types that the sample supports (Microsoft Word documents and text files). This ensures that the app can open the file after it is saved. Make sure all the file types that you specify are supported by your app. Users will be able to save their file as any of the file types you specify. They can also change the file type by selecting another of the file types that you specified. The first file type choice in the list will be selected by default. To control that, set the [DefaultFileExtension](/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.filesavepicker.defaultfileextension) property.
+Use the [FileTypeChoices](/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.filesavepicker.filetypechoices) property when specifying the file types that the sample supports (Microsoft Word documents and text files). This ensures that the app can open the file after it is saved. Make sure all the file types that you specify are supported by your app. Users will be able to save their file as any of the file types you specify. They can also change the file type by selecting another of the file types that you specified. The first file type choice in the list will be selected by default. To control that, set the [DefaultFileExtension](/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.filesavepicker.defaultfileextension) property.
 
 > [!NOTE]
 > The file picker also uses the currently selected file type to filter which files it displays, so that only file types that match the selected files types are displayed to the user.
