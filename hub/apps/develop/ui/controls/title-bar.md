@@ -4,7 +4,7 @@ title: Title bar
 label: Tile bar
 template: detail.hbs
 op-migration-status: ready
-ms.date: 03/31/2025
+ms.date: 12/18/2026
 ms.topic: how-to
 doc-status: Published
 ms.localizationpriority: medium
@@ -98,7 +98,7 @@ public MainWindow()
 
 The [Navigation view](../../../design/controls/navigationview.md) has a built-in back button and pane toggle button. Fluent Design guidance recommends that these controls be placed in the title bar when a custom title bar is used.
 
-This example demonstrates how to integrate the TitleBar control with a NavigationView control by hiding the back button and pane toggle button in the navigation view and using the corresponding buttons on the title bar instead.
+This example demonstrates how to integrate the TitleBar control with a NavigationView control by hiding the back button and pane toggle button in the navigation view and using the corresponding buttons on the title bar instead. The title bar's back button is shown only when the frame can navigate back.
 
 ```xaml
 <Grid>
@@ -108,8 +108,7 @@ This example demonstrates how to integrate the TitleBar control with a Navigatio
     </Grid.RowDefinitions>
 
     <TitleBar Title="My App"
-              IsBackButtonVisible="True"
-              IsBackButtonEnabled="{x:Bind RootFrame.CanGoBack, Mode=OneWay}"
+              IsBackButtonVisible="{x:Bind RootFrame.CanGoBack, Mode=OneWay}"
               BackRequested="TitleBar_BackRequested"
               IsPaneToggleButtonVisible="True"
               PaneToggleRequested="TitleBar_PaneToggleRequested">
