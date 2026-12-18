@@ -2,7 +2,7 @@
 title: Windows Studio Effects Overview
 description: Windows Studio Effects applies AI effects that utilize the device camera (currently supported) or microphone (coming soon), including Background Blur, Background Segmentation, Eye Contact and Auto Framing, leveraging NPU to optimize performance and using standardized control interaces.
 ms.topic: article
-ms.date: 05/04/2026
+ms.date: 12/18/2026
 no-loc: [Studio Effects]
 ---
 
@@ -82,7 +82,7 @@ Supported Windows Studio Effects for the integrated microphone, include:
 
 When a camera is opted into using Windows Studio Effects, the Windows Studio Effects package gets chained on to the end of the camera. This happens transparently so that the "real" camera is replaced with a "composite" camera consisting of the features of the camera plus the Windows Studio AI effects. The end customer still sees only the "real" camera, but Windows Studio Effects are now available on behalf of that camera.
 
-![Diagram showing the "composite" camera surrounding the "real" camera and OEM driver with properties listed including brightness, contrast, other Microsoft properties, and customer OEM properties. The "real" camera connects to the Windows Studio effects including AI blur and AI eye contact, resulting in a list of the combined properties from the "real" camera and Windows Studio.](./images/windows-studio-architecture-diagram.png)
+![Diagram showing the real camera and OEM driver feeding into Windows Studio, which adds AI Blur and AI Eye Contact. The composite camera exposes the original camera properties and the added effects to apps.](./images/windows-studio-architecture-diagram.png)
 
 The "Real" camera includes [Kernel Streaming (KS)](/windows-hardware/drivers/stream/ks-properties) properties, such as Brightness, Contrast, and other Microsoft-implemented properties, as well as any customer properties implemented by the device manufacturer (OEM) driver.
 

@@ -1,7 +1,7 @@
 ---
 description: This section will guide you in adding or editing all the store listing information for your MSIX app.
 title: Add and edit Store listing info for MSIX app
-ms.date: 06/05/2025
+ms.date: 12/18/2026
 ms.topic: article
 ms.localizationpriority: medium
 ---
@@ -22,9 +22,9 @@ You must complete the **Store listing** page for at least one language. We recom
 > [!NOTE]
 > If your submission includes packages already, we’ll show the [languages](./app-package-requirements.md#supported-languages) supported in your packages on the app overview page (unless you remove any of them).
 
-To add or remove languages for your Store listings, click **Add/remove languages** from the app overview page. If you‘ve already uploaded packages, you’ll see their languages listed in the **Languages supported by your packages** section. To remove one or more of these languages, click **Remove**. If you later decide to include a language that you previously removed from this section, you can click **Add**.
+To add or remove languages for your Store listings, select **Add/remove languages** from the app overview page. If you already uploaded packages, look for their languages under **Languages supported in packages**, above **Additional Store listing languages**. To remove one or more of these languages, select **Remove**. To include a language you previously removed, select **Add**.
 
-:::image type="content" source="images/msix-manage-store-listing.png" lightbox="images/msix-manage-store-listing.png" alt-text="A screenshot showing the manage store listing page for MSIX/PWA app.":::
+:::image type="content" source="images/msix-manage-store-listing.png" lightbox="images/msix-manage-store-listing.png" alt-text="Manage Store listing languages page with Languages supported in packages above Additional Store listing languages.":::
 
 In the **Additional Store listing languages** section, you can click **Manage additional languages** to add or remove languages that are _not_ included in your packages. Check the boxes for the languages that you’d like to add, then click **Update**. The languages you’ve selected will be displayed in the **Additional Store listing languages** section. To remove one or more of these languages, click **Remove** (or click **Manage additional languages** and uncheck the box for languages you’d like to remove).
 
