@@ -1,7 +1,7 @@
 ---
 title: Attract customers and promote your apps
 description: Learn about features in Partner Center like ad campaigns, promo codes, and sale pricing that help you promote your apps and attract customers.
-ms.date: 10/30/2022
+ms.date: 12/18/2026
 ms.topic: article
 keywords: windows 10, uwp
 ms.localizationpriority: medium
@@ -72,7 +72,7 @@ By appending a CID to your app’s web or protocol-based Store link, you can see
 
 - Monitoring cross-platform promotion impact.
 
-For more info, see [Custom app promotion campaing](create-a-custom-app-promotion-campaign.md).
+For more info, see [Custom app promotion campaign](create-a-custom-app-promotion-campaign.md).
 
 ## Put apps and add ons on sale
 You can promote your app or add-on in the Microsoft Store by offering it at a reduced price for a limited time. Sales can be configured with either a lower price tier or a percentage-based discount and targeted to specific customer groups or markets. Sale pricing appears with strikethrough formatting in the Store to highlight the promotional offer.

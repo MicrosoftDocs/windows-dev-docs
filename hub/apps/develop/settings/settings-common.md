@@ -1,7 +1,7 @@
 ---
 title: Reference for Windows 11 and Windows 10 settings
 description: This page lists the settings that are supported by both Windows 10 and Windows 11.
-ms.date: 03/20/2024
+ms.date: 12/18/2026
 ms.topic: how-to
 keywords: windows 10, windows 11, settings
 ms.localizationpriority: medium
@@ -1183,7 +1183,7 @@ Provides information about Microsoft accounts (MSA) and work or school accounts 
 |------|-------|---------|
 | MSA | 0   | Microsoft account. |
 | AAD | 1  | Azure Active Directory account,  |
-| Others | 2  | Oher account. |
+| Others | 2  | Other account. |
 
 ### Type: Windows.Data.Account.AccountInfo structure
 

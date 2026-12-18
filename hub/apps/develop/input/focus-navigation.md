@@ -4,7 +4,7 @@ description: Learn how to use focus navigation to provide comprehensive and cons
 label: 
 template: detail.hbs
 keywords: keyboard, game controller, remote control, navigation, directional inner navigation, directional area, navigation strategy, input, user interaction, accessibility, usability
-ms.date: 09/24/2020
+ms.date: 12/18/2026
 ms.topic: how-to
 pm-contact: miguelrb
 design-contact: kimsea
@@ -201,7 +201,7 @@ Here’s a more complex example of three nested directional areas where:
 
 ## Tab navigation
 
-While the arrow keys can be used for 2D directional navigation witin a control, or control group, the Tab key can be used to navigate between all controls in a Windows application. 
+While the arrow keys can be used for 2D directional navigation within a control, or control group, the Tab key can be used to navigate between all controls in a Windows application.
 
 All interactive controls support Tab key navigation by default ([IsEnabled](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.control) and [IsTabStop](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.Controls.Control) property are **true**), with the logical tab order derived from the control layout in your application. However, the default order does not necessarily correspond to the visual order. The actual display position might depend on the parent layout container and certain properties that you can set on the child elements to influence the layout.
 
@@ -469,7 +469,7 @@ The sum of the primary distance and the secondary distance to each potential can
 
 *RectilinearDistance navigation strategy*
 
-This image shows how, when B1 has focus and down is the requested direction, B3 is the RectilinearDistance focus candidate. This is based on the following calcualations for this example:
+This image shows how, when B1 has focus and down is the requested direction, B3 is the RectilinearDistance focus candidate. This is based on the following calculations for this example:
 -   Distance (B1, B3, Down) is 10 + 0 = 10
 -   Distance (B1, B2, Down) is 0 + 40 = 30
 -   Distance (B1, D, Down) is 30 + 0 = 30

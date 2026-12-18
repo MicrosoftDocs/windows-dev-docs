@@ -1,7 +1,7 @@
 ---
 title: Resume with promoted install (for Android only)
 description: Learn how to use the Continuity SDK to implement Windows Resume with Android apps.
-ms.date: 10/19/2026
+ms.date: 12/18/2026
 ms.topic: how-to
 # customer intent: As a Windows developer, I want to learn how to integrate my app with Windows Resume so that users can continue activities from Android on Windows.
 ---
@@ -400,7 +400,7 @@ Every application is different, and it's up to Windows to understand the target 
 
 ## Intent URIs
 
-URIs allow you to launch another app to perform a specific task, enabling helpful app-to-app scenarios. For more infomation about launching apps using URIs, see [Launch the default Windows app for a URI](../launch/launch-default-app.md) and [Create Deep Links to App Content | Android Developers](https://developer.android.com/training/app-links/create-deeplinks).
+URIs allow you to launch another app to perform a specific task, enabling helpful app-to-app scenarios. For more information about launching apps using URIs, see [Launch the default Windows app for a URI](../launch/launch-default-app.md) and [Create Deep Links to App Content | Android Developers](https://developer.android.com/training/app-links/create-deeplinks).
 
 ## Handling API responses in Windows
 

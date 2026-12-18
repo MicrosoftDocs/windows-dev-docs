@@ -1,7 +1,7 @@
 ---
 title: Implementing custom effects
 description: Learn how to implement custom Direct2D effects that integrate seamlessly with Win2D, using the Win2D interop APIs in C++ or ComputeSharp in C#.
-ms.date: 07/05/2026
+ms.date: 12/18/2026
 ms.topic: concept-article
 author: GrantMeStrength
 ms.author: jken
@@ -193,8 +193,8 @@ class ICanvasFactoryNative : IInspectable
 There are several APIs to consider here, as they're needed to support all the various scenarios where Win2D effects can be used, as well as how developers could do interop with the D2D layer and then try to resolve wrappers for them. Let's go over each of these APIs.
 
 The `RegisterWrapper` and `UnregisterWrapper` methods are meant to be invoked by custom effects to add themselves into the internal Win2D cache:
-- `RegisterWrapper`: registers a native resource and its owning WinRT wrapper. The `wrapper` parameter is required to also implemement [`IWeakReferenceSource`](/windows/win32/api/weakreference/nn-weakreference-iweakreferencesource), so that it can be cached correctly without causing reference cycles which would lead to memory leaks. The method returns `S_OK` if the native resource could be added to the cache, `S_FALSE` if there was already a registered wrapper for `resource`, and an error code if an error occurs.
-- `UnregisterWrapper`: unregisters a native resource and its wrapper. Returns `S_OK` if the resource could be removed, `S_FALSE` if `resource` was not already registered, and an erro code if another error occurrs.
+- `RegisterWrapper`: registers a native resource and its owning WinRT wrapper. The `wrapper` parameter is required to also implement [`IWeakReferenceSource`](/windows/win32/api/weakreference/nn-weakreference-iweakreferencesource), so that it can be cached correctly without causing reference cycles which would lead to memory leaks. The method returns `S_OK` if the native resource could be added to the cache, `S_FALSE` if there was already a registered wrapper for `resource`, and an error code if an error occurs.
+- `UnregisterWrapper`: unregisters a native resource and its wrapper. Returns `S_OK` if the resource could be removed, `S_FALSE` if `resource` was not already registered, and an error code if another error occurs.
 
 Custom effects should call `RegisterWrapper` and `UnregisterWrapper` whenever they are realized and unrealized, ie. when a new native resource is created and associated with them. Custom effects that do not support realization (eg. those having a fixed associated device) can call `RegisterWrapper` and `UnregisterWrapper` when they are created and destroyed. Custom effects should make sure to correctly unregister themselves from all possible code paths that would cause the wrapper to become invalid (eg. including when the object is finalized, in case it's implemented in a managed language).
 
