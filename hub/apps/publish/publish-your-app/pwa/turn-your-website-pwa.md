@@ -1,7 +1,7 @@
 ---
 description: Use PWA Builder to create a high quality PWA from your existing website
 title: Turn your website into a high quality PWA
-ms.date: 10/30/2022
+ms.date: 12/18/2026
 ms.topic: how-to
 ms.localizationpriority: medium
 ---
@@ -39,7 +39,7 @@ PWA evaluates your website's [Web Application Manifest](https://www.w3.org/TR/ap
 
 ### Service Worker
 
-![Some of the prebuilt service workers offered by PWA Builder](../../images/pwa-builder-service-workers.png)
+![PWA Builder shows the analysis of an existing service worker and the Generate Service Worker button.](../../images/pwa-builder-service-workers.png)
 
 Service workers are a specific type of web worker that serve as a proxy between your application and the network. All requests that go to or from your PWA will pass through the service worker first. This allows your service worker to handle requests in situations where the network may be unavailable. To use a prebuilt service worker:
 
@@ -64,7 +64,7 @@ You'll need several pieces of information from your Partner Center account to cr
 
 ![Image of the application overview page](../../images/application-overview.png)
 
-If you have not already done so, you'll need to [create your PWA app by reserving a new name](./reserve-your-apps-name.md). Once you've reserved your name, click the **Start your submission** button to create a new app submission.
+If you haven't already, [create your PWA app by reserving a new name](./reserve-your-apps-name.md). Under **Product release**, select **Start submission** to create a new app submission.
 
 ![Image of the product identity page](../../images/product-identity.png)
 
@@ -72,13 +72,13 @@ Next, click on the **Product Management** tab and select **Product Identity**. T
 
 ## Step 4: Generate your PWA on PWA Builder
 
-![An image of the generate button on PWA Builder](../../images/pwa-builder-generate.png)
+![Windows card in PWA Builder with the Generate Package button.](../../images/pwa-builder-generate.png)
 
-You now have everything you need to create your PWA on PWA Builder. Return to the PWA Builder site and click **Generate**.
+Return to PWA Builder and select **Generate Package** on the **Windows** card to open **Windows Package Options**.
 
 ![PWA Builder prompting the user for information from Partner Center](../../images/pwa-builder-pc-info.png)
 
-PWA Builder will prompt you for the information you obtained from Partner Center in step 3. Fill in the values and click **Generate**.
+Enter the values you obtained from Partner Center in step 3, then select **Download Package**.
 
 ![PWA files in file explorer](../../images/pwa-files.png)
 
