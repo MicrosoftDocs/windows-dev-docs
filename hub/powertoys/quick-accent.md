@@ -1,7 +1,7 @@
 ---
 title: Quick Accent Utility for Windows PowerToys
 description: Learn how to use Quick Accent utility in PowerToys to type accented characters on Windows when your keyboard lacks accent support. Configure settings and activation methods.
-ms.date: 10/14/2026
+ms.date: 12/18/2026
 ms.topic: concept-article
 no-loc: [PowerToys, Windows, Quick Accent, Win]
 # Customer intent: As a Windows power user, I want to learn how to configure and use the Quick Accent utility in PowerToys for Windows.
@@ -21,9 +21,32 @@ Quick Accent supports four **Activation key** options. **Left/Right Arrow**, **S
 
 ### Trigger-key activation
 
-In trigger-key mode, press and hold the base letter, then press the activation key. After the **Input delay (ms)** time passes, the picker opens. Keep using the activation key, or use the arrow keys and <kbd>Space</kbd>, to move the selection. Release the keys to insert the selected character.
+In trigger-key mode, press and hold the base letter, then press a configured activation key. The picker opens after the **Input delay (ms)**. Keep holding the base letter while you move the selection. Release the base letter to insert the selected character.
 
-For example, to type `à`, press and hold <kbd>A</kbd>, then press <kbd>Space</kbd>. By default, **Input delay (ms)** is `300`, and the minimum value is `100`.
+The **Activation key** setting also determines which keys move the selection after the picker opens: the arrow keys in **Left/Right Arrow**, <kbd>Space</kbd> in **Space**, or either in **Left, Right or Space**.
+
+For example, if your setting allows <kbd>Space</kbd>, hold <kbd>A</kbd> and press <kbd>Space</kbd> until `à` is selected. By default, **Input delay (ms)** is `300`, and the minimum value is `100`.
+
+To enter an uppercase accented letter, hold <kbd>Shift</kbd> and the base letter, then press your configured activation key.
+
+> [!NOTE]
+> Some keyboards may not support every combination of <kbd>Left Shift</kbd> + <kbd>Letter</kbd> + <kbd>Space</kbd>. If Quick Accent doesn't activate for an uppercase letter using <kbd>Space</kbd>, try <kbd>Right Shift</kbd> instead of <kbd>Left Shift</kbd>. Alternatively, select an arrow-key activation option or **Press and hold the letter** in the **Activation key** settings.
+
+#### Where the selection starts
+
+The first press of the activation key selects a character in the toolbar:
+
+| Activation key | The first character to be selected |
+| :--- | :--- |
+| Space | The leftmost character, even if you're holding <kbd>Shift</kbd> for uppercase. |
+| Left arrow key | The character just left of the middle. |
+| Right arrow key | The middle character. |
+
+If **Start selection from the left** is turned on, the Left and Right arrow keys also start from the leftmost character.
+
+After that, use the keys your setting allows: <kbd>Right</kbd> or <kbd>Space</kbd> moves the selection to the right, and <kbd>Left</kbd> moves it to the left. The selection wraps around at either end.
+
+If your setting allows <kbd>Space</kbd>, you can move left by pressing and holding <kbd>Shift</kbd> after the picker opens, then pressing <kbd>Space</kbd>. If you held <kbd>Shift</kbd> for uppercase, release it and press it again before pressing <kbd>Space</kbd>.
 
 ### Press-and-hold activation
 
@@ -109,7 +132,7 @@ From the Settings menu, the following options can be configured:
 | Characters | Show only characters that are in the selected language and special sets. |
 | Toolbar position | Choose **Top center** (default), **Bottom center**, **Left**, **Right**, **Top right corner**, **Top left corner**, **Bottom right corner**, **Bottom left corner**, or **Center**. |
 | Show the Unicode code and name of the currently selected character | Shows the Unicode code (in hexadecimal) and name of the currently selected character under the selector. |
-| Sort characters by usage frequency | Tracks the characters you use and moves the most-used characters earlier in the list. |
+| Sort characters by usage frequency | Orders characters by how often you select them, most used first. Ties are ordered by most recent use. |
 | Start selection from the left | Starts the selection from the leftmost character for all activation keys, including **Left/Right Arrow**. |
 | Input delay (ms) | In trigger-key modes, controls how long you hold the key after pressing the activation key before the picker opens. The default is `300`, and the minimum value is `100`. |
 | Hold duration (ms) | In **Press and hold the letter** mode, controls how long you hold the base letter before the picker opens automatically. The default is `500`, and the range is `100` to `3000`. |
