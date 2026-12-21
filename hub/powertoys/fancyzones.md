@@ -1,7 +1,7 @@
 ---
 title: FancyZones Window Manager for Windows - PowerToys
 description: FancyZones is a powerful window manager utility in PowerToys that helps you arrange and snap windows into custom layouts for improved productivity. Learn how to create zones and manage windows efficiently.
-ms.date: 12/02/2026
+ms.date: 12/18/2026
 ms.topic: concept-article
 ms.localizationpriority: medium
 no-loc: [PowerToys, Windows, FancyZones, Fancy, Zone, Zones, Win]
@@ -91,7 +91,7 @@ FancyZones includes an editor for layouts that can be accessed in PowerToys Sett
 
 ### Open the layout editor
 
-Open the layout editor by selecting **Open layout editor** or with <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> ("back-tick" or "accent grave"). You can change the FancyZones layout editor shortcut in PowerToys Settings.
+In PowerToys Settings, under **Editor**, select **Open layout editor** (shown as **Launch layout editor** in the screenshot), or press <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> ("back-tick" or "accent grave"). You can change the FancyZones layout editor shortcut in PowerToys Settings.
 
 ![FancyZones Settings UI](images/fancyzones/settings.png)
 
@@ -105,7 +105,7 @@ When you first open the layout editor, you'll see a list of layouts that can be 
 
 **Show space around zones** sets the size of margin around each FancyZone window. Enter a custom width of the margin in **Space around zones**. With the layout editor open, change **Show space around zones** after changing the values to see the new value applied.
 
-**Distance to highlight adjacent zones** sets a custom value for the amount of space between zones until they snap together, or before both are highlighted enabling them to merge together.
+**Highlight distance** sets a custom value for the amount of space between zones until they snap together, or before both are highlighted enabling them to merge together.
 
 **Default layout for horizontal monitor orientation** and **Default layout for vertical monitor orientation** set which layout to use as the default when the display configuration is changed in the system (for example, if you add a new display).
 

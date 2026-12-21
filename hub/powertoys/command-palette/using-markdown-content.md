@@ -1,7 +1,7 @@
 ---
 title: Display markdown content in Command Palette extensions
 description: Learn how to display markdown content in your Command Palette extension. Create rich documentation, file previews, and interactive tutorials with formatted text and embedded commands.
-ms.date: 09/30/2025
+ms.date: 12/18/2026
 ms.topic: how-to
 no-loc: [PowerToys, Windows, Insider]
 # Customer intent: As a Windows developer, I want to learn how to develop an extension for the Command Palette that displays markdown content, so that I can provide rich documentation or previews within the Command Palette.
@@ -131,7 +131,9 @@ public class <ExtensionName>Page : ContentPage
 1. Select \<ExtensionName\>
 1. Press `Enter` key, the docs should open
 
-:::image type="content" source="../images/command-palette/command-context-item.png" alt-text="Screenshot of Command Palette extension showing CommandContextItem with Open in File Explorer option.":::
+:::image type="content" source="../images/command-palette/command-context-item.png" alt-text="Command Palette prompts you to press Enter to open ideas.txt and shows an Open action at the lower right.":::
+
+The screenshot shows "This is a markdown page." The sample renders "This is a markdown document."
 
 ## Add images to markdown content
 
