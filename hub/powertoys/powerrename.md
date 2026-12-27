@@ -2,7 +2,7 @@
 title: PowerRename Utility for Windows - Bulk File Renaming Tool
 description: PowerRename is a Windows utility that enables bulk file renaming with regex support. Rename multiple files at once, preview changes, and undo operations easily.
 ms.custom: copilot-scenario-highlight
-ms.date: 01/23/2025
+ms.date: 12/27/2026
 ms.topic: concept-article
 ms.localizationpriority: medium
 no-loc: [PowerRename, Windows, File Explorer, regex, Boost]
@@ -92,7 +92,14 @@ Choose between four options to either convert items to be all lowercase, all upp
 
 ### Enumerate items
 
-If selected, you can use the following patterns as part of the *Replace with* text:
+To number files starting at 1 and keep their extensions, select the files in File Explorer and open PowerRename.
+
+1. Under **Apply to**, select **Filename only** and make sure **Include files** is on.
+1. Select **Use regular expressions**. In **Search for**, enter `^.+$` to match the entire name without the extension.
+1. Under **Text formatting**, make sure the **Enumeration features** button is on. In **Replace with**, enter `${start=1}`.
+1. Check the **Renamed** column before you select **Apply**. For example, if the files appear in the order `beach.jpg`, `city.jpg`, and `park.jpg`, you should see `1.jpg`, `2.jpg`, and `3.jpg`.
+
+Use these patterns to customize the counter in **Replace with**.
 
 | Variable pattern | Explanation                                                            |
 |:-----------------|:-----------------------------------------------------------------------|
