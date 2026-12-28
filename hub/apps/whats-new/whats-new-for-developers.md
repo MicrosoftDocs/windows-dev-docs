@@ -4,7 +4,7 @@ description: Explore new Windows platform capabilities, SDK and API updates, des
 keywords: what's new, Windows 11, Windows, developers, WinUI, sdk, tools
 author: GrantMeStrength
 ms.author: jken
-ms.date: 12/09/2026
+ms.date: 12/28/2026
 ms.topic: whats-new
 ms.localizationpriority: medium
 ---
@@ -19,14 +19,14 @@ This section curates the latest platform capabilities, SDK and API additions, AI
 
 Find the latest downloads, release notes, and updates for the Windows SDK, Windows App SDK, and WinUI 3.
 
-Versions below are current as of December 8, 2026. Use the release notes to review the changes and requirements for each channel or SDK build.
+The release listings below were verified on December 28, 2026. Use the release notes to review the changes and requirements for each channel or SDK build. Windows SDK build numbers identify development-kit releases, not the minimum Windows version for every API.
 
 :::row:::
     :::column:::
         ![Windows App SDK icon](images/wasdk-hero.png)<br>
         **Windows App SDK**<br>
-        Latest stable: 2.7.2<br>
-        Latest experimental: 2.7.1-experimental<br>
+        Latest stable: 2.7.2 (December 8, 2026)<br>
+        Latest experimental: 2.7.1-experimental (December 1, 2026)<br>
         [Stable release notes](../windows-app-sdk/release-notes/windows-app-sdk-2-0.md?pivots=stable#version-272)<br>
         [Experimental release notes](../windows-app-sdk/release-notes/windows-app-sdk-2-0.md?pivots=experimental#version-27-experimental-271-experimental)<br>
         [View downloads](../windows-app-sdk/downloads.md)
@@ -34,12 +34,16 @@ Versions below are current as of December 8, 2026. Use the release notes to revi
     :::column:::
         ![Windows SDK icon](images/wsdk-hero.png)<br>
         **Windows SDK**<br>
-        Latest 28000-series build: 10.0.28000.3231<br>
-        Latest 26100-series build: 10.0.26100.9457<br>
+        Latest supported 28000-series build: 10.0.28000.3231<br>
+        Latest supported 26100-series build: 10.0.26100.9457<br>
+        Preview NuGet build: 10.0.29648.1000-preview<br>
         [View release notes](../windows-sdk/release-notes.md)<br>
-        [View downloads](../windows-sdk/downloads.md)
+        [View supported downloads](../windows-sdk/downloads.md)<br>
+        [View preview downloads](../windows-sdk/downloads.md#preview-releases)
     :::column-end:::
 :::row-end:::
+
+The [Windows SDK preview NuGet package](https://www.nuget.org/packages/Microsoft.Windows.SDK.CPP/10.0.29648.1000-preview) is separate from the supported download listings. Don't treat its higher build number as a new stable release. Likewise, Windows App SDK experimental features aren't production-ready; see [Windows App SDK release channels](../windows-app-sdk/release-channels.md).
 
 ---
 
@@ -47,6 +51,8 @@ Versions below are current as of December 8, 2026. Use the release notes to revi
 
 ### SDK releases and developer blog posts
 
+- **Inside MSIX: package enumeration**: The December 22 post explains why `Get-AppxPackage` defaults to Main and Framework packages registered for the current user. Select user scope and package types separately when investigating a missing package. See [Get-AppxPackage -PackageTypeFilter](https://devblogs.microsoft.com/insidemsix/get-appxpackage-packagetypefilter/).
+- **Inside MSIX: deployment resource-priority hints**: The December 15 post explains `PackageOperationPriority` for PackageManager Add and Stage operations. It suggests resource allocation while a request runs, not queue position or guaranteed completion order. Windows can disregard the hint. See [PackageOperationPriority](https://devblogs.microsoft.com/insidemsix/packageoperationpriority/).
 - **Windows App SDK 2.7.2**: The December 8 stable release updates the Windows ML dependency to 2.5.103. `ExecutionProviderCatalog.FindAllProviders` now returns the WebGPU execution provider by default, so apps can acquire it with `ExecutionProvider.EnsureReadyAsync`. See the [Windows App SDK 2.7.2 release notes](../windows-app-sdk/release-notes/windows-app-sdk-2-0.md?pivots=stable#version-272).
 - **Inside MSIX: coordinate external-location updates**: The December 8 post explains how disabling a package blocks new activations and stops its existing processes while an installer coordinates updates to the package and its external payload. Changing this machine-wide status requires administrator privileges; unpackaged processes need separate coordination. See [Using PackageStatus.Disabled to Coordinate External Location Updates](https://devblogs.microsoft.com/insidemsix/packagestatus-disabled-external-location-updates/).
 - **DirectX Compute Graph Compiler (DXCGC)**: The December 8 update explains the MLIR-based compiler and runtime for Direct3D 12 and its experimental Windows ML integration. Direct gaming access remains a managed-partner private preview; public preview and open source are targeted for early 2027. See [DirectX Compute Graph Compiler (DXCGC) '26](https://devblogs.microsoft.com/directx/directx-compute-graph-compiler26-and-plans-ahead/).
@@ -59,6 +65,7 @@ Versions below are current as of December 8, 2026. Use the release notes to revi
 
 ### Documentation highlights
 
+- **Desktop app identity policy**: The `UpdateProcThreadAttribute` reference now documents `PROC_THREAD_ATTRIBUTE_DESKTOP_APP_IDENTITY_POLICY`, manifest `optionalIdentityPolicy` values, identity overrides, and error handling for executables associated with a package with external location. See [Desktop app identity policy](/windows/win32/api/processthreadsapi/nf-processthreadsapi-updateprocthreadattribute#desktop-app-identity-policy) for the requirements and limitations; SDK availability doesn't establish the minimum Windows runtime.
 - **Video super resolution: device selection and performance**: Updated `VideoScaler` guides cover scenario-specific device selection and fallback, GPU requirements, CPU performance, and frame formats and color. The documented explicit device, scenario, and quality controls require the experimental contract version 2 surface in Windows App SDK 2.6.6-experimental; don't assume availability in stable packages. See [Video super resolution](/windows/ai/apis/video-super-resolution) and [Device selection and performance](/windows/ai/apis/video-super-resolution-device-selection).
 - **Windows SDK build 10.0.28000.3231**: Release notes now cover this October 2026 SDK build, including `GetSystemPowerStatus2`, I3C user-mode headers, and DirectX color-space additions. Check API-specific runtime requirements before using them. See the [Windows SDK release notes](../windows-sdk/release-notes.md#build-100280003231).
 - **WinUI tooling in the CLI and VS Code**: Refreshed guides cover experimental WinUI DevTools inspection, local ETW performance profiling, project-based debugging, and experimental XAML IntelliSense. Both tools remain in public preview. Review toolchain prerequisites and C++/WinRT limitations in [Using WinApp CLI with WinUI](../dev-tools/winapp-cli/guides/winui.md) and [VS Code tools for Windows development](../develop/ai-assisted/vs-code-tools.md).
