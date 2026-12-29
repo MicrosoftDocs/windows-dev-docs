@@ -4,7 +4,7 @@ description: Explore new Windows platform capabilities, SDK and API updates, des
 keywords: what's new, Windows 11, Windows, developers, WinUI, sdk, tools
 author: GrantMeStrength
 ms.author: jken
-ms.date: 12/28/2026
+ms.date: 12/29/2026
 ms.topic: whats-new
 ms.localizationpriority: medium
 ---
@@ -51,6 +51,7 @@ The [Windows SDK preview NuGet package](https://www.nuget.org/packages/Microsoft
 
 ### SDK releases and developer blog posts
 
+- **Windows App Development CLI 0.9 (public preview)**: The December 22 post covers WinUI DevTools, Hot Reload with `winapp run --watch`, and `winapp perf` support for experimental Microsoft.UI.Reactor apps. Reactor DevTools requires Microsoft.UI.Reactor 0.1.0-preview.17 or later. The release also adds `winapp ask`, which searches local WinUI samples and Microsoft Learn. Because `winapp ask` sends your query to Microsoft Learn, don't include secrets or private project text. The release also adds audio and flyout capture to `winapp ui record`, per-run MSIX versions with `winapp package --version`, and window response-delay timelines in `winapp perf analyze`. See [WinAppCLI 0.9 is here](https://devblogs.microsoft.com/ifdef-windows/winappcli-0-9-release-reactor-devtools/) and the [v0.9.0 release notes](https://github.com/microsoft/winappCli/releases/tag/v0.9.0).
 - **Inside MSIX: package enumeration**: The December 22 post explains why `Get-AppxPackage` defaults to Main and Framework packages registered for the current user. Select user scope and package types separately when investigating a missing package. See [Get-AppxPackage -PackageTypeFilter](https://devblogs.microsoft.com/insidemsix/get-appxpackage-packagetypefilter/).
 - **Inside MSIX: deployment resource-priority hints**: The December 15 post explains `PackageOperationPriority` for PackageManager Add and Stage operations. It suggests resource allocation while a request runs, not queue position or guaranteed completion order. Windows can disregard the hint. See [PackageOperationPriority](https://devblogs.microsoft.com/insidemsix/packageoperationpriority/).
 - **Windows App SDK 2.7.2**: The December 8 stable release updates the Windows ML dependency to 2.5.103. `ExecutionProviderCatalog.FindAllProviders` now returns the WebGPU execution provider by default, so apps can acquire it with `ExecutionProvider.EnsureReadyAsync`. See the [Windows App SDK 2.7.2 release notes](../windows-app-sdk/release-notes/windows-app-sdk-2-0.md?pivots=stable#version-272).
