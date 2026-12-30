@@ -20,13 +20,13 @@ WinGet supports three types of package pins:
 
 - **Gating**: The package is pinned to a specific version or version range. You can specify an exact version you want a package to be pinned to or you can utilize the wildcard character `*` as the last version part to specify a version range. For example, if a package is pinned to version `1.2.*`, any version between `1.2.0` to `1.2.x` is considered valid. The `--force` option can be used to override the pin's behavior.
 
-## Usage
+## :::no-loc text="Usage":::
 
 ```cmd
 winget pin <subcommand> <options>
 ```
 
-## Options
+## :::no-loc text="Options":::
 
 The following options are available.
 
@@ -41,7 +41,7 @@ The following options are available.
 | **`--proxy`**                       | Set a proxy to use for this execution.                         |
 | **`--no-proxy`**                    | Disable the use of proxy for this execution.                   |
 
-## Subcommands
+## :::no-loc text="Subcommands":::
 
 The **`pin`** command supports the following subcommands.
 
@@ -52,7 +52,7 @@ The **`pin`** command supports the following subcommands.
 | **`list`**   | List current pins.    |
 | **`reset`**  | Reset pins            |
 
-## add
+## :::no-loc text="add":::
 
 The **`add`** subcommand adds a new pin. This subcommand requires that you specify the exact package to pin. If there is any ambiguity, you will be prompted to further filter the **`add`** subcommand to an exact application.
 
@@ -118,7 +118,7 @@ The following example adds a gating pin for an application using its ID. Adding 
 winget pin add --id Microsoft.PowerToys --version 0.70.*
 ```
 
-## remove
+## :::no-loc text="remove":::
 
 The **`remove`** subcommand removes a pin. This subcommand requires that you specify the exact package pin to remove. If there is any ambiguity, you will be prompted to further filter the **`remove`** subcommand to an exact application.
 
@@ -175,7 +175,7 @@ The following example removes a pin for an application using its ID.
 winget pin remove --id Microsoft.PowerToys
 ```
 
-## list
+## :::no-loc text="list":::
 
 The **`list`** subcommand lists all current pins.
 
@@ -231,7 +231,7 @@ The following example lists a specific package pin.
 winget pin list --id Microsoft.PowerToys
 ```
 
-## reset
+## :::no-loc text="reset":::
 
 The reset subcommand resets all pins.
 
