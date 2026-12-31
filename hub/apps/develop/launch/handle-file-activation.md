@@ -1,7 +1,7 @@
 ---
 title: Handle file activation in a Windows app
-description: A Windows app can register to become the default handler for a certain file type.
-ms.date: 09/26/2026
+description: Register a Windows app as a handler for a file type, learn how users choose the default app, and handle file activation in your app.
+ms.date: 12/31/2026
 ms.topic: concept-article
 keywords: windows 10, uwp, windows 11, winui, winrt
 ms.localizationpriority: medium
@@ -10,14 +10,20 @@ dev_langs:
   - vb
   - cppwinrt
   - cpp
-# customer-intent: As a Windows developer, I want to learn how to register my app to become the default handler for a certain file type.
+# customer-intent: As a Windows developer, I want to learn how to register my app as a handler for a file type and handle file activation.
 ---
 
 # Handle file activation in a Windows app
 
-Your app can register to become the default handler for a certain file type. Both Windows desktop applications and WinUI apps can register to be a default file handler. If the user chooses your app as the default handler for a certain file type, your app will be activated when that type of file is launched.
+Your app can register to handle a certain file type. Both Windows desktop applications and WinUI apps can register as a file handler. Registering makes your app available for that file type, for example in **Open with** in File Explorer. If the user chooses your app as the default handler for that file type, your app is activated when that type of file is launched.
 
-We recommend that you only register for a file type if you expect to handle all file launches for that type of file. If your app only needs to use the file type internally, then you don't need to register to be the default handler. If you do choose to register for a file type, you must provide the end user with the functionality that is expected when your app is activated for that file type. For example, a picture viewer app may register to display a .jpg file. For more info on file associations, see [Guidelines for file types and URIs](../files/index.md).
+## Registration and the default app
+
+Registering a file type association doesn't reserve the file type for your app, and it doesn't make your app the default. Other apps, including apps that come with Windows, can register for the same file type, and the user chooses which app opens it by default. This applies to WinUI apps and to packaged desktop apps that declare a file type association. For a packaged desktop app, see [Associate your packaged application with a set of file types](../../desktop/modernize/desktop-to-uwp-extensions.md#associate).
+
+If you want users to make your app the default, direct them to Windows Settings. For more information, see [Launch the Default Apps settings page](launch-default-apps-settings.md).
+
+We recommend that you only register for a file type if you expect to handle all file launches for that type of file. If your app only needs to use the file type internally, then you don't need to register as a handler. If you do choose to register for a file type, you must provide the end user with the functionality that is expected when your app is activated for that file type. For example, a picture viewer app may register to display a .jpg file. For more info on file associations, see [Guidelines for file types and URIs](../files/index.md).
 
 These steps show how to register for a custom file type, .alsdk, and how to activate your app when the user launches an .alsdk file.
 
