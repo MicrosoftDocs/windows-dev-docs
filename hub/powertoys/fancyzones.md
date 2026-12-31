@@ -1,7 +1,7 @@
 ---
 title: FancyZones Window Manager for Windows - PowerToys
 description: FancyZones is a powerful window manager utility in PowerToys that helps you arrange and snap windows into custom layouts for improved productivity. Learn how to create zones and manage windows efficiently.
-ms.date: 12/18/2026
+ms.date: 12/22/2026
 ms.topic: concept-article
 ms.localizationpriority: medium
 no-loc: [PowerToys, Windows, FancyZones, Fancy, Zone, Zones, Win]
@@ -222,7 +222,7 @@ Before you run a command, start PowerToys and enable FancyZones in PowerToys Set
 | `set-hotkey <key> <layout>` | `shk` | Assign hotkey (0-9) to a custom layout |
 | `remove-hotkey <key>` | `rhk` | Remove hotkey assignment |
 
-Use `--help` (`-h` or `-?`) to display help, or `--version` to display the version.
+Use `--help` (`-h` or `-?`) to display help, or `--version` to display the version. If you pass a value that isn't a number to an option that expects one, such as `--monitor`, the CLI reports a parse error instead of closing unexpectedly.
 
 **Usage example**
 
@@ -245,7 +245,9 @@ PowerToys.FancyZones.CLI.exe shk 3 xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 
 ### Missing layout data
 
-If `PowerToys.FancyZones.CLI.exe ls` reports `Error: File not found: layout-templates.json`, the command has started but can't read the layout data. This is a known issue tracked in [microsoft/PowerToys#52186](https://github.com/microsoft/PowerToys/issues/52186), not a command discovery or `PATH` error. Creating settings JSON files manually isn't a required CLI setup step, and changing `PATH` doesn't resolve this error.
+Starting in PowerToys 0.103, you can list layouts before you save anything in the FancyZones editor. If `layout-templates.json` doesn't exist yet, `ls` and `get-layouts` show the six built-in templates with their default values. If `custom-layouts.json` doesn't exist, the CLI treats the custom layout list as empty. Similarly, if `layout-hotkeys.json` doesn't exist, `get-hotkeys` and `remove-hotkey` treat the hotkey list as empty. These commands don't create the missing files.
+
+If a layout file exists but contains malformed data, the CLI still reports an error. In earlier releases, `PowerToys.FancyZones.CLI.exe ls` reported `Error: File not found: layout-templates.json` until the editor saved its layout files ([microsoft/PowerToys#52186](https://github.com/microsoft/PowerToys/issues/52186)). This error isn't a command discovery or `PATH` error, and changing `PATH` doesn't resolve it.
 
 ## Application compatibility
 

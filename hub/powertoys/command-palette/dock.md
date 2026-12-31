@@ -1,7 +1,7 @@
 ---
 title: PowerToys Command Palette Dock
 description: Learn how to use the Command Palette Dock, a persistent toolbar that provides quick access to your most-used commands and extensions from any screen edge.
-ms.date: 10/14/2026
+ms.date: 12/16/2026
 ms.topic: concept-article
 no-loc: [PowerToys, Windows, Insider]
 # Customer intent: Learn about the Command Palette Dock feature and how to configure it.
@@ -53,7 +53,7 @@ There are several ways to pin commands and extensions to the Dock.
 The easiest way to add a command to the Dock is directly from the Command Palette:
 
 1. Open the Command Palette and navigate to the command you want to pin.
-2. Right-click the command and select **Pin to Dock**, or open the **More actions** menu and select **Pin to Dock**.
+2. Right-click the command and select **Pin to...** > **Dock**, or open the **More actions** menu and select **Pin to...** > **Dock**.
 
 To remove a pinned command, right-click it and select **Unpin from Dock**.
 
@@ -92,8 +92,8 @@ The following settings are available for the Dock in Command Palette settings.
 | Position | Choose which screen edge to anchor the Dock to: **Left**, **Top** (default), **Right**, or **Bottom**. To use a different position on a specific display, see [Monitors](#monitors). |
 | Size | For **Top** and **Bottom** dock positions, choose **Default** or **Compact**. Compact mode hides subtitles on dock items. |
 | Theme mode | Select which theme to display: **Use system settings** (default), **Light**, or **Dark**. |
-| Material | Select the visual material: **Transparent** or **Acrylic** (default). |
-| Background colorization | Customize the Dock background. Options include **None**, **Accent color** (uses the Windows system accent color), **Custom color** (pick a color tint and intensity), or **Image** (set a background image with brightness, blur, and fit controls). |
+| Material | Select the visual material: **Transparent**, **Acrylic** (default), **Mica**, or **Mica Alt**. Mica and Mica Alt adapt to your desktop wallpaper. |
+| Background colorization | Customize the Dock background. Options include **None**, **Accent color** (uses the Windows system accent color), **Custom color** (pick a color tint and intensity), or **Image** (set a background image with brightness, blur, and fit controls). This setting isn't available when **Material** is set to **Mica** or **Mica Alt**. |
 
 When **Image** is selected as the background colorization mode, the following additional settings are available:
 
@@ -113,12 +113,12 @@ When **Custom color** or **Image** is selected, you can also configure:
 
 ### Bands
 
-Bands are the commands and widgets that you pin to the Dock. Installed extensions can provide their own bands. To add, remove, or rearrange bands, use [Dock edit mode](#pin-from-dock-edit-mode).
+Bands are the commands and widgets that you pin to the Dock. Installed extensions can provide their own bands. To add, remove, or rearrange bands, use [Dock edit mode](#pin-from-dock-edit-mode). When you select a Dock item that opens a page, the page opens in a flyout from the Dock.
 
 Built-in bands include:
 
 - **Time & Date**: a clock band and a **Notification center** band. To create a clock for another time zone, run **Manage custom clocks** from Command Palette and select **Add custom clock**. For each clock, you can set a **Clock name**, a **Time zone**, and a **Title format** and **Subtitle format** (for example, time with seconds, the date, a relative day, or the week of the year), plus an **Additional copy format**. You can pin custom clocks to the Dock as separate bands. To change the formats of the default Dock clock, right-click it and select **Customize clock**. In the Time & Date extension settings, **Dock clock click action** controls what happens when you select the Dock clock: **Open notification center** (default) or **Open All clocks**. Formats that you define in the extension's **Custom formats** setting are also available for clocks, including ISO 8601 week number tokens.
-- **Performance Monitor**: CPU usage, Memory usage, Network usage, Network speed, Disk usage, GPU usage, and Battery. The Battery band only appears on devices that have a battery. Network metrics combine traffic from all physical adapters by default. Open a network item's actions to browse adapters and set a default adapter. In the extension settings, you can choose bits, decimal bytes, or binary bytes per second for network and disk speeds.
+- **Performance Monitor**: Overview, CPU usage, Memory usage, Network usage, Network speed, Disk usage, GPU usage, and Battery. The Overview band opens the Performance Monitor overview of CPU, memory, GPU, disk, and network, and it isn't on the Dock by default. The Battery band only appears on devices that have a battery. Network metrics combine traffic from all physical adapters by default. Open a network item's actions to browse adapters and set a default adapter. In the extension settings, you can choose bits, decimal bytes, or binary bytes per second for network and disk speeds.
 
 ### Monitors
 

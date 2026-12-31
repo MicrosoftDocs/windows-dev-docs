@@ -3,7 +3,7 @@ title: Remap Keys and Shortcuts with PowerToys Keyboard Manager
 description: Learn how to use PowerToys Keyboard Manager to remap keys and shortcuts, insert text, open apps and URLs, or disable input.
 author: GrantMeStrength
 ms.author: jken
-ms.date: 09/03/2026
+ms.date: 12/16/2026
 ms.topic: concept-article
 ms.localizationpriority: medium
 no-loc: [PowerToys, Windows, File Explorer, Keyboard Manager, Spotify]
@@ -166,6 +166,10 @@ To start an app with a shortcut, record the shortcut under **Trigger**, and then
 | If already running | The action to take if the app is already running: **Show window**, **Start another**, **Do nothing**, **Close**, or **End task**. |
 | Window visibility | How the app window appears: **Normal**, **Hidden**, **Minimized**, or **Maximized**. |
 
+The first time you use a shortcut that's set to run an app as **Elevated**, Keyboard Manager asks you to confirm before it starts the app. If it can't verify the program, the confirmation includes a warning. After you confirm, Windows requests elevation, even if PowerToys is already running as administrator. If you cancel either prompt, nothing starts, and the next time you press the shortcut, Keyboard Manager asks again.
+
+Keyboard Manager remembers your confirmation until Keyboard Manager restarts. If you change the shortcut's mapping, it asks again the next time you use the shortcut. Whether Windows shows a User Account Control prompt on later launches depends on your Windows settings and whether PowerToys is running as administrator.
+
 ### Remap a shortcut to open a URI
 
 To open a URI with a shortcut, record the shortcut under **Trigger**. Under **Action**, select **Open URL**, and then enter the URI in **URL to open**. See [Launch an app with a URI](/windows/uwp/launch-resume/launch-app-with-uri) for examples.
@@ -181,6 +185,8 @@ This action differs from turning off a remapping. The **Disable key or shortcut*
 Keyboard Manager enables you to limit a shortcut remapping to a specific app rather than applying it globally. In the remapping dialog, select **Only apply to a specific app**, and then enter the app's process name.
 
 For example, in the Outlook email app, <kbd>Ctrl</kbd>+<kbd>E</kbd> searches for an email. To use <kbd>Ctrl</kbd>+<kbd>F</kbd> instead, remap the shortcut and enter `outlook.exe` in **App name**.
+
+You can remap the same trigger both globally and for a specific app. In the app you specify, the app-specific remapping applies. Keyboard Manager reports a duplicate remapping only when two remappings of the same trigger target the same app, or when both are global. App names aren't case-sensitive.
 
 Keyboard Manager uses process names, not application names, to target apps. For example, use `msedge.exe` for Microsoft Edge. To find an app's process name, open Command Prompt and enter `tasklist`. You can also enter `Get-Process` in PowerShell and add `.exe` to the reported process name. Below are process names for several popular apps.
 

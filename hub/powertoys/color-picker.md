@@ -1,7 +1,7 @@
 ---
 title: Color Picker Utility in PowerToys for Windows
 description: Use Color Picker in PowerToys to pick colors from any Windows screen and copy them to clipboard in multiple formats. Start designing faster today.
-ms.date: 08/20/2025
+ms.date: 12/16/2026
 ms.topic: concept-article
 ms.localizationpriority: medium
 no-loc: [PowerToys, Windows, Color Picker, Color, Picker]
@@ -67,7 +67,9 @@ To choose a similar color, select one of the segments on the top and bottom edge
 
 ![Color Picker Editor window](images/color-picker/editor.gif)
 
-To remove a color from the history, right-click a color and select **Remove**.
+To remove a color from the history, right-click a color and select **Remove**. You can also select one or more colors in the history and press <kbd>Delete</kbd>.
+
+To pick a new color from the editor, press <kbd>I</kbd>. This shortcut doesn't work while a text box, such as the **HEX** field, has focus.
 
 To export the colors history, right-click a color and select **Export**. You can group the values by colors or formats.
 

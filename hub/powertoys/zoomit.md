@@ -1,7 +1,7 @@
 ---
 title: ZoomIt Screen Zoom and Annotation Tool by Sysinternals
 description: Learn to zoom, annotate, record, and capture screenshots with ZoomIt in PowerToys, including on-device snip dictation.
-ms.date: 11/16/2026
+ms.date: 12/16/2026
 ms.topic: concept-article
 no-loc: [PowerToys, Windows, Win]
 #Customer intent: As a Windows power user, I want to learn about the ZoomIt utility by Sysinternals, which is now available with PowerToys.
@@ -26,6 +26,8 @@ In addition to enabling or disabling ZoomIt in the PowerToys Settings, you can c
 | Behavior settings | Description |
 |-------------------|-------------|
 | Show tray icon | Show or hide the ZoomIt tray icon. The tray icon is shown by default when enabling ZoomIt. |
+
+When ZoomIt runs as part of PowerToys, its tray menu includes **Settings**, which opens the ZoomIt page in PowerToys Settings, and **Exit**, which closes ZoomIt without quitting PowerToys. To start ZoomIt again after you exit it, turn ZoomIt off and then on in PowerToys Settings.
 
 | Zoom settings | Description |
 |---------------|-------------|

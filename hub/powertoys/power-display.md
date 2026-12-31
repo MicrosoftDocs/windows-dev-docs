@@ -1,7 +1,7 @@
 ---
 title: PowerToys Power Display utility for Windows
 description: Learn how to use PowerToys Power Display to control external monitor brightness, contrast, volume, input source, and color temperature from a single flyout, and save settings as profiles.
-ms.date: 11/17/2026
+ms.date: 12/16/2026
 ms.topic: concept-article
 no-loc: [PowerToys, Windows, Power Display, DDC/CI, VCP]
 # Customer intent: As a Windows power user with multiple external monitors, I want to learn about the Power Display utility in PowerToys so I can control brightness, volume, input source, and other monitor settings from one place.
@@ -38,10 +38,13 @@ For each monitor, Power Display can show:
 - **Volume** slider
 - **Input source** control
 - **Rotation** control
+- **Refresh rate** control
 - **Color temperature** switcher
 - **Power state** control
 
 The available controls depend on what your monitor reports through DDC/CI. If a monitor doesn't report capabilities, advanced controls may be limited. Power Display focuses DDC/CI probing on external displays. Built-in laptop panels are detected separately so they aren't unnecessarily polled for capabilities they don't expose.
+
+The **Refresh rate** control lists the refresh rates that Windows reports for the monitor's current resolution. It changes the display mode through Windows display settings rather than DDC/CI. If **Restore monitor brightness and color temperature when Power Display launches** is on, Power Display also reapplies the selected refresh rate at startup.
 
 Brightness, contrast, and volume sliders commit changes after a short debounce, which avoids spamming the monitor with DDC/CI writes as you drag. You can also adjust each slider with the mouse wheel. Power Display automatically rescales slider percentages when a monitor uses a DDC/CI range other than 0–100, so the slider always reflects the actual position.
 
@@ -199,6 +202,6 @@ Power Display has the following settings:
 | **Show identify monitors button** | Show a button that briefly displays a number on each monitor to help you tell them apart. |
 | **Profiles** | Save and apply named combinations of brightness, contrast, volume, and color temperature across selected monitors. |
 | **Custom VCP name mappings** | Define custom display names for color temperature presets and input sources, scoped to a specific monitor or applied to all monitors. |
-| **Per-monitor toggles** | For each connected monitor, choose which controls (contrast, volume, input source, rotation, color temperature, power state) appear in the flyout, and optionally **Hide monitor** to remove it from the flyout entirely. |
+| **Per-monitor toggles** | For each connected monitor, choose which controls (contrast, volume, input source, rotation, refresh rate, color temperature, power state) appear in the flyout, and optionally **Hide monitor** to remove it from the flyout entirely. **Show refresh-rate control** is on by default. |
 
 [!INCLUDE [install-powertoys.md](../includes/install-powertoys.md)]
