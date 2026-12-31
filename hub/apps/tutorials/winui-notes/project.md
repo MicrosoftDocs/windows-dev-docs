@@ -3,9 +3,9 @@ title: WinUI Notes tutorial - Step 1 - Project setup
 description: WinUI Notes tutorial - Step 1 - Project setup.
 author: GrantMeStrength
 ms.author: jken
-ms.date: 09/02/2025
+ms.date: 12/31/2026
 ms.topic: tutorial
-no-loc: ["App.xaml", "App.xaml.cs", "MainWindow.xaml", "MainWindow.xaml.cs", "Package.appxmanifest"]
+no-loc: ["App.xaml", "App.xaml.cs", "MainWindow.xaml", "MainWindow.xaml.cs", "MainPage.xaml", "MainPage.xaml.cs", "Package.appxmanifest"]
 ---
 # Project setup
 
@@ -26,6 +26,10 @@ The items listed here are the ones you'll primarily interact with. These files h
 - **MainWindow.xaml** and **MainWindow.xaml.cs**
 
   These files represent your app's window.
+
+- **MainPage.xaml** and **MainPage.xaml.cs**
+
+  Some versions of the WinUI project template include a starter page, and `MainWindow` navigates to it when the app starts. This tutorial doesn't use `MainPage`. You'll add your own pages and update `MainWindow` in the next section. If your project doesn't contain these files, you don't need to do anything.
 
 - **Package.appxmanifest**
 
@@ -135,23 +139,24 @@ You need to write a bit of code to finish replacing the system title bar.
     - If the **MainWindow.xaml** file is open and is the active document being edited, right-click in the text editor and select **View Code**.
     - Use **Solution Explorer** to expand the **MainWindow.xaml** entry, revealing the **MainWindow.xaml.cs** file. Double-click the file to open it.
 
-1. In the constructor for `MainWindow`, add this code after the call to `InitializeComponent`:
+1. In the constructor for `MainWindow`, make sure that this code follows the call to `InitializeComponent`. Newer project templates already include these two lines; if yours doesn't, add them:
 
     ```csharp
     public MainWindow()
     {
         this.InitializeComponent();
 
-        // ↓ Add this. ↓
         // Hide the default system title bar.
         ExtendsContentIntoTitleBar = true;
         // Replace system title bar with the WinUI TitleBar.
         SetTitleBar(AppTitleBar);
-        // ↑ Add this. ↑
     }
     ```
 
-    The [ExtendsContentIntoTitleBar](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.window.extendscontentintotitlebar) property hides the default system title bar and extends your app XAML into that area. The call to [SetTitleBar](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.window.settitlebar) then tells the system to treat the XAML element you specified (`AppTitleBar`) as the title bar for the app.
+    The [ExtendsContentIntoTitleBar](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.window.extendscontentintotitlebar) property hides the default system title bar and extends your app XAML into that area. The call to [SetTitleBar](/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.window.settitlebar) then tells the system to treat the XAML element you specified (`AppTitleBar`) as the title bar for the app. Keep any other lines that the template added, such as a call to `AppWindow.SetIcon`.
+
+    > [!IMPORTANT]
+    > If the constructor contains `RootFrame.Navigate(typeof(MainPage));`, delete that line. Templates that include **MainPage.xaml** name the frame `RootFrame` and navigate it to `MainPage` on startup. If you keep the line, the build fails with error CS0103 because the frame is now named `rootFrame`. If you rename the frame back to `RootFrame` instead, `MainPage` replaces the page that you set on the frame in the next step. You can also delete **MainPage.xaml** and **MainPage.xaml.cs** from the project, because this tutorial doesn't use them.
 
 1. Build and run the project by pressing <kbd>F5</kbd>, clicking the Debug "Start" button in the tool bar, or by selecting the menu **Debug** > **Start Debugging**.
 
