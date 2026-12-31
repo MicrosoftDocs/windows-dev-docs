@@ -1,7 +1,7 @@
 ---
 title: Pointer-based animations
 description: Learn how to use the position of a pointer in WinUI and Windows App SDK apps to create dynamic "stick to the cursor" experiences.
-ms.date: 08/21/2026
+ms.date: 12/31/2026
 ms.topic: article
 ms.localizationpriority: medium
 ---
@@ -50,6 +50,16 @@ General steps to get started:
 > [!NOTE]
 > It is recommended that you assign the PropertySet returned from the GetPointerPositionPropertySet method to a class variable. This ensures that the property set does not get cleaned up by Garbage Collection and thus does not have any effect on the ExpressionAnimation it is referenced in. ExpressionAnimations do not maintain a strong reference to any of the objects used in the equation.
 
+### Properties in the PointerPositionPropertySet
+
+The [CompositionPropertySet](/windows/windows-app-sdk/api/winrt/microsoft.ui.composition.compositionpropertyset) that **GetPointerPositionPropertySet** returns exposes the pointer position as a `Vector3` property named `Position`.
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `Position` | `Vector3` | The pointer position relative to the target UIElement. A value of <0,0,0> corresponds to the element's top-left corner, and it's also the value before the pointer first enters the element. |
+
+In an expression string, reference the property through the name that you pass to [SetReferenceParameter](/windows/windows-app-sdk/api/winrt/microsoft.ui.composition.compositionanimation.setreferenceparameter). For example, if you name the parameter `pointer`, use `pointer.Position`, `pointer.Position.X`, and `pointer.Position.Y`.
+
 ## Example
 
 Let's take a look at an example where we leverage the Hover position of a Mouse and Pen input modality to dynamically rotate an image.
@@ -69,7 +79,7 @@ In this sample, you have two Expressions at play:
 
 Here, you define the two Expressions, one that targets the RotationAngle property and the other the RotationAxis property. You reference the PointerPositionPropertySet like any other PropertySet.
 
-In this example, you are building Expressions using the [ExpressionBuilder](/windows/communitytoolkit/animations/expressions) classes.
+In this example, you are building Expressions using the [ExpressionBuilder](/windows/communitytoolkit/animations/expressions) classes from the Windows Community Toolkit, which are available for C#.
 
 ```csharp
 // using EF = ExpressionBuilder.ExpressionFunctions;
@@ -89,6 +99,90 @@ var axisAngleExpressionNode = EF.Vector3(
  (hoverPosition.X - center.X) * EF.Conditional(hoverPosition.X == center.X, 0, 1),
  0);
 _tiltVisual.StartAnimation("RotationAxis", axisAngleExpressionNode);
+```
+
+### Build the same animations with expression strings
+
+ExpressionBuilder isn't required. You can pass an expression string to [Compositor.CreateExpressionAnimation](/windows/windows-app-sdk/api/winrt/microsoft.ui.composition.compositor.createexpressionanimation) and reference the property set with **SetReferenceParameter**. This approach works from C++/WinRT as well as C#. For the operators, keywords, and functions that you can use, see [ExpressionAnimation](/windows/windows-app-sdk/api/winrt/microsoft.ui.composition.expressionanimation).
+
+The following examples rotate the image's visual from 0 to 35 degrees as the pointer moves away from the image's center. The rotation axis stays perpendicular to the vector from the center to the pointer. The rotation angle keeps its current value while `Position` is still <0,0,0>, so the image stays flat until the pointer enters the hit-test element.
+
+The examples assume the same layout as the Pointer Rotate sample. A transparent hit-test element covers the image exactly, and both have explicit sizes. `Position` is relative to the hit-test element, but `center` is calculated from the image's size. The two coordinate spaces must match, and `Width` and `Height` must have explicit values rather than the default `Auto` (NaN).
+
+```xaml
+<Grid>
+    <Image x:Name="tiltImage" Source="ms-appx:///Assets/sample.jpg"
+           Width="300" Height="200" Stretch="UniformToFill"
+           HorizontalAlignment="Center" VerticalAlignment="Center" />
+    <Rectangle x:Name="hitTestElement" Fill="Transparent"
+               Width="300" Height="200"
+               HorizontalAlignment="Center" VerticalAlignment="Center" />
+</Grid>
+```
+
+```csharp
+// using System.Numerics;
+// using Microsoft.UI.Composition;
+// using Microsoft.UI.Xaml.Hosting;
+
+// Store these in class fields so they aren't garbage collected
+// while the animations reference them.
+_tiltVisual = ElementCompositionPreview.GetElementVisual(tiltImage);
+_pointerPositionPropSet = ElementCompositionPreview.GetPointerPositionPropertySet(hitTestElement);
+
+var center = new Vector3((float)tiltImage.Width / 2, (float)tiltImage.Height / 2, 0);
+float distanceToCenter = center.Length();
+_tiltVisual.CenterPoint = center;
+
+Compositor compositor = _tiltVisual.Compositor;
+
+ExpressionAnimation angleAnimation = compositor.CreateExpressionAnimation(
+    "pointer.Position == Vector3(0, 0, 0) ? this.CurrentValue : " +
+    "35 * Clamp(Distance(center, pointer.Position), 0, maxDistance) / maxDistance");
+angleAnimation.SetReferenceParameter("pointer", _pointerPositionPropSet);
+angleAnimation.SetVector3Parameter("center", center);
+angleAnimation.SetScalarParameter("maxDistance", distanceToCenter);
+_tiltVisual.StartAnimation("RotationAngleInDegrees", angleAnimation);
+
+ExpressionAnimation axisAnimation = compositor.CreateExpressionAnimation(
+    "Vector3(-(pointer.Position.Y - center.Y), pointer.Position.X - center.X, 0)");
+axisAnimation.SetReferenceParameter("pointer", _pointerPositionPropSet);
+axisAnimation.SetVector3Parameter("center", center);
+_tiltVisual.StartAnimation("RotationAxis", axisAnimation);
+```
+
+```cppwinrt
+// #include <winrt/Windows.Foundation.Numerics.h>
+// #include <winrt/Microsoft.UI.Composition.h>
+// #include <winrt/Microsoft.UI.Xaml.Hosting.h>
+using namespace winrt::Microsoft::UI::Composition;
+using namespace winrt::Microsoft::UI::Xaml::Hosting;
+using winrt::Windows::Foundation::Numerics::float3;
+
+// m_tiltVisual (Visual) and m_pointerPositionPropSet (CompositionPropertySet)
+// are class members, so they stay alive while the animations reference them.
+m_tiltVisual = ElementCompositionPreview::GetElementVisual(tiltImage());
+m_pointerPositionPropSet = ElementCompositionPreview::GetPointerPositionPropertySet(hitTestElement());
+
+float3 center{ static_cast<float>(tiltImage().Width()) / 2, static_cast<float>(tiltImage().Height()) / 2, 0.0f };
+float distanceToCenter = winrt::Windows::Foundation::Numerics::length(center);
+m_tiltVisual.CenterPoint(center);
+
+Compositor compositor = m_tiltVisual.Compositor();
+
+ExpressionAnimation angleAnimation = compositor.CreateExpressionAnimation(
+    L"pointer.Position == Vector3(0, 0, 0) ? this.CurrentValue : "
+    L"35 * Clamp(Distance(center, pointer.Position), 0, maxDistance) / maxDistance");
+angleAnimation.SetReferenceParameter(L"pointer", m_pointerPositionPropSet);
+angleAnimation.SetVector3Parameter(L"center", center);
+angleAnimation.SetScalarParameter(L"maxDistance", distanceToCenter);
+m_tiltVisual.StartAnimation(L"RotationAngleInDegrees", angleAnimation);
+
+ExpressionAnimation axisAnimation = compositor.CreateExpressionAnimation(
+    L"Vector3(-(pointer.Position.Y - center.Y), pointer.Position.X - center.X, 0)");
+axisAnimation.SetReferenceParameter(L"pointer", m_pointerPositionPropSet);
+axisAnimation.SetVector3Parameter(L"center", center);
+m_tiltVisual.StartAnimation(L"RotationAxis", axisAnimation);
 ```
 
 ## See also
