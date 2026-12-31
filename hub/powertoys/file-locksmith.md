@@ -1,7 +1,7 @@
 ---
 title: File Locksmith Utility for Windows - PowerToys
 description: Learn how to use File Locksmith, a PowerToys utility that checks which files are in use and identifies blocking processes in Windows. Unlock files easily with this shell extension.
-ms.date: 10/14/2026
+ms.date: 12/16/2026
 ms.topic: how-to
 no-loc: [PowerToys, Windows, File Locksmith, Win]
 # Customer intent: Learn how to configure and use the File Locksmith utility in PowerToys.
@@ -29,14 +29,24 @@ After scanning, a list of processes will be displayed. Select **End task** to te
 
 The File Locksmith CLI lets you identify and manage processes that are locking files from the command line. PowerToys adds its `bin` folder to your `PATH`, so you can run `PowerToys.FileLocksmith.CLI.exe` from any folder in Windows Terminal, PowerShell, or Command Prompt. If a terminal was already open when you installed PowerToys, open a new one so it picks up the updated `PATH`.
 
+The command uses the following syntax:
+
+```console
+PowerToys.FileLocksmith.CLI.exe [options] [--] <path1> [path2] ...
+```
+
 | Command | Description |
 | :--- | :--- |
 | `<path>` | **Required**. One or more file or directory paths to check. You can specify multiple paths separated by spaces. |
 | `--kill` | Terminates (kills) all processes that are currently locking the specified files. |
 | `--json` | Outputs the results in structured **JSON** format instead of human-readable text. Useful for automation and scripts. |
-| `--wait` | **Blocks execution** and waits until the specified files are released. Unless you also specify `--timeout`, the command will not exit until the files are unlocked. |
+| `--wait` | **Blocks execution** and waits until the specified files are released. Unless you also specify `--timeout`, the command will not exit until the files are unlocked. If you combine `--wait` with `--json`, the CLI prints a warning and ignores `--json`. |
 | `--timeout <milliseconds>` | Use with `--wait` to stop waiting after the specified number of milliseconds. If the files are still locked when the timeout expires, the command returns exit code `1`. |
-| `--help` | Displays the help message with usage instructions. |
+| `--version` | Displays the version of the CLI. Use it by itself; combining `--version` with other options or paths returns an error. |
+| `--help` | Displays the help message with usage instructions. You can also use `-h`, `-?`, or `/?`. |
+| `--` | Treats every argument that follows as a path, even if it starts with `-`. |
+
+The CLI rejects options that it doesn't recognize. For example, a mistyped option prints `Error: Unknown option: <option>` and returns exit code `1` without checking any files. If you run the command without arguments, it displays the usage instructions and returns exit code `1`.
 
 **Usage example**
 
@@ -55,6 +65,9 @@ PowerToys.FileLocksmith.CLI.exe --wait --timeout 30000 "C:\bin\output.exe"
 
 # Kill all processes that are locking a specific file:
 PowerToys.FileLocksmith.CLI.exe --kill "C:\LockedFile.dat"
+
+# Check a file whose name starts with a hyphen:
+PowerToys.FileLocksmith.CLI.exe -- "-draft.txt"
 ```
 
 [!INCLUDE [install-powertoys.md](../includes/install-powertoys.md)]

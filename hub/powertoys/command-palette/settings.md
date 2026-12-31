@@ -1,7 +1,7 @@
 ---
 title: PowerToys Command Palette Settings
 description: Learn how to configure the PowerToys Command Palette settings, including activation key, appearance, and dock options.
-ms.date: 10/14/2026
+ms.date: 12/16/2026
 ms.topic: concept-article
 no-loc: [PowerToys, Windows, Insider]
 # Customer intent: Learn about the PowerToys Command Palette settings and how to configure them.
@@ -35,6 +35,7 @@ Right-click a settings page in the navigation pane, a section header, a setting,
 | Return home after closing | Configure how long Command Palette waits before automatically returning to the home page. Options include **Never**, immediately, or a set interval (10, 20, 30, 60, 90, 120, or 180 seconds). |
 | Select search text when opened | Select the previous search text when you open Command Palette. |
 | Keep search text when reopened | Retain the last search query when you reopen Command Palette. |
+| Multi-line search input | Wrap long search text onto multiple lines instead of scrolling horizontally. This setting is on by default. |
 | Recent items: Show on Home | Show recently used commands on the Home page: **Don't show** (default) or **After pinned**. |
 | Recent items: Maximum items | Set how many recent items to show (1–10). Applies to Home and the quick access shelf. Default: 5. |
 | Recent items: History | Select **Clear history** to remove all recently used commands. |
@@ -45,6 +46,7 @@ Right-click a settings page in the navigation pane, a section header, a setting,
 | Activate list items with a single click | Activate list items with a single click. When disabled, single-clicking selects the item and double-clicking activates it. |
 | Alt+number shortcuts in lists | Choose whether <kbd>Alt</kbd>+<kbd>1</kbd> through <kbd>Alt</kbd>+<kbd>9</kbd> runs (**Run item**, default) or selects (**Select item**) the corresponding list item. <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> through <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>9</kbd> always selects the item without running it. |
 | Show Command Palette in system tray | Show or hide the Command Palette icon in the system tray. |
+| Tray icon click action | Choose what opens when you click the Command Palette tray icon: **Open tray menu** (default) or **Open command palette**. For more information, see [Tray menu](overview.md#tray-menu). |
 | Quit Command Palette with Alt+F4 | Let <kbd>Alt</kbd>+<kbd>F4</kbd> quit Command Palette instead of leaving it running in the background. This setting is off by default. |
 | Language | Choose the language of the Command Palette interface. By default, Command Palette uses your Windows display language. After you change the language, select **Restart now** to apply it. |
 | Disable page transition animations | Disable page transition animations in the Command Palette interface. |

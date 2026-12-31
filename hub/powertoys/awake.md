@@ -1,7 +1,7 @@
 ---
 title: PowerToys Awake - Keep Windows Computer Awake Tool
 description: Learn how to use PowerToys Awake to keep your Windows computer awake without changing power settings. Configure timed, indefinite, or scheduled awake modes with CLI support.
-ms.date: 11/17/2026
+ms.date: 12/16/2026
 ms.topic: concept-article
 ms.localizationpriority: medium
 # Customer intent: As a Windows power user, I want to learn how to configure and use the PowerToys Awake utility.
@@ -16,7 +16,7 @@ PowerToys Awake is a Windows utility that keeps your computer awake without modi
 You can use PowerToys Awake directly from PowerToys Settings or as a standalone executable (`PowerToys.Awake.exe` in the PowerToys installation folder).
 
 > [!NOTE]
-> PowerToys Awake is active only when you are signed in and it is enabled. When the lock screen is displayed, Awake doesn't keep the display on, so Windows can turn off the display based on your power plan. Your normal power plan is active at other times.
+> PowerToys Awake is active only when you are signed in and it is enabled. By default, when the lock screen is displayed, Awake doesn't keep the display on, so Windows can turn off the display based on your power plan. To change this behavior, see [Lock screen behavior](#lock-screen-behavior). Your normal power plan is active at other times.
 >
 > PowerToys Awake doesn't modify any of the Windows power plan settings and doesn't depend on a custom power plan configuration. Instead, it spawns background threads that tell Windows that they require a specific state of the machine. Once PowerToys Awake exits, the threads are terminated and the computer resumes its standard power plan behavior.
 
@@ -47,15 +47,15 @@ While PowerToys Awake can keep the computer awake indefinitely or temporarily, i
 
 This feature only works when PowerToys Awake is enabled and has one of the custom power states selected. It also does not prevent any user-initiated actions, such as manually putting the computer to sleep or hibernating it.
 
-**Keep screen on** applies only while your computer is unlocked. When you lock your computer, Windows can turn off the display. For more information, see [Lock screen behavior](#lock-screen-behavior).
+By default, **Keep screen on** applies only while your computer is unlocked. When you lock your computer, Windows can turn off the display. For more information, see [Lock screen behavior](#lock-screen-behavior).
 
 ## Lock screen behavior
 
-When you lock your computer, PowerToys Awake stops keeping the display on, even if **Keep screen on** is turned on. This lets Windows turn off the display based on your power plan settings while the computer is locked. The selected keep-awake mode stays active and continues to keep the computer awake. When you unlock your computer, Awake keeps the display on again.
+By default, when you lock your computer, PowerToys Awake stops keeping the display on, even if **Keep screen on** is turned on. This lets Windows turn off the display based on your power plan settings while the computer is locked. The selected keep-awake mode stays active and continues to keep the computer awake. When you unlock your computer, Awake keeps the display on again.
 
 PowerToys Awake also detects whether your computer is already locked when Awake starts.
 
-If you need the display to stay on while your computer is locked, modify your Windows power plan settings directly instead of using PowerToys Awake.
+To keep the display on while your computer is locked, turn off **Allow screen to turn off while locked**. This setting is on by default and is available when you select one of the keep-awake modes. When it's off and **Keep screen on** is turned on, the display stays on while Windows is locked. On computers that use Modern Standby, Windows might still turn off the display.
 
 ## System tray
 

@@ -1,7 +1,7 @@
 ---
 title: PowerToys Command Palette Utility for Windows
 description: Learn how to use PowerToys Command Palette, a quick launcher for Windows power users. Access apps, commands, and tools instantly with customizable shortcuts and extensions.
-ms.date: 10/14/2026
+ms.date: 12/29/2026
 ms.topic: concept-article
 no-loc: [PowerToys, Windows, Insider]
 # Customer intent: Learn about the PowerToys Command Palette utility and how to use it.
@@ -42,14 +42,16 @@ You can also choose Command Palette as the app that opens when you press the Cop
 | **Open Windows Terminal profiles** | Launch any configured Terminal profile or run commands in a specific profile. |
 | **Query the Windows Registry** | Look up and manage Registry entries without opening regedit. |
 | **Connect to Remote Desktop** | Start Remote Desktop sessions from discovered connections, or type any hostname directly into the list to connect on the fly. |
-| **Monitor system performance** | Check CPU, memory, network usage, network speed, disk usage, GPU, and battery metrics at a glance, or pin individual metrics to the [Dock](dock.md) as standalone bands. |
+| **Monitor system performance** | Check CPU, memory, network usage, network speed, disk usage, GPU, and battery metrics at a glance, or pin individual metrics to the [Dock](dock.md) as standalone bands. Select **Overview** to see CPU, memory, GPU, disk, and network on one page. Open the Overview's actions menu and select a metric to open its details page. On devices without a battery, the battery tile shows up time and the processor name instead. To open Task Manager, right-click the Overview or a details page and select **Open Task Manager**. |
 | **Execute system commands** | Restart your computer, empty the Recycle Bin, and more. When Windows Update is waiting for a restart, Command Palette also surfaces **Update and restart** and **Update and shut down**. |
 | **Access PowerToys modules** | Jump to other PowerToys utilities directly from Command Palette. |
 | **Customize your look** | Personalize with themes, backdrop effects, background images, and custom colors in [Settings](settings.md). |
 
 ## Home page
 
-The Home page is what you see when you first open Command Palette. It surfaces your most relevant commands, recent items, and a **Pinned commands** section that you control. Right-click any command in Command Palette and select **Pin to Home** to add it. From the Home page, use the right-click context menu to reorder your pinned commands or unpin them. Pinning to Home is independent of pinning to the Dock: use Home pins for quick access inside the palette and Dock pins for one-click access without opening the palette.
+The Home page is what you see when you first open Command Palette. It surfaces your most relevant commands, recent items, and a **Pinned commands** section that you control. Right-click any command in Command Palette and select **Pin to...** > **Home** to add it. From the Home page, use the right-click context menu to reorder your pinned commands or unpin them. Pinning to Home is independent of pinning to the Dock: use Home pins for quick access inside the palette and Dock pins for one-click access without opening the palette.
+
+When you type on the Home page, matching results from file search, Windows Settings, and PowerToys commands appear in their own sections, so you don't need to open each extension first. Select the **Search WinGet** result to open WinGet search with your query already entered. When you go back to the Home page from another page, Command Palette keeps the text in the search box.
 
 To show the commands you used most recently on the Home page, set **Recent items** > **Show on Home** to **After pinned** in [Command Palette settings](settings.md#general). To remove a command from the list, right-click it and select **Remove from recent**.
 
@@ -90,6 +92,21 @@ Create Bookmarks for files, folders, URLs, or shell commands so you can launch t
 Pin your most-used commands to a persistent toolbar on the edge of your screen. The [Dock](dock.md) gives you one-click access to frequently used commands and extensions without opening the full Command Palette. On multi-monitor setups, each display has its own Dock and its own set of pinned bands. The Dock can stay pinned or auto-hide until you hover over its edge.
 
 For more information, see [Command Palette Dock](dock.md).
+
+## Tray menu
+
+When you select the Command Palette icon in the system tray, Command Palette opens the tray menu, a panel of quick actions for commands you pin. By default, the tray menu includes clipboard history and **Find and install Command Palette extensions**. The tray menu also has buttons that open Command Palette and Command Palette settings.
+
+| Action | How to do it |
+| :--- | :--- |
+| Add a quick action | Right-click a command in Command Palette and select **Pin to...** > **Tray menu**. |
+| Remove a quick action | Right-click the command in Command Palette and select **Unpin from tray menu**. |
+| Reorder quick actions | Drag a quick action to a new position in the tray menu. |
+| Run a quick action | Select it. If the quick action is a page, it opens in a flyout. |
+
+If you haven't pinned any commands, the tray menu shows **Pin commands from Command Palette to add quick actions here.** To open the previous tray icon menu, right-click the tray icon.
+
+To open Command Palette directly when you select the tray icon, set **Tray icon click action** to **Open command palette** in [Command Palette settings](settings.md#general). With this option, **Pin to...** > **Tray menu** isn't available.
 
 ## Extensions
 

@@ -3,7 +3,7 @@ title: PowerToys Workspaces Utility for Windows Desktop Management
 description: Use PowerToys Workspaces to save desktop layouts, launch and position apps, and list or launch saved workspaces from the command line.
 author: GrantMeStrength
 ms.author: jken
-ms.date: 11/17/2026
+ms.date: 12/16/2026
 ms.topic: concept-article
 no-loc: [PowerToys, Windows, Win]
 # customer intent: As a Windows power user, I want to learn how to use the Workspaces utility for Windows.
@@ -47,10 +47,13 @@ While the workspace launches, PowerToys will display a dialog box presenting the
 
 The dialog box will dismiss itself once all apps have properly launched and been arranged in their desired positions. You can also dismiss the dialog yourself at any time, or use it to cancel the launch.
 
-## Command-line interface (preview)
+Starting in PowerToys 0.103, the editor and the launch-progress window use WinUI 3. They follow your current Windows theme, and you can use their controls with the keyboard.
 
-> [!IMPORTANT]
-> The Workspaces CLI is available in PowerToys preview builds that include `PowerToys.Workspaces.CLI.exe`. Don't assume that your installed stable release includes it. For preview update options, see [PowerToys update channels](update-channel.md).
+<a id="command-line-interface-preview"></a>
+
+## Command-line interface
+
+The Workspaces CLI, `PowerToys.Workspaces.CLI.exe`, is included in PowerToys 0.103 and later.
 
 Use the CLI to list saved workspaces, inspect their configuration, or launch one. It doesn't capture, create, import, edit, or delete workspaces. To create or change a layout, use the Workspaces editor.
 
@@ -64,7 +67,7 @@ PowerToys.Workspaces.CLI.exe --version
 PowerToys.Workspaces.CLI.exe list
 ```
 
-If Windows can't find the command, check that your preview installation includes `bin\PowerToys.Workspaces.CLI.exe`. Don't add the installation root or `WinUI3Apps` folder to `PATH`; those folders contain application and runtime DLLs.
+If Windows can't find the command, check that your installation includes `bin\PowerToys.Workspaces.CLI.exe`. Don't add the installation root or `WinUI3Apps` folder to `PATH`; those folders contain application and runtime DLLs.
 
 ### Select and launch a workspace
 

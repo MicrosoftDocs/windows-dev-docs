@@ -1,7 +1,7 @@
 ---
 title: Advanced Paste Tool for Clipboard Management in PowerToys
 description: Learn how to use PowerToys Advanced Paste to transform clipboard content into any format - plain text, JSON, Markdown, or files. Includes opt-in AI-powered features and local OCR capabilities.
-ms.date: 11/17/2026
+ms.date: 12/16/2026
 ms.topic: concept-article
 no-loc: [PowerToys, Windows, Paste as Plain Text, Advanced Paste, Win]
 # Customer intent: Learn how to use the Advanced Paste feature in PowerToys to paste text from your clipboard into any format needed.
@@ -9,7 +9,7 @@ no-loc: [PowerToys, Windows, Paste as Plain Text, Advanced Paste, Win]
 
 # Advanced Paste tool for clipboard management
 
-PowerToys **Advanced Paste** converts clipboard content into the format you need. You can paste as plain text, Markdown, JSON, or files such as `.txt`, `.html`, and `.png` by using either the Advanced Paste window or direct keyboard shortcuts. Advanced Paste can also extract text from images by using local OCR and transcode audio or video to `.mp3` or `.mp4`.
+PowerToys **Advanced Paste** converts clipboard content into the format you need. You can paste as plain text, Markdown, JSON, or files such as `.txt`, `.html`, `.png`, and `.jpg` by using either the Advanced Paste window or direct keyboard shortcuts. Advanced Paste can also extract text from images by using local OCR and transcode audio or video to `.mp3` or `.mp4`.
 
 Non-AI paste actions run locally on your device. **Paste with AI** is optional and can use either an online provider or a local provider such as Foundry Local, Ollama, or Phi Silica.
 
@@ -57,7 +57,8 @@ From the Settings menu, configure the following options.
 | Paste as JSON directly | Paste as JSON without opening the Advanced Paste window. This shortcut is available but unset by default. |
 | Image to text | Turn the **Image to text** action on or off and optionally assign a shortcut. |
 | Fix spelling and grammar | Turn the action on or off, assign a shortcut, and optionally choose a different AI model, prompt, and system prompt just for this action. You can also enable **Coaching mode** to preview an explanation of the corrections. Coaching mode supports its own shortcut, AI model, prompt, and system prompt. |
-| Paste as file | Turn the **Paste as .txt file**, **Paste as .png file**, and **Paste as .html file** actions on or off and optionally assign shortcuts. |
+| Paste as file | Turn the **Paste as .txt file**, **Paste as .png file**, **Paste as .jpg file**, and **Paste as .html file** actions on or off and optionally assign shortcuts. |
+| JPEG quality level | Set the quality that **Paste as .jpg file** uses, from 1 to 100. The default is 90. Higher values produce better image quality but larger files. This setting is available when **Paste as file** is on. |
 | Transcode audio / video | Turn transcoding actions on or off. |
 | Transcode to .mp3 | Optionally assign a shortcut that transcodes audio or video on the clipboard to `.mp3` without opening the Advanced Paste window. |
 | Transcode to .mp4 (H.264/AAC) | Optionally assign a shortcut that transcodes video on the clipboard to `.mp4` without opening the Advanced Paste window. |
@@ -275,6 +276,13 @@ Advanced Paste includes several image-based paste options. You can find these op
 > [!NOTE]
 > Paste as .png file is a feature that runs locally and doesn't use AI.
 
+### Paste as .jpg file
+
+**Paste as .jpg file** saves an image on your clipboard, like a bitmap, as a .jpg file. It uses the **JPEG quality level** that you set in [Settings](#actions). You can optionally create a quick key shortcut to invoke this paste action.
+
+> [!NOTE]
+> Paste as .jpg file is a feature that runs locally and doesn't use AI.
+
 ## Transcode to audio or video
 
 The **Advanced Paste** window offers two paste options that work with media files. You can open the **Advanced Paste** window by using the activation shortcut. You can also use customizable keyboard commands to directly invoke a paste action with quick keys. To the extent possible, the feature maintains quality settings (such as video dimensions and audio bitrate) from the source file, as well as any container metadata (such as title and album).
@@ -314,7 +322,7 @@ Advanced Paste includes a command-line interface that runs Advanced Paste action
 | `actions list` | List the built-in actions and your saved custom actions, with their descriptions and custom action IDs. |
 | `providers list` | List the AI model providers configured in PowerToys Settings, with their IDs and models, the default provider, and whether policy allows them. This command doesn't show API keys, test connections, or send any AI requests. |
 
-Add `--json` to any of these commands to get machine-readable output. Use `--help` (`-h` or `-?`) to show help for the CLI or a command.
+Add `--json` to any of these commands to get machine-readable output. Use `--help` (`-h`, `-?`, or `/?`) to show help for the CLI or a command, and `--version` to show the CLI version.
 
 ### Run an action
 
@@ -329,9 +337,6 @@ Use `transform` with one of the following options to choose what to run:
 
 The following built-in actions are available:
 
-> [!NOTE]
-> The `paste-as-jpg-file` action is a preview feature and isn't available in all released builds. Run `PowerToys.AdvancedPaste.CLI.exe actions list --json` to check whether your installed build includes it.
-
 | Action | Description |
 | :--- | :--- |
 | `plain-text` | Remove formatting and return plain text. |
@@ -341,7 +346,7 @@ The following built-in actions are available:
 | `image-to-text` | Extract text from an image by using Windows OCR. No AI provider is needed. |
 | `paste-as-txt-file` | Generate a .txt file from text. |
 | `paste-as-png-file` | Generate a .png file from an image. |
-| `paste-as-jpg-file` | Generate a .jpg file from an image by using the JPEG quality configured in Settings (preview). |
+| `paste-as-jpg-file` | Generate a .jpg file from an image by using the JPEG quality configured in Settings. |
 | `paste-as-html-file` | Generate an .html file from HTML content. |
 | `transcode-to-mp3` | Convert audio or video to an .mp3 file. |
 | `transcode-to-mp4` | Convert a video file to an .mp4 file with H.264 video and AAC audio (if present). |
@@ -378,7 +383,7 @@ PowerToys.AdvancedPaste.CLI.exe transform --action markdown --input article.html
 # Extract text from an image with Windows OCR
 PowerToys.AdvancedPaste.CLI.exe transform --action image-to-text --input image.png --stdout
 
-# Generate a JPG file from an image (preview; check actions list first)
+# Generate a JPG file from an image
 PowerToys.AdvancedPaste.CLI.exe transform --action paste-as-jpg-file --input image.png --output image.jpg
 
 # Summarize the clipboard contents with AI and print the result

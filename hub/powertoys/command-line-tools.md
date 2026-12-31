@@ -4,7 +4,7 @@ description: Find PowerToys command-line tools, check their prerequisites, run t
 author: GrantMeStrength
 ms.author: jken
 ms.topic: overview
-ms.date: 11/18/2026
+ms.date: 12/29/2026
 ---
 
 # PowerToys command-line tools
@@ -15,20 +15,20 @@ This page helps you find and start the tools. For command syntax, options, and e
 
 ## Available tools
 
-The following tools have commands in the PowerToys installation's `bin` folder. The stable release, [PowerToys v0.102.3101](https://github.com/microsoft/PowerToys/releases/tag/v0.102.3101), includes the seven non-preview commands in this table. [PowerToys v0.103.3151 preview](https://github.com/microsoft/PowerToys/releases/tag/v0.103.3151) also includes Workspaces. Command availability and options depend on your installed version.
+The following tools have commands in the PowerToys installation's `bin` folder. [PowerToys v0.103.3493](https://github.com/microsoft/PowerToys/releases/tag/v0.103.3493) and later include every command in this table. Earlier stable releases don't include the Workspaces command. Command availability and options depend on your installed version.
 
 | Tool and reference | Command | What to know before you run it |
 | :--- | :--- | :--- |
-| [Advanced Paste](advanced-paste.md#command-line-interface) | `PowerToys.AdvancedPaste.CLI.exe` | Transform text, images, or media. AI actions need a configured provider; clipboard operations need an interactive user session. Some actions are preview-only. |
+| [Advanced Paste](advanced-paste.md#command-line-interface) | `PowerToys.AdvancedPaste.CLI.exe` | Transform text, images, or media. AI actions need a configured provider; clipboard operations need an interactive user session. |
 | [FancyZones](fancyzones.md#command-line-reference) | `PowerToys.FancyZones.CLI.exe` | Start PowerToys and enable FancyZones. All operational commands, including listing layouts and opening settings, need the FancyZones process running. |
 | [File Locksmith](file-locksmith.md#command-line-reference) | `PowerToys.FileLocksmith.CLI.exe` | Supply file or directory paths to find processes that lock them. PowerToys doesn't need to be running. Process visibility depends on your permissions. |
 | [Image Resizer](image-resizer.md#command-line-reference) | `PowerToys.ImageResizer.CLI.exe` | Supply image paths and resize options. PowerToys doesn't need to be running; preset sizes come from Image Resizer settings. |
 | [Light Switch](light-switch.md#command-line-interface) | `PowerToys.LightSwitch.CLI.exe` | Enable Light Switch and keep its service running to query or change themes and scheduling. The CLI doesn't start it for you. |
 | [Power Display](power-display.md#command-line-interface) | `PowerToys.PowerDisplay.CLI.exe` | Enable Power Display and keep its app running. Monitor operations also depend on the display's supported capabilities. |
 | [Settings](general.md#settings-cli) | `PowerToys.Settings.CLI.exe` | Read utility enabled states. Exit PowerToys before enabling or disabling utilities; changes apply when you next start PowerToys. |
-| [Workspaces (preview)](workspaces.md#command-line-interface-preview) | `PowerToys.Workspaces.CLI.exe` | Use a preview build that includes the command. Enable Workspaces before listing or launching saved workspaces; PowerToys doesn't need to be running. |
+| [Workspaces](workspaces.md#command-line-interface) | `PowerToys.Workspaces.CLI.exe` | Enable Workspaces before listing or launching saved workspaces; PowerToys doesn't need to be running. |
 
-Use `--help` to see a command's supported options. Don't assume every tool supports `--version`, JSON output, or the same exit codes. Displaying help doesn't confirm that a utility's operational prerequisites are met.
+Use `--help` to see a command's supported options. Options such as `--version`, JSON output, and exit codes vary by tool, so check each utility reference. Displaying help doesn't confirm that a utility's operational prerequisites are met.
 
 ### Other command-line entry points
 
@@ -75,8 +75,8 @@ The executables in `bin` are launchers, also called *shims*, that forward argume
 
 | Symptom | What to check |
 | :--- | :--- |
-| The shell says the command isn't recognized or wasn't found. | Open a new terminal after installation. Check that the command exists in your installation's `bin` folder and that this folder is on `PATH`. Try its full path. A preview-only command might not be included in your installed release; see [update channels](update-channel.md). |
+| The shell says the command isn't recognized or wasn't found. | Open a new terminal after installation. Check that the command exists in your installation's `bin` folder and that this folder is on `PATH`. Try its full path. Check that your installed release includes the command; for example, Workspaces requires PowerToys 0.103 or later. |
 | The launcher reports that its target executable is missing. | Use the shim from your current PowerToys installation, not a copied shim or one from an old installation. Reinstall PowerToys if the installation is incomplete. Adding folders to `PATH` doesn't restore a missing target. |
-| The CLI reports a disabled utility, unavailable provider, or missing settings data. | The command was found. Follow the utility reference's prerequisites and troubleshooting guidance rather than changing `PATH`. For example, see [FancyZones missing layout data](fancyzones.md#missing-layout-data) for errors involving `layout-templates.json`. |
+| The CLI reports a disabled utility, unavailable provider, or missing settings data. | The command was found. Follow the utility reference's prerequisites and troubleshooting guidance rather than changing `PATH`. For example, see [FancyZones layout data](fancyzones.md#missing-layout-data) for errors involving FancyZones layout files. |
 
 A command that displays help or starts successfully can still fail when you request an operation. In scripts, check the operation's exit code and output as described in its utility reference.

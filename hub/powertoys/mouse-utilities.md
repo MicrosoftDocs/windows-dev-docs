@@ -1,7 +1,7 @@
 ---
 title: Mouse Utilities in PowerToys for Windows
 description: Mouse utilities in PowerToys enhance cursor functionality with Auto Hide Cursor, CursorWrap, Find my mouse, Mouse Button Lock, Mouse Highlighter, Mouse jump, and Crosshairs features for Windows users.
-ms.date: 10/14/2026
+ms.date: 12/16/2026
 ms.topic: concept-article
 ms.localizationpriority: medium
 no-loc: [PowerToys, Windows, Mouse, jump, CursorWrap, ClickLock]
@@ -57,6 +57,7 @@ From the settings page, you can configure the following options:
 | Wrap mode | Choose between **Vertical and horizontal**, **Vertical only**, or **Horizontal only**. |
 | Wrapping activation | Control when cursor wrapping occurs as the pointer reaches the screen edge. Options: **Always**, **Holding Ctrl**, or **Holding Shift**. |
 | Disable wrapping when using a single monitor | Prevents the cursor from wrapping when only one monitor is connected. |
+| Do not activate when Game Mode is on | Prevents the cursor from wrapping while Windows Game Mode is on, such as when a full-screen game is running. This option is off by default. |
 
 ## Find My Mouse
 
